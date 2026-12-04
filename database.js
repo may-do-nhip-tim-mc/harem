@@ -1266,7 +1266,10 @@ Khi tiết trời London ngả sang cái rét âm độ và cuộc điều tra v
                 id: 119,
                 name: "Open World Mỹ 1998 - Too cool for homework",
                 tags: ["Open World", "R21", "BL", "BG", "GL", "Soft drama", "Slice of Life"],
-                aiLink: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221hEmKeCJ1oeD7YPpjCDqIevbP0oKT7HNj%22%5D,%22action%22:%22open%22,%22userId%22:%22102540216134697392904%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing",
+                links: {
+                    "VN": "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221hEmKeCJ1oeD7YPpjCDqIevbP0oKT7HNj%22%5D,%22action%22:%22open%22,%22userId%22:%22102540216134697392904%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing",
+                    "EN": "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%2213paApYMt3nWYCsCWKzet8ltRo8tG3sku%22%5D,%22action%22:%22open%22,%22userId%22:%22116421784975884266680%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
+                },
                 guideLink: "https://docs.google.com/document/d/1QJ6-CFl-StYihBHxPh4sqHHtw3Ww0uHaKXfAeT9jbko/edit?usp=sharing",
                 isNew: true, 
                 bio: `Hơn một đô cho mỗi gallon xăng. Hai năm nữa là bước sang thiên niên kỷ mới. Từ những con phố ngoại ô rợp nắng California đến những ga tàu điện ngầm gió lùa bờ Đông, cả nước Mỹ đang chạy hết tốc lực giữa cơn sốt dot-com, sóng truyền hình cáp và những giấc mơ đổi đời chưa kịp gọi tên.
