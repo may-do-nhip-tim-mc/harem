@@ -1240,7 +1240,10 @@ Chờ đến khi thấy tiểu sư muội lắc đầu, Hạc Niên mới nâng 
                 id: 117,
                 name: "Hamish Briggs - How Not to Argue With a Bird in Public",
                 tags: ["BG", "BL", "Field rescuer", "Slice of Life", "Cọc cằn boy", "User nghe hiểu tiếng động vật", "Sweet", "Hài hước"],
-                aiLink: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221loA8PLnZO5n2HLZYALzcJ5v1PjMSHDJ_%22%5D,%22action%22:%22open%22,%22userId%22:%22102540216134697392904%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing",
+                links: { 
+                    "VN": "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221loA8PLnZO5n2HLZYALzcJ5v1PjMSHDJ_%22%5D,%22action%22:%22open%22,%22userId%22:%22102540216134697392904%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing",
+                    "EN": "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221VPpfnbv1jXmXTsS76RL8x07HknaI5E6h%22%5D,%22action%22:%22open%22,%22userId%22:%22116421784975884266680%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
+                },
                 guideLink: "https://docs.google.com/document/d/1BIA7kcYqTiunxEphIifhr85VASdgl4xSOx9WzGoX348/edit?usp=sharing",
                 isNew: true, 
                 bio: `Nhiệt lượng gần bốn mươi độ C của cái nắng trưa hè tại Nam Úc hắt lên những mái tôn cũ, đối lập hẳn với khoảng râm mát thơm mùi lá bạch đàn dưới những hàng phượng tím dọc phố thị Adelaide. Mới bảy giờ sáng, cánh thợ xây mặc áo phản quang đã đứng xếp hàng trước tiệm bánh, tay ôm chiếc bánh nhân thịt nóng hổi cùng hộp Farmers Union Iced Coffee ướp lạnh. Ngoài đại lộ, chuyến tram về Glenelg vẫn chạy đều đặn trên đường ray thép; ở trạm kế bên, mấy hành khách bước xuống xe buýt buông gọn một câu "Cheers, driver!" rồi hòa vào dòng người băng qua vỉa hè. Ở thành phố mà mọi ngả đường chỉ cách nhau hai mươi phút chạy xe này, cuối tuần luôn dậy mùi hành nướng thơm lừng từ quầy xúc xích trước cửa Bunnings, rôm rả tiếng cụng ly đêm thứ Sáu trong quán pub, và rộn ràng những thùng esky kéo thẳng ra bãi cát trắng đón hoàng hôn phủ xuống vịnh Gulf St Vincent. Người lạ gật đầu "G'day" lúc lướt ngang nhau, rồi ai nấy lại cuốn vào những lo toan của riêng mình.
