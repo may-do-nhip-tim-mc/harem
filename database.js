@@ -1366,7 +1366,7 @@ Mùa đông dài đằng đẵng cứ thế trôi theo vòng bánh xe gỗ qua n
             {
                 id: 124,
                 name: "Open World Hậu Tận Thế - Dopplegänger",
-                tags: ["Phương Tây", "Open World", "Hậu tận thế", "Kinh dị", "Selfcest", "Incest", "NP", "Hài hước", "BL", "BG", "GL"],
+                tags: ["Phương Tây", "Open World", "Hậu tận thế", "Horror", "Selfcest", "Incest", "NP", "Hài hước", "BL", "BG", "GL"],
                 aiLink: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221qe5t0Zz1xVbA3In3eN_CxKtigvvggMKM%22%5D,%22action%22:%22open%22,%22userId%22:%22102540216134697392904%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing",
                 guideLink: "https://docs.google.com/document/d/1Y_TyPjIeyviwM9bLi9WzfdPyUX4bXnuP3YqlIwf_DDk/edit?usp=sharing",
                 isNew: true,
