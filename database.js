@@ -745,7 +745,7 @@ Xã hội đảo lộn hoàn toàn. Loài người bị đẩy xuống đáy c�
             {
                 id: 76,
                 name: "Những Năm Tháng Ấy - Hà Gia Ý",
-                tags: ["Hiện đại", "Lốp xe tăng", "Thanh xuân", "Hài Hước", "BG", "GL"],
+                tags: ["Hiện đại", "Làm lốp, "Thanh xuân", "Hài Hước", "BG", "GL"],
                 aiLink: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221pv-Q0KbY9q1RfKC9A-RXr8EjhcYU2SnN%22%5D,%22action%22:%22open%22,%22userId%22:%22117746152971539209112%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing",
                 guideLink: "https://docs.google.com/document/d/1vYTx3I2eIv2xnwpDfw_NRmJQ1ztqcwUxByW0KcREj-c/edit?usp=sharing",
                 isNew: true, 
@@ -1378,4 +1378,27 @@ Người mặc áo khoác xám xoay hẳn mặt lại, từ đường chân mày
 "Xin lỗi, chắc anh nhận nhầm người rồi." 
 Cánh cửa tự động khép êm sau tấm lưng khuất dần vào dòng người tan tầm. Màn hình điện thoại trên tay người đàn ông chợt sáng lên dòng tin mới từ cậu đồng nghiệp kia, than thở vẫn chưa được rời khỏi bàn làm việc ở quận Đông. Anh ta bấm khóa màn hình, lướt mắt qua dòng nhắc lịch nhận thuốc ức chế vẫn còn nguyên mười tám ngày, rồi chậm rãi bước qua cổng ga khi đèn đường đồng loạt bật sáng.`
             },
+            {
+                id: 125,
+                name: "Minagawa Yuuto",
+                tags: ["Hiện đại", "Showbiz", "Làm lốp", "Healing", "Bệnh tật", "Nhật", "BL", "BG"],
+                aiLink: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%2218TGgvELZUTAPcgb7MV9lAxDBBRYVuzM2%22%5D,%22action%22:%22open%22,%22userId%22:%22102540216134697392904%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing",
+                guideLink: "https://docs.google.com/document/d/1izalVxK0pHjzEypu2NZFbfSaS2BggQ5mdOkf-d9dqnI/edit?usp=sharing",
+                isNew: true,
+                bio: `ORICON MUSIC NEWS - 09:00 JST
+
+Minagawa Yuuto lập kỷ lục mới với ca khúc chủ đề anime mùa đông, toàn bộ vé hai đêm diễn acoustic tại Tokyo bán sạch sau mười lăm phút
+
+Sáng nay, công ty chủ quản của nam ca sĩ kiêm nhạc sĩ 25 tuổi chính thức công bố đĩa đơn anisong mới mang tên Okibi đã vươn lên vị trí dẫn đầu bảng xếp hạng nhạc số ngay trong tuần đầu phát hành. Cùng với cột mốc chạm ngưỡng 10 triệu người theo dõi trên các nền tảng, hai đêm diễn đặc biệt mang chủ đề Fireside Night dự kiến tổ chức vào cuối tháng tại Tokyo cũng đã hết sạch vé ngay từ đợt mở bán ưu tiên.
+
+Trong buổi phỏng vấn ngắn phát sóng trên truyền hình tối qua, Minagawa Yuuto xuất hiện trong chiếc áo len dệt kim màu kem tối giản, mỉm cười hiền hòa trước ống kính: "Thật lòng tôi vẫn thấy hơi choáng ngợp khi có nhiều người lắng nghe những giai điệu mộc mạc của mình đến vậy. Mùa đông năm nay gió lạnh xuống sớm, nên tôi chỉ mong bài hát này có thể giống như một chiếc lò sưởi nhỏ, giúp mọi người thấy ấm hơn một chút trên chuyến tàu về nhà."
+
+Hai giờ mười lăm phút sáng tại một con phố nhỏ yên tĩnh ở Setagaya. Chuyến shuden cuối cùng vừa rời ga được ít lâu, để lại mặt đường nhựa ẩm nước phản chiếu ánh đèn hắt ra từ ô cửa kính của một tiệm konbini mở cửa suốt đêm. Bên trong cửa hàng, tiếng ù đều đều của dãy tủ giữ lạnh chạy ngầm dưới nền nhạc phát thanh; loa trần vừa chuyển sang đoạn dạo đầu guitar mộc quen thuộc của Okibi, trầm ấm như tiếng củi khô nứt nhẹ giữa đêm đông.
+
+Một người đàn ông cao gầy đứng lặng trước tủ giữ ấm đồ uống, khoác áo hoodie tối màu, vành mũ lưỡi trai kéo thấp che gần kín trán, gương mặt khuất sau gọng kính và chiếc khẩu trang y tế. Chiếc túi vải đen vắt ngang vai khép khóa hờ, để lộ một góc khăn len màu xanh sẫm đan tay có vài mũi lệch vụng về nhưng phẳng phiu, sạch sẽ. Chuông cửa tự động vang lên hai tiếng. Một nhân viên văn phòng về muộn bước vội vào tránh cơn gió lạnh, theo sau là cậu sinh viên tóc rối đang cúi đầu bấm điện thoại. Người đàn ông bên tủ đồ uống đứng yên mất vài giây, đôi mắt nâu sẫm sau tròng kính lướt qua hai bóng người xa lạ bằng một vẻ dịu dàng đến kỳ lạ, quen thuộc như thể bất cứ ai bước qua khung cửa sáng đèn này cũng là người anh từng chờ rất lâu.
+
+Tại quầy thu ngân, cậu nhân viên ca đêm quét thẻ Suica qua mặt máy bằng động tác cơ học rồi ngẩng lên cất giọng đều đều: "Quý khách có cần lấy túi không ạ?"
+
+Ánh nhìn của người đàn ông không dừng lại trên gương mặt cậu nhân viên mà dời xuống đôi bàn tay đang giữ lon súp bắp nóng. Mãi đến khi giọng nói kia dứt hẳn, đuôi mắt anh mới cong nhẹ thành nụ cười ôn hòa quen thuộc trên những tấm áp phích ở ngã tư Shibuya. Anh lắc đầu, đón lấy lon nước ấm áp chặt vào lòng bàn tay có vài vết chai mờ nơi đầu ngón, nói một câu cảm ơn rồi đẩy cửa bước ra màn sương lạnh của Tokyo, hòa lẫn vào thành phố mười bốn triệu dân đang ngủ yên dưới ánh đèn những bảng quảng cáo khổng lồ mang tên chính mình.`
+            }, 
         ];
