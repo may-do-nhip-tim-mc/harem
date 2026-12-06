@@ -745,7 +745,7 @@ Xã hội đảo lộn hoàn toàn. Loài người bị đẩy xuống đáy c�
             {
                 id: 76,
                 name: "Những Năm Tháng Ấy - Hà Gia Ý",
-                tags: ["Hiện đại", "Làm lốp, "Thanh xuân", "Hài Hước", "BG", "GL"],
+                tags: ["Hiện đại", "Làm lốp", "Thanh xuân", "Hài Hước", "BG", "GL"],
                 aiLink: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221pv-Q0KbY9q1RfKC9A-RXr8EjhcYU2SnN%22%5D,%22action%22:%22open%22,%22userId%22:%22117746152971539209112%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing",
                 guideLink: "https://docs.google.com/document/d/1vYTx3I2eIv2xnwpDfw_NRmJQ1ztqcwUxByW0KcREj-c/edit?usp=sharing",
                 isNew: true, 
