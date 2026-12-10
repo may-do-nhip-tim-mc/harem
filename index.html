@@ -179,8 +179,8 @@
             to { opacity: 1; transform: translateY(0) scale(1); }
         }
         .char-card-enter {
-            opacity: 0;
-            animation: cardEnter 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            opacity: 1;
+            animation: cardEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) backwards;
         }
 
         @keyframes slideDownFade {
@@ -1079,6 +1079,460 @@
         @media (prefers-reduced-motion: reduce) {
             #wand-sparkle-layer { display: none !important; }
         }
+    
+        /* =========================================================
+           🎄🌸 HỆ THỐNG THEME THEO MÙA (GIỮ 100% THEME GỐC) 🌸🎄
+           ========================================================= */
+        .xmas-only, .tet-only { display: none; }
+        .tet-inline { display: none; }
+        body.theme-tet .tet-inline { display: inline-flex; }
+        body.theme-tet .non-tet-inline { display: none; }
+        @keyframes snowHitJiggle {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-3px) rotate(-0.4deg); }
+            55% { transform: translateX(3px) rotate(0.4deg); }
+            80% { transform: translateX(-1.5px); }
+        }
+        .snow-hit-jiggle {
+            opacity: 1 !important;
+            animation: snowHitJiggle 0.32s ease-in-out !important;
+        }
+        body.theme-christmas .xmas-only { display: block; }
+        body.theme-christmas .default-only,
+        body.theme-christmas .card-doodle-svg { display: none !important; }
+        body.theme-tet .tet-only { display: block; }
+        body.theme-tet .default-only,
+        body.theme-tet .card-doodle-svg { display: none !important; }
+        body:not(.theme-christmas):not(.theme-tet) .seasonal-card-svg { display: none !important; }
+
+        /* ❄️ THEME GIÁNG SINH (BẠC HÀ PASTEL - DÂU ĐỎ - TUYẾT KEM) */
+        body.theme-christmas {
+            --melody-warm-pink: #f4a3b4;
+            --melody-bright-pink: #e56b82;
+            --melody-hot-pink: #d4526b;
+            --melody-cream: #f4faf7;
+            background-color: #f3faf7;
+            background-image:
+                linear-gradient(45deg, #e7f4ee 25%, transparent 25%, transparent 75%, #e7f4ee 75%, #e7f4ee),
+                linear-gradient(45deg, #e7f4ee 25%, #f3faf7 25%, #f3faf7 75%, #e7f4ee 75%, #e7f4ee);
+        }
+        body.theme-christmas .garden-header-card,
+        body.theme-christmas .welcome-garden-card,
+        body.theme-christmas .loading-doodle-card,
+        body.theme-christmas .modal .modal-container {
+            background-color: #fbfffd !important;
+            background-image: radial-gradient(#bfe0cf 1.2px, transparent 1.2px) !important;
+            border-color: #b7dcc8 !important;
+            box-shadow: inset 0 0 0 4px #ffffff, 0 8px 0px #cce7d8, 0 16px 28px rgba(105, 168, 138, 0.16) !important;
+        }
+        body.theme-christmas .garden-marquee-pill {
+            background: linear-gradient(180deg, #ffffff 0%, #f1faf5 100%);
+            border-color: #a9d6be;
+            box-shadow: inset 0 0 0 3px #ffffff, 0 4px 0px #cde8d9, 0 8px 16px rgba(110, 170, 140, 0.14);
+        }
+        body.theme-christmas .garden-marquee-pill::before { border-color: #bfe2cf; }
+        body.theme-christmas .marquee-container { color: #c94e67 !important; }
+        body.theme-christmas .garden-nav-btn,
+        body.theme-christmas .garden-stats-pill {
+            border-color: #bfe2cf;
+            box-shadow: 0 4px 0px #daf0e4;
+            color: #c94e67;
+        }
+        body.theme-christmas #harem-screen .aesthetic-card:not(.spooky-active) {
+            --card-bg: #fcfffe;
+            --card-dot: #c7e3d4;
+            --card-frame: #b8ddc8;
+            --card-frame-hover: #e56b82;
+            --card-shadow: #cfe8da;
+        }
+        body.theme-christmas .meadow-hill-back { fill: #edf7fa; }
+        body.theme-christmas .meadow-hill-front { fill: #dff0f5; }
+        body.theme-christmas .meadow-grass { opacity: 0; }
+        body.theme-christmas .btn-melody { background-color: #e56b82; }
+        body.theme-christmas .btn-melody:hover { background-color: #d4526b; }
+        body.theme-christmas .btn-cream,
+        body.theme-christmas .tag-pill { border-color: #c2e2d1; color: #c94e67; }
+        body.theme-christmas #harem-screen #qf-all,
+        body.theme-christmas #harem-screen #qf-single,
+        body.theme-christmas #harem-screen #qf-openworld {
+            border-color: #c2e2d1 !important;
+            box-shadow: 0 3px 0px #daf0e4;
+        }
+        body.theme-christmas #harem-screen .aesthetic-card.is-horror-card.spooky-active .seasonal-card-svg {
+            opacity: 0.2;
+            transition: opacity 0.4s ease;
+        }
+
+        /* 🌸 THEME TẾT (ĐÀO PHẤN - KEM ẤM - VÀNG NHẠT) */
+        body.theme-tet {
+            --melody-warm-pink: #ffb7c5;
+            --melody-bright-pink: #ef6b7e;
+            --melody-hot-pink: #dc4f65;
+            --melody-cream: #fff8f2;
+            background-color: #fff8f1;
+            background-image:
+                linear-gradient(45deg, #fff0e4 25%, transparent 25%, transparent 75%, #fff0e4 75%, #fff0e4),
+                linear-gradient(45deg, #fff0e4 25%, #fff8f1 25%, #fff8f1 75%, #fff0e4 75%, #fff0e4);
+        }
+        body.theme-tet .garden-header-card,
+        body.theme-tet .welcome-garden-card,
+        body.theme-tet .loading-doodle-card,
+        body.theme-tet .modal .modal-container {
+            background-color: #fffcf7 !important;
+            background-image: radial-gradient(#f5d2b3 1.2px, transparent 1.2px) !important;
+            border-color: #f8c6a0 !important;
+            box-shadow: inset 0 0 0 4px #ffffff, 0 8px 0px #fbd8bc, 0 16px 28px rgba(235, 130, 100, 0.16) !important;
+        }
+        body.theme-tet .garden-marquee-pill {
+            background: linear-gradient(180deg, #ffffff 0%, #fff4ec 100%);
+            border-color: #f6be96;
+            box-shadow: inset 0 0 0 3px #ffffff, 0 4px 0px #fcdbbf, 0 8px 16px rgba(235, 130, 100, 0.14);
+        }
+        body.theme-tet .garden-marquee-pill::before { border-color: #f7c9a8; }
+        body.theme-tet .marquee-container { color: #d64e64 !important; }
+        body.theme-tet .garden-nav-btn,
+        body.theme-tet .garden-stats-pill {
+            border-color: #f8cbb0;
+            box-shadow: 0 4px 0px #fde3cf;
+            color: #d64e64;
+        }
+        body.theme-tet #harem-screen .aesthetic-card:not(.spooky-active) {
+            --card-bg: #fffcf8;
+            --card-dot: #f5d4b8;
+            --card-frame: #f7c5a3;
+            --card-frame-hover: #ef6b7e;
+            --card-shadow: #fbdac1;
+        }
+        body.theme-tet .meadow-hill-back { fill: #f9eed4; }
+        body.theme-tet .meadow-hill-front { fill: #f1e3bc; }
+        body.theme-tet .meadow-grass { opacity: 0.45; }
+        body.theme-tet .btn-melody { background-color: #ef6b7e; }
+        body.theme-tet .btn-melody:hover { background-color: #dc4f65; }
+        body.theme-tet .btn-cream,
+        body.theme-tet .tag-pill { border-color: #f7c9ac; color: #d64e64; }
+        body.theme-tet #harem-screen #qf-all,
+        body.theme-tet #harem-screen #qf-single,
+        body.theme-tet #harem-screen #qf-openworld {
+            border-color: #f7c9ac !important;
+            box-shadow: 0 3px 0px #fde3cf;
+        }
+        body.theme-tet #harem-screen .aesthetic-card.is-horror-card.spooky-active .seasonal-card-svg {
+            opacity: 0.2;
+            transition: opacity 0.4s ease;
+        }
+
+        /* Đèn lồng / bao lì xì đung đưa nhẹ nhàng quanh đúng móc treo (0,0) */
+        @keyframes lanternSway {
+            0%, 100% { transform: rotate(-5deg); }
+            50%      { transform: rotate(5deg); }
+        }
+        .lantern-sway {
+            transform-origin: 0px 0px;
+            animation: lanternSway 3.6s ease-in-out infinite;
+        }
+        /* Nhấp nháy nhẹ siêu tiết kiệm GPU cho dây đèn Giáng Sinh pastel */
+        @keyframes fairyTwinkle {
+            0%, 100% { opacity: 0.55; }
+            50%      { opacity: 1; }
+        }
+        .fairy-bulb-a { animation: fairyTwinkle 2.4s ease-in-out infinite; }
+        .fairy-bulb-b { animation: fairyTwinkle 2.4s ease-in-out 1.2s infinite; }
+
+        /* ⛄ POPUP THÔNG BÁO NHỎ KHI BẬT CHẾ ĐỘ NÉM TUYẾT */
+        #snowball-info-popup {
+            position: fixed;
+            left: 50%;
+            bottom: 24px;
+            transform: translate(-50%, 24px) scale(0.95);
+            width: calc(100% - 2rem);
+            max-width: 390px;
+            background: #fbfffd;
+            background-image: radial-gradient(#cde8d9 1.1px, transparent 1.1px);
+            background-size: 14px 14px;
+            border: 2.5px solid #8cc9fa;
+            border-radius: 22px;
+            box-shadow: inset 0 0 0 3px #ffffff, 0 6px 0px #c9e6fc, 0 14px 28px rgba(77, 126, 168, 0.22);
+            padding: 12px 14px;
+            z-index: 80;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        #snowball-info-popup.show {
+            opacity: 1;
+            transform: translate(-50%, 0) scale(1);
+            pointer-events: auto;
+        }
+
+        /* 🖱️ CON TRỎ CHUỘT THEO MÙA (PC ONLY — GIỮ NGUYÊN NÉT GẬY PHÉP GỐC) */
+        @media (hover: hover) and (pointer: fine) {
+            body.theme-christmas {
+                cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cg%20transform%3D%22rotate%28-14%2014%2014%29%22%20stroke%3D%22%237a4f5a%22%20stroke-width%3D%221.35%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M13%2013%20C8.5%2013%2C%205.2%2014.5%2C%205.2%2016.7%20C5.2%2018.8%2C%208%2019.6%2C%2010.6%2019.3%20L9.2%2026.2%20C8.7%2028.2%2C%2011.7%2029.2%2C%2012.8%2027.2%20L14.5%2023.6%20L16.2%2027.2%20C17.3%2029.2%2C%2020.3%2028.2%2C%2019.8%2026.2%20L18.4%2019.3%20C21%2019.6%2C%2023.8%2018.8%2C%2023.8%2016.7%20C23.8%2014.5%2C%2020.5%2013%2C%2016%2013%20Z%22%20fill%3D%22%23d99b66%22%2F%3E%3Cpath%20d%3D%22M7.3%2015.2%20V18.3%20M21.7%2015.2%20V18.3%20M9.8%2024.4%20H12.6%20M16.4%2024.4%20H19.2%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%221.4%22%2F%3E%3Ccircle%20cx%3D%2214.5%22%20cy%3D%229.2%22%20r%3D%225.3%22%20fill%3D%22%23d99b66%22%2F%3E%3Ccircle%20cx%3D%2212.7%22%20cy%3D%228.4%22%20r%3D%220.95%22%20fill%3D%22%235c3d46%22%20stroke%3D%22none%22%2F%3E%3Ccircle%20cx%3D%2216.3%22%20cy%3D%228.4%22%20r%3D%220.95%22%20fill%3D%22%235c3d46%22%20stroke%3D%22none%22%2F%3E%3Cellipse%20cx%3D%2211.3%22%20cy%3D%229.9%22%20rx%3D%221.15%22%20ry%3D%220.7%22%20fill%3D%22%23ffb7c5%22%20stroke%3D%22none%22%2F%3E%3Cellipse%20cx%3D%2217.7%22%20cy%3D%229.9%22%20rx%3D%221.15%22%20ry%3D%220.7%22%20fill%3D%22%23ffb7c5%22%20stroke%3D%22none%22%2F%3E%3Cpath%20d%3D%22M13%2010.9%20Q14.5%2012.3%2016%2010.9%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%221.2%22%2F%3E%3Cpath%20d%3D%22M14.5%2014.6%20L12.2%2013.5%20V15.7%20Z%20M14.5%2014.6%20L16.8%2013.5%20V15.7%20Z%22%20fill%3D%22%23e56b82%22%20stroke%3D%22%237a4f5a%22%20stroke-width%3D%220.9%22%2F%3E%3Ccircle%20cx%3D%2214.5%22%20cy%3D%2218.1%22%20r%3D%221.25%22%20fill%3D%22%23a8dcc0%22%20stroke%3D%22%237a4f5a%22%20stroke-width%3D%220.8%22%2F%3E%3Ccircle%20cx%3D%2214.5%22%20cy%3D%2221.1%22%20r%3D%221.25%22%20fill%3D%22%23ff85a2%22%20stroke%3D%22%237a4f5a%22%20stroke-width%3D%220.8%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 10 6, auto;
+            }
+            body.theme-christmas a, body.theme-christmas button, body.theme-christmas [onclick], body.theme-christmas .tag-pill {
+                cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cg%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6.8%2012.2%20C5.2%207.2%2C%2010.6%203.5%2C%2014.8%207.5%20L25.6%2025.4%22%20fill%3D%22none%22%20stroke%3D%22%237a4f5a%22%20stroke-width%3D%227.2%22%2F%3E%3Cpath%20d%3D%22M6.8%2012.2%20C5.2%207.2%2C%2010.6%203.5%2C%2014.8%207.5%20L25.6%2025.4%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%224.6%22%2F%3E%3Cpath%20d%3D%22M6.8%2012.2%20C5.2%207.2%2C%2010.6%203.5%2C%2014.8%207.5%20L25.6%2025.4%22%20fill%3D%22none%22%20stroke%3D%22%23e56b82%22%20stroke-width%3D%224.6%22%20stroke-dasharray%3D%223.1%203.3%22%2F%3E%3Cg%20transform%3D%22translate%2817.5%2C12.2%29%20rotate%28-30%29%22%20stroke%3D%22%237a4f5a%22%20stroke-width%3D%221.05%22%3E%3Cellipse%20cx%3D%22-3.3%22%20cy%3D%22-0.4%22%20rx%3D%222.9%22%20ry%3D%221.8%22%20transform%3D%22rotate%28-18%20-3.3%20-0.4%29%22%20fill%3D%22%23a8dcc0%22%2F%3E%3Cellipse%20cx%3D%223.3%22%20cy%3D%22-0.4%22%20rx%3D%222.9%22%20ry%3D%221.8%22%20transform%3D%22rotate%2818%203.3%20-0.4%29%22%20fill%3D%22%23a8dcc0%22%2F%3E%3Ccircle%20cx%3D%220%22%20cy%3D%220%22%20r%3D%221.4%22%20fill%3D%22%23ffe082%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%224.5%22%20cy%3D%225.2%22%20r%3D%221.2%22%20fill%3D%22%23ffe082%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 8 6, pointer !important;
+            }
+            body.theme-christmas.snowball-mode, body.theme-christmas.snowball-mode * {
+                cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%229.5%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%237cc2fc%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%2212.5%22%20cy%3D%2212.5%22%20r%3D%222.4%22%20fill%3D%22%23e0f3ff%22%2F%3E%3Ccircle%20cx%3D%2219.5%22%20cy%3D%2219.5%22%20r%3D%221.2%22%20fill%3D%22%23bce2ff%22%2F%3E%3C%2Fsvg%3E") 16 16, crosshair !important;
+            }
+            body.theme-christmas.snowball-mode [data-no-snowball="true"],
+            body.theme-christmas.snowball-mode [data-no-snowball="true"] *,
+            body.theme-christmas.snowball-mode .modal,
+            body.theme-christmas.snowball-mode .modal * {
+                cursor: auto !important;
+            }
+            body.theme-christmas.snowball-mode [data-no-snowball="true"] button,
+            body.theme-christmas.snowball-mode [data-no-snowball="true"] a,
+            body.theme-christmas.snowball-mode .modal button,
+            body.theme-christmas.snowball-mode .modal a {
+                cursor: pointer !important;
+            }
+            body.theme-christmas.snowball-mode [data-no-snowball="true"] input[type="text"],
+            body.theme-christmas.snowball-mode .modal input[type="text"] {
+                cursor: text !important;
+            }
+            body.theme-tet {
+                cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cg%20stroke%3D%22%237a4f5a%22%20stroke-width%3D%221.35%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M13%2013%20L26.5%2026.5%22%20stroke%3D%22%239c6b4e%22%20stroke-width%3D%223%22%2F%3E%3Cg%20transform%3D%22translate(10%2C10)%22%3E%3Ccircle%20cx%3D%220%22%20cy%3D%22-5.2%22%20r%3D%223.6%22%20fill%3D%22%23ffb7c5%22%2F%3E%3Ccircle%20cx%3D%225%22%20cy%3D%22-1.6%22%20r%3D%223.6%22%20fill%3D%22%23ffb7c5%22%2F%3E%3Ccircle%20cx%3D%223.1%22%20cy%3D%224.2%22%20r%3D%223.6%22%20fill%3D%22%23ffb7c5%22%2F%3E%3Ccircle%20cx%3D%22-3.1%22%20cy%3D%224.2%22%20r%3D%223.6%22%20fill%3D%22%23ffb7c5%22%2F%3E%3Ccircle%20cx%3D%22-5%22%20cy%3D%22-1.6%22%20r%3D%223.6%22%20fill%3D%22%23ffb7c5%22%2F%3E%3Ccircle%20cx%3D%220%22%20cy%3D%220%22%20r%3D%222.2%22%20fill%3D%22%23ffe082%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E") 9 9, auto;
+            }
+            body.theme-tet a, body.theme-tet button, body.theme-tet [onclick], body.theme-tet .tag-pill {
+                cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cg%20stroke%3D%22%237a4f5a%22%20stroke-width%3D%221.35%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M14%2014%20L27%2027%22%20stroke%3D%22%23ef6b7e%22%20stroke-width%3D%223%22%2F%3E%3Cellipse%20cx%3D%2210%22%20cy%3D%2210.5%22%20rx%3D%226.2%22%20ry%3D%225.8%22%20fill%3D%22%23ff8da1%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%223.8%22%20width%3D%226%22%20height%3D%222%22%20rx%3D%221%22%20fill%3D%22%23ffe082%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2215.5%22%20width%3D%226%22%20height%3D%222%22%20rx%3D%221%22%20fill%3D%22%23ffe082%22%2F%3E%3Cpath%20d%3D%22M10%2017.5%20V21.5%22%20stroke%3D%22%23f7be4b%22%20stroke-width%3D%221.5%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 9 9, pointer !important;
+            }
+            body.theme-christmas input[type="text"], body.theme-christmas textarea,
+            body.theme-tet input[type="text"], body.theme-tet textarea {
+                cursor: text !important;
+            }
+        }
+
+        /* 📢 KHUNG NOTICE TRƯỢT MŨI TÊN (PHÍA TRÊN ĐÀN BÒ) */
+        .notice-carousel-box {
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px dashed #ffc2d1;
+            border-radius: 20px;
+            box-shadow: inset 0 2px 6px rgba(255, 183, 197, 0.14);
+            transition: border-color 0.25s ease;
+        }
+        body.theme-christmas .notice-carousel-box { border-color: #b7dcc8; box-shadow: inset 0 2px 6px rgba(150, 205, 175, 0.15); }
+        body.theme-tet .notice-carousel-box { border-color: #f6c49e; box-shadow: inset 0 2px 6px rgba(240, 170, 120, 0.15); }
+        .notice-arrow-btn {
+            width: 28px; height: 28px;
+            border-radius: 9999px;
+            background: #ffffff;
+            border: 1.5px solid #ffd1dc;
+            color: #e85d7c;
+            display: inline-flex; align-items: center; justify-content: center;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+            flex-shrink: 0;
+        }
+        .notice-arrow-btn:hover { background: #fff0f4; transform: scale(1.08); }
+        body.theme-christmas .notice-arrow-btn { border-color: #b7dcc8; color: #c94e67; }
+        body.theme-tet .notice-arrow-btn { border-color: #f6c49e; color: #d64e64; }
+        .notice-dot { width: 6px; height: 6px; border-radius: 9999px; background: #ffd1dc; transition: all 0.25s ease; cursor: pointer; }
+        .notice-dot.active { width: 18px; background: #ff85a2; }
+        body.theme-christmas .notice-dot { background: #cde8d9; }
+        body.theme-christmas .notice-dot.active { background: #e56b82; }
+        body.theme-tet .notice-dot { background: #fbdac1; }
+        body.theme-tet .notice-dot.active { background: #ef6b7e; }
+
+        /* 🎨 THANH TỰ DO ĐỔI THEME */
+        .theme-pill-btn {
+            background: rgba(255, 255, 255, 0.94);
+            border: 1.5px solid #ffd1dc;
+            color: #7a4f5a;
+            border-radius: 9999px;
+            padding: 3px 10px;
+            font-size: 11px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.2s ease;
+        }
+        .theme-pill-btn:hover { transform: translateY(-1px); border-color: #ff85a2; }
+        .theme-pill-btn.active {
+            background: var(--melody-bright-pink);
+            border-color: #ffffff;
+            color: #ffffff;
+            box-shadow: 0 3px 0px rgba(229, 107, 130, 0.35);
+        }
+        body.theme-christmas .theme-pill-btn:not(.active) { border-color: #bfe2cf; }
+        body.theme-tet .theme-pill-btn:not(.active) { border-color: #f8cbb0; }
+
+        .xmas-controls-wrap {
+            display: inline-flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .snowball-toggle-btn {
+            background: #eef9ff;
+            border: 1.5px dashed #8cc9fa;
+            color: #3e7aa8;
+            border-radius: 9999px;
+            padding: 3px 10px;
+            font-size: 11px;
+            font-weight: 700;
+            display: none !important;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+        }
+        body.theme-christmas .snowball-toggle-btn {
+            display: inline-flex !important;
+        }
+        .snowball-toggle-btn:hover { transform: translateY(-1px); }
+        .snowball-toggle-btn.active {
+            background: #67b4f5;
+            border-style: solid;
+            border-color: #ffffff;
+            color: #ffffff;
+            box-shadow: 0 3px 0px rgba(80, 150, 210, 0.38);
+        }
+        .snowball-ach-btn {
+            background: #fff5f8;
+            border: 1.5px solid #f4b4c2;
+            color: #c94e67;
+            border-radius: 9999px;
+            padding: 3px 10px;
+            font-size: 11px;
+            font-weight: 700;
+            display: none !important;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+            box-shadow: 0 2px 0px #f7d6df;
+            transition: all 0.2s ease;
+        }
+        .snowball-ach-btn.event-visible {
+            display: inline-flex !important;
+        }
+        .snowball-ach-btn.summary-mode {
+            background: #fffdf0;
+            border-color: #f7c768;
+            color: #a86f24;
+            box-shadow: 0 2px 0px #fae2a5;
+        }
+        .snowball-ach-btn:hover {
+            transform: translateY(-1px);
+            border-color: #e56b82;
+            background: #ffffff;
+        }
+        .snow-badge-chip {
+            border-radius: 14px;
+            padding: 6px 8px;
+            border: 1.5px dashed #cde8d9;
+            background: #f8fcfa;
+            color: #8ea59a;
+            transition: all 0.2s ease;
+        }
+        .snow-badge-chip.unlocked {
+            border-style: solid;
+            border-color: #f4a3b4;
+            background: #fff6f8;
+            color: #704F55;
+            box-shadow: 0 2px 0px #f8d4dc;
+        }
+        .snow-badge-chip.hidden-locked {
+            border-style: dashed;
+            border-color: #d8c6f2;
+            background: #faf7ff;
+            color: #9c86bd;
+        }
+        .snow-badge-chip.hidden-unlocked {
+            border-style: solid;
+            border-color: #f2be66;
+            background: linear-gradient(135deg, #fffdf2 0%, #fff4f7 100%);
+            color: #704F55;
+            box-shadow: 0 2px 0px #f7d89c;
+        }
+
+        /* ⬆️ NÚT TOP GỌN CHO ĐT & PC */
+        #back-to-top-btn {
+            position: fixed;
+            right: 16px;
+            bottom: 18px;
+            width: 44px;
+            height: 44px;
+            border-radius: 9999px;
+            background: #fff9fb;
+            border: 2.5px solid #ffb7c5;
+            color: #e85d7c;
+            box-shadow: inset 0 0 0 2px #ffffff, 0 4px 0px #ffd6e0, 0 8px 18px rgba(255, 133, 162, 0.24);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 45;
+            opacity: 0;
+            transform: translateY(14px) scale(0.9);
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        #back-to-top-btn.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+        #back-to-top-btn:hover { transform: translateY(-3px) scale(1.06); }
+        #back-to-top-btn:active { transform: translateY(1px) scale(0.96); }
+        body.theme-christmas #back-to-top-btn { border-color: #a9d6be; color: #c94e67; box-shadow: inset 0 0 0 2px #ffffff, 0 4px 0px #cde8d9, 0 8px 16px rgba(105, 168, 138, 0.22); }
+        body.theme-tet #back-to-top-btn { border-color: #f6be96; color: #d64e64; box-shadow: inset 0 0 0 2px #ffffff, 0 4px 0px #fcdbbf, 0 8px 16px rgba(235, 130, 100, 0.22); }
+
+        /* ❄️ CANVAS TUYẾT RƠI / HOA ĐÀO + PHÁO HOA PASTEL & NÉM TUYẾT */
+        #seasonal-ambient-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 35;
+        }
+        .snowball-projectile {
+            position: fixed;
+            width: 18px;
+            height: 18px;
+            border-radius: 9999px;
+            background: radial-gradient(circle at 35% 35%, #ffffff 0%, #e4f4ff 75%, #bfe0f8 100%);
+            border: 1.5px solid #8cc9fa;
+            box-shadow: 0 3px 8px rgba(120, 180, 230, 0.4);
+            pointer-events: none;
+            z-index: 9998;
+            transition: transform 0.32s cubic-bezier(0.22, 0.78, 0.38, 1), opacity 0.12s ease;
+        }
+        .snowball-splat {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            transform: translate(-50%, -50%) scale(0.4);
+            animation: snowSplatPop 0.95s ease-out forwards;
+        }
+        @keyframes snowSplatPop {
+            0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.35); }
+            18%  { opacity: 1; transform: translate(-50%, -50%) scale(1.08); }
+            70%  { opacity: 0.9; transform: translate(-50%, -50%) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -56%) scale(0.95); }
+        }
+        .snowball-toast {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            background: #ffffff;
+            border: 1.5px dashed #8cc9fa;
+            color: #4d7ea8;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 9999px;
+            box-shadow: 0 4px 10px rgba(120, 180, 230, 0.25);
+            white-space: nowrap;
+            animation: snowToastFloat 1.25s ease-out forwards;
+        }
+        @keyframes snowToastFloat {
+            0%   { opacity: 0; transform: translate(-50%, -20%) scale(0.8); }
+            20%  { opacity: 1; transform: translate(-50%, -90%) scale(1); }
+            80%  { opacity: 1; transform: translate(-50%, -140%) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -175%) scale(0.92); }
+        }
+
     </style>
 </head>
 <body class="min-h-screen relative">
@@ -1470,7 +1924,7 @@
     <div id="harem-screen" class="hidden max-w-5xl mx-auto px-4 py-8 relative z-10">
         
         <!-- 🌸 KHUNG VƯỜN HOA CÔNG CHÚA (MARQUEE + THANH CÔNG CỤ + VƯỜN HOA TOÀN CẢNH) 🌸 -->
-        <div class="garden-header-card p-4 sm:p-5 pb-36 sm:pb-40 mb-8">
+        <div id="garden-header-card" class="garden-header-card p-4 sm:p-5 pb-36 sm:pb-40 mb-8">
             <!-- Hàng 1: Dải ruy-băng nơ & hoa vintage chạy chữ -->
             <div class="garden-marquee-wrap">
                 <!-- Nơ ruy-băng hồng phấn bên trái -->
@@ -1501,7 +1955,7 @@
                 <div class="garden-marquee-pill py-2.5 px-7 sm:px-9 flex items-center gap-2">
                     <span class="text-[#ff9eb5] text-xs shrink-0 select-none">✦</span>
                     <div class="marquee-container text-[#e85d7c] font-bold text-xs sm:text-sm">
-                        <div class="marquee-content">
+                        <div id="garden-marquee-text" class="marquee-content">
                             ⋆ ˚｡⋆୨♡୧⋆ ˚｡⋆ Chào mừng công chúa giá lâm! Hôm nay người muốn lật thẻ bài của ai? 🍓 Đừng quên thả tim cho chatbot công chúa yêu thích nhé! ⋆ ˚｡⋆୨♡୧⋆ ˚｡⋆
                         </div>
                     </div>
@@ -1527,7 +1981,18 @@
                     </button>
 
                     <button onclick="openFortuneCookie()" class="garden-nav-btn w-full lg:w-auto px-2 sm:px-3.5 py-2 text-[11px] sm:text-sm font-bold flex items-center justify-center gap-1.5">
-                        <i class="fas fa-cookie-bite text-amber-500"></i> Bánh Quy May Mắn
+                        <span class="non-tet-inline inline-flex items-center gap-1.5"><i class="fas fa-cookie-bite text-amber-500"></i> Bánh Quy May Mắn</span>
+                        <span class="tet-inline items-center gap-1.5">
+                            <svg class="w-4 h-4 shrink-0" viewBox="0 0 20 20" fill="none">
+                                <line x1="7.5" y1="3.5" x2="8.5" y2="9.5" stroke="#d99b66" stroke-width="1.6" stroke-linecap="round"/>
+                                <line x1="10.2" y1="2.2" x2="10.2" y2="9.5" stroke="#f0b65b" stroke-width="1.6" stroke-linecap="round"/>
+                                <line x1="12.8" y1="3.8" x2="11.8" y2="9.5" stroke="#d99b66" stroke-width="1.6" stroke-linecap="round"/>
+                                <path d="M5.5 8.5 H14.5 L13.6 17.2 C13.5 18, 12.8 18.5, 12 18.5 H8 C7.2 18.5, 6.5 18, 6.4 17.2 Z" fill="#ef6b7e" stroke="#7a4f5a" stroke-width="1.3" stroke-linejoin="round"/>
+                                <rect x="6" y="10.5" width="8" height="2" fill="#ffe082"/>
+                                <rect x="8.8" y="13.5" width="2.4" height="2.4" transform="rotate(45 10 14.7)" fill="#ffe082"/>
+                            </svg>
+                            <span>Rút Quẻ Đầu Năm</span>
+                        </span>
                     </button>
 
                     <div class="garden-nav-btn col-span-2 lg:col-span-1 w-full lg:w-auto px-2.5 sm:px-3 py-1.5 flex items-center justify-center gap-2">
@@ -1547,6 +2012,65 @@
                 <div class="garden-stats-pill py-2 px-2 sm:px-4 font-bold text-[11px] sm:text-sm grid grid-cols-2 lg:flex items-center text-center divide-x-2 divide-dashed divide-pink-200 shrink-0">
                     <div class="px-1.5 lg:pr-3 leading-tight sm:whitespace-nowrap">🍓 Hậu cung: <span id="total-count" class="text-[#ff6181]">0</span> tú nữ</div>
                     <div class="px-1.5 lg:pl-3 leading-tight sm:whitespace-nowrap">💃🏻 Ghé thăm: <span id="visitor-count" class="text-[#ff6181]">0</span> lượt</div>
+                </div>
+            </div>
+
+
+            <!-- 🎨 Hàng 2.5: Tự do đổi giao diện + Chế độ Ném Tuyết (Giáng Sinh) -->
+            <div class="mt-3 flex flex-wrap items-center justify-between gap-2 relative z-10" data-no-snowball="true">
+                <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Chọn giao diện">
+                    <button type="button" onclick="setSeasonalPreference('auto')" data-theme-opt="auto" class="theme-pill-btn">
+                        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="6.5" stroke="currentColor" stroke-width="1.5"/><path d="M9 5.5 V9 L11.5 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                        <span>Tự động</span>
+                    </button>
+                    <button type="button" onclick="setSeasonalPreference('default')" data-theme-opt="default" class="theme-pill-btn">
+                        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="5.5" r="2.5" fill="#ffb7c5" stroke="#8c5e69" stroke-width="1"/><circle cx="12.2" cy="8.1" r="2.5" fill="#ffb7c5" stroke="#8c5e69" stroke-width="1"/><circle cx="11" cy="11.9" r="2.5" fill="#ffb7c5" stroke="#8c5e69" stroke-width="1"/><circle cx="7" cy="11.9" r="2.5" fill="#ffb7c5" stroke="#8c5e69" stroke-width="1"/><circle cx="5.8" cy="8.1" r="2.5" fill="#ffb7c5" stroke="#8c5e69" stroke-width="1"/><circle cx="9" cy="9" r="1.6" fill="#ffe699"/></svg>
+                        <span>Vườn Hoa</span>
+                    </button>
+                    <button type="button" onclick="setSeasonalPreference('christmas')" data-theme-opt="christmas" class="theme-pill-btn">
+                        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 18 18" fill="none"><path d="M9 2.5 L14 9 H11.5 L15 14 H3 L6.5 9 H4 Z" fill="#a8d8b9" stroke="#5c4249" stroke-width="1.1" stroke-linejoin="round"/><rect x="7.8" y="14" width="2.4" height="2.2" fill="#b3846a"/></svg>
+                        <span>Giáng Sinh</span>
+                    </button>
+                    <button type="button" onclick="setSeasonalPreference('tet')" data-theme-opt="tet" class="theme-pill-btn">
+                        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 18 18" fill="none"><rect x="4" y="2.5" width="10" height="13" rx="2.2" fill="#f27d91" stroke="#7a4f5a" stroke-width="1.1"/><path d="M4 6 Q9 9 14 6" stroke="#ffe082" stroke-width="1.1"/><rect x="7.6" y="7.8" width="2.8" height="2.8" transform="rotate(45 9 9.2)" fill="#ffe082"/></svg>
+                        <span>Tết</span>
+                    </button>
+                </div>
+
+                <div class="xmas-controls-wrap">
+                    <button type="button" id="snowball-mode-btn" onclick="toggleSnowballMode()" class="snowball-toggle-btn">
+                        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="6.2" fill="#ffffff" stroke="#67b4f5" stroke-width="1.5"/><circle cx="7" cy="7" r="1.5" fill="#d9f0ff"/></svg>
+                        <span id="snowball-mode-label">Ném tuyết: TẮT</span>
+                    </button>
+                    <button type="button" id="snowball-ach-btn" onclick="openSnowballAchievementModal()" class="snowball-ach-btn">
+                        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 18 18" fill="none">
+                            <path d="M5 3.5 H13 V7.8 C13 10.2, 11.2 12, 9 12 C6.8 12, 5 10.2, 5 7.8 Z" fill="#ffe082" stroke="#8c5e69" stroke-width="1.2" stroke-linejoin="round"/>
+                            <path d="M5 5 H3.2 C2.8 7.5, 3.8 8.8, 5.4 8.8 M13 5 H14.8 C15.2 7.5, 14.2 8.8, 12.6 8.8" stroke="#8c5e69" stroke-width="1.15" stroke-linecap="round"/>
+                            <path d="M9 12 V14.5 M6.4 15 H11.6" stroke="#8c5e69" stroke-width="1.3" stroke-linecap="round"/>
+                        </svg>
+                        <span id="snowball-ach-btn-label">Thành tựu tuyết</span>
+                        <span id="global-snowball-mini-count" class="px-1.5 py-0.5 rounded-full bg-[#ffe8ee] text-[#d4526b] text-[10px] leading-none">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 📢 Hàng 3: Khung Notice gọn gàng (trượt mũi tên + vuốt tay, nằm trên đàn bò) -->
+            <div id="notice-carousel" class="notice-carousel-box mt-2.5 px-2.5 sm:px-3.5 py-2 relative z-10" data-no-snowball="true">
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button type="button" onclick="stepNotice(-1)" aria-label="Thông báo trước" class="notice-arrow-btn">
+                        <i class="fas fa-chevron-left text-[10px]"></i>
+                    </button>
+                    <div class="flex-1 min-w-0 text-center">
+                        <p id="notice-slide-text" class="text-[11.5px] sm:text-xs font-semibold text-[#704F55] leading-snug min-h-[32px] sm:min-h-[24px] flex items-center justify-center flex-wrap gap-x-1"></p>
+                    </div>
+                    <button type="button" onclick="stepNotice(1)" aria-label="Thông báo tiếp" class="notice-arrow-btn">
+                        <i class="fas fa-chevron-right text-[10px]"></i>
+                    </button>
+                </div>
+                <div class="flex items-center justify-center gap-1.5 mt-1" id="notice-dots">
+                    <button type="button" onclick="goNotice(0)" class="notice-dot active" aria-label="Trang 1"></button>
+                    <button type="button" onclick="goNotice(1)" class="notice-dot" aria-label="Trang 2"></button>
+                    <button type="button" onclick="goNotice(2)" class="notice-dot" aria-label="Trang 3"></button>
                 </div>
             </div>
 
@@ -1590,17 +2114,168 @@
                         <circle cx="-12.5" cy="-6.8" r="1.6" fill="#5c3d46"/>
                         <circle cx="-12.9" cy="-7.2" r="0.5" fill="#ffffff"/>
                     </g>
+                    <!-- 🎅 Mũ Noel pastel cho Bé Bò (Giáng Sinh) -->
+                    <g id="cow-santa-hat">
+                        <path d="M-21 -12 C-20 -21, -10 -22, -6 -15 C-4 -13, -3 -11, -5 -10 C-9 -12, -16 -12, -21 -12 Z" fill="#f07c92" stroke="#8c5e69" stroke-width="1.35" stroke-linejoin="round"/>
+                        <rect x="-22" y="-13.5" width="14.5" height="3.6" rx="1.8" fill="#ffffff" stroke="#8c5e69" stroke-width="1.2"/>
+                        <circle cx="-4.2" cy="-10.2" r="2.4" fill="#ffffff" stroke="#8c5e69" stroke-width="1.2"/>
+                    </g>
+
+                    <!-- 🧣 Khăn len bạc hà kẻ sọc quấn cổ Bé Bò (Giáng Sinh) -->
+                    <g id="cow-winter-scarf-mint">
+                        <path d="M-12 0 Q-7 4 -3 0 L-4 5.5 Q-8 8.5 -13 4.5 Z" fill="#a8dcc0" stroke="#8c5e69" stroke-width="1.25" stroke-linejoin="round"/>
+                        <path d="M-9.5 1.8 L-10.2 5.4 M-6.2 2.4 L-6.8 6.1" stroke="#fff3b0" stroke-width="1.3" stroke-linecap="round"/>
+                        <path d="M-7.5 4.8 L-5.5 12.2 L-9.5 12.5 L-11 5.2 Z" fill="#b9e5ce" stroke="#8c5e69" stroke-width="1.2" stroke-linejoin="round"/>
+                        <path d="M-8.8 12.5 L-9.2 14.3 M-6.4 12.3 L-6.1 14.1" stroke="#8c5e69" stroke-width="1.1" stroke-linecap="round"/>
+                    </g>
+
+                    <!-- 🧣 Khăn len hồng dâu kẻ sọc quấn cổ Bé Bò (Giáng Sinh) -->
+                    <g id="cow-winter-scarf-pink">
+                        <path d="M-12 0 Q-7 4 -3 0 L-4 5.5 Q-8 8.5 -13 4.5 Z" fill="#ffb3c6" stroke="#8c5e69" stroke-width="1.25" stroke-linejoin="round"/>
+                        <path d="M-9.5 1.8 L-10.2 5.4 M-6.2 2.4 L-6.8 6.1" stroke="#ffffff" stroke-width="1.3" stroke-linecap="round"/>
+                        <path d="M-7.5 4.8 L-5.5 12.2 L-9.5 12.5 L-11 5.2 Z" fill="#ffc6d4" stroke="#8c5e69" stroke-width="1.2" stroke-linejoin="round"/>
+                        <path d="M-8.8 12.5 L-9.2 14.3 M-6.4 12.3 L-6.1 14.1" stroke="#8c5e69" stroke-width="1.1" stroke-linecap="round"/>
+                    </g>
+
+                    <!-- 🌸 Hoa đào mini cài tai Bé Bò (Tết) -->
+                    <g id="cow-tet-blossom" transform="translate(-9, -12.5) scale(0.62)">
+                        <circle cx="0" cy="-4.5" r="3.2" fill="#ffb7c5" stroke="#8c5e69" stroke-width="1.4"/>
+                        <circle cx="4.3" cy="-1.4" r="3.2" fill="#ffb7c5" stroke="#8c5e69" stroke-width="1.4"/>
+                        <circle cx="2.7" cy="3.6" r="3.2" fill="#ffb7c5" stroke="#8c5e69" stroke-width="1.4"/>
+                        <circle cx="-2.7" cy="3.6" r="3.2" fill="#ffb7c5" stroke="#8c5e69" stroke-width="1.4"/>
+                        <circle cx="-4.3" cy="-1.4" r="3.2" fill="#ffb7c5" stroke="#8c5e69" stroke-width="1.4"/>
+                        <circle cx="0" cy="0" r="1.9" fill="#ffe082"/>
+                    </g>
+
                 </defs>
 
                 <!-- Đồi cỏ pastel 2 tầng -->
-                <path d="M0 131 Q125 111 250 127 T500 123 T750 127 T1000 119 L1000 155 L0 155 Z" fill="#e8f5cc"/>
-                <path d="M0 139 Q160 125 320 137 T660 133 T1000 137 L1000 155 L0 155 Z" fill="#d5ecad"/>
+                <path class="meadow-hill-back" d="M0 131 Q125 111 250 127 T500 123 T750 127 T1000 119 L1000 155 L0 155 Z" fill="#e8f5cc"/>
+                <path class="meadow-hill-front" d="M0 139 Q160 125 320 137 T660 133 T1000 137 L1000 155 L0 155 Z" fill="#d5ecad"/>
 
                 <!-- Cỏ mềm lưa thưa -->
-                <path d="M88 141 Q85 130 80 123 M92 141 Q96 129 100 124 M285 139 Q282 127 278 121 M482 139 Q485 128 490 121 M692 140 Q688 129 684 123 M898 140 Q902 129 906 123" stroke="#9ec96b" stroke-width="2" stroke-linecap="round"/>
+                <path class="meadow-grass" d="M88 141 Q85 130 80 123 M92 141 Q96 129 100 124 M285 139 Q282 127 278 121 M482 139 Q485 128 490 121 M692 140 Q688 129 684 123 M898 140 Q902 129 906 123" stroke="#9ec96b" stroke-width="2" stroke-linecap="round"/>
 
-                <!-- 🌸 HÀNG HOA 5 SẮC DƯỚI CHÂN VƯỜN 🌸 -->
-                <g transform="translate(0, 65)">
+                <!-- ❄️🎄 CẢNH ĐỒNG TUYẾT GIÁNG SINH (CHỈ HIỆN KHI BẬT THEME GIÁNG SINH) 🎄❄️ -->
+                <g class="xmas-only">
+                    <!-- Ụ tuyết nhỏ trang trí dọc đồi -->
+                    <ellipse cx="95" cy="144" rx="44" ry="12" fill="#ffffff" fill-opacity="0.72"/>
+                    <ellipse cx="455" cy="146" rx="52" ry="11" fill="#ffffff" fill-opacity="0.65"/>
+                    <ellipse cx="890" cy="144" rx="58" ry="13" fill="#ffffff" fill-opacity="0.72"/>
+
+                    <!-- Cây thông Noel pastel bên trái -->
+                    <g transform="translate(66, 80)">
+                        <rect x="-4" y="47" width="8" height="12" rx="2" fill="#c69c84" stroke="#8c5e69" stroke-width="1.5"/>
+                        <path d="M0 4 L-20 30 H-11 L-24 49 H24 L11 30 H20 Z" fill="#a8d8b9" stroke="#8c5e69" stroke-width="1.6" stroke-linejoin="round"/>
+                        <path d="M-8 14 Q0 19 8 14 M-14 31 Q0 36 14 31" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+                        <polygon points="0,-5 2.4,0.8 8.5,1.2 3.8,5 5.2,11 0,7.8 -5.2,11 -3.8,5 -8.5,1.2 -2.4,0.8" fill="#ffe082" stroke="#8c5e69" stroke-width="1.2" stroke-linejoin="round"/>
+                        <circle cx="-6" cy="24" r="2.4" fill="#ff85a2"/>
+                        <circle cx="7" cy="37" r="2.4" fill="#ffe082"/>
+                        <circle cx="-8" cy="41" r="2.2" fill="#bce2ff"/>
+                        <!-- Hộp quà dưới gốc cây -->
+                        <rect x="14" y="46" width="13" height="11" rx="2" fill="#ffb7c5" stroke="#8c5e69" stroke-width="1.3"/>
+                        <path d="M20.5 46 V57 M14 51.5 H27" stroke="#ffe082" stroke-width="1.8"/>
+                    </g>
+
+                    <!-- Cụm Hoa Giọt Tuyết (Snowdrop) dọc đường tuyết -->
+                    <g transform="translate(148, 128)" class="sway-slow">
+                        <path d="M0 16 C0 6, 4 0, 10 2" stroke="#7fa864" stroke-width="1.6" stroke-linecap="round"/>
+                        <path d="M10 2 C7 5, 7 10, 10 12 C13 10, 13 5, 10 2 Z" fill="#ffffff" stroke="#8c5e69" stroke-width="1.3"/>
+                        <circle cx="10" cy="11.5" r="1.4" fill="#a8dcc0"/>
+                    </g>
+                    <g transform="translate(310, 130)" class="sway-fast">
+                        <path d="M0 15 C0 5, -4 0, -9 2" stroke="#7fa864" stroke-width="1.6" stroke-linecap="round"/>
+                        <path d="M-9 2 C-12 5, -12 10, -9 12 C-6 10, -6 5, -9 2 Z" fill="#ffffff" stroke="#8c5e69" stroke-width="1.3"/>
+                        <circle cx="-9" cy="11.5" r="1.4" fill="#a8dcc0"/>
+                    </g>
+                    <g transform="translate(715, 129)" class="sway-slow">
+                        <path d="M0 15 C0 5, 4 0, 9 2" stroke="#7fa864" stroke-width="1.6" stroke-linecap="round"/>
+                        <path d="M9 2 C6 5, 6 10, 9 12 C12 10, 12 5, 9 2 Z" fill="#ffffff" stroke="#8c5e69" stroke-width="1.3"/>
+                        <circle cx="9" cy="11.5" r="1.4" fill="#a8dcc0"/>
+                    </g>
+
+                    <!-- Bé Người Tuyết pastel đáng yêu bên phải -->
+                    <g transform="translate(874, 125)">
+                        <ellipse cx="0" cy="9" rx="13.5" ry="11.5" fill="#ffffff" stroke="#8c5e69" stroke-width="1.6"/>
+                        <circle cx="0" cy="-6" r="9.5" fill="#ffffff" stroke="#8c5e69" stroke-width="1.6"/>
+                        <!-- Tay cành cây -->
+                        <path d="M-12 5 L-21 -1 M12 5 L21 -2" stroke="#9c6b4e" stroke-width="1.6" stroke-linecap="round"/>
+                        <!-- Khăn len bạc hà -->
+                        <rect x="-8" y="1" width="16" height="4.2" rx="2.1" fill="#a8dcc0" stroke="#8c5e69" stroke-width="1.2"/>
+                        <path d="M3 4.5 L6 12 L2 12.5 L0 5 Z" fill="#a8dcc0" stroke="#8c5e69" stroke-width="1.2" stroke-linejoin="round"/>
+                        <!-- Mũ len hồng -->
+                        <path d="M-8 -12 C-7 -20, 7 -20, 8 -12 Z" fill="#f07c92" stroke="#8c5e69" stroke-width="1.4"/>
+                        <rect x="-9.5" y="-13" width="19" height="3.6" rx="1.8" fill="#ffffff" stroke="#8c5e69" stroke-width="1.2"/>
+                        <circle cx="0" cy="-20.5" r="2.4" fill="#ffffff" stroke="#8c5e69" stroke-width="1.2"/>
+                        <!-- Mặt người tuyết -->
+                        <circle cx="-3.3" cy="-7" r="1.4" fill="#5c3d46"/>
+                        <circle cx="3.3" cy="-7" r="1.4" fill="#5c3d46"/>
+                        <ellipse cx="-5.5" cy="-4.6" rx="1.7" ry="1" fill="#ffb7c5"/>
+                        <ellipse cx="5.5" cy="-4.6" rx="1.7" ry="1" fill="#ffb7c5"/>
+                        <path d="M0 -5.5 L5.5 -4.2 L0 -3 Z" fill="#ff9e6d" stroke="#8c5e69" stroke-width="0.9" stroke-linejoin="round"/>
+                        <circle cx="0" cy="8.5" r="1.3" fill="#8c5e69"/>
+                        <circle cx="0" cy="13" r="1.3" fill="#8c5e69"/>
+                    </g>
+
+                    <!-- Cây thông nhỏ góc phải -->
+                    <g transform="translate(944, 86) scale(0.9)">
+                        <rect x="-4" y="47" width="8" height="12" rx="2" fill="#c69c84" stroke="#8c5e69" stroke-width="1.5"/>
+                        <path d="M0 4 L-20 30 H-11 L-24 49 H24 L11 30 H20 Z" fill="#bce2c9" stroke="#8c5e69" stroke-width="1.6" stroke-linejoin="round"/>
+                        <path d="M-8 14 Q0 19 8 14 M-14 31 Q0 36 14 31" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+                        <circle cx="0" cy="1" r="3" fill="#ffe082" stroke="#8c5e69" stroke-width="1.2"/>
+                        <circle cx="5" cy="24" r="2.3" fill="#ff85a2"/>
+                        <circle cx="-6" cy="39" r="2.3" fill="#ffe082"/>
+                    </g>
+                </g>
+
+                <!-- 🌸🏮 CẢNH VƯỜN XUÂN NGÀY TẾT (CHỈ HIỆN KHI BẬT THEME TẾT) 🏮🌸 -->
+                <g class="tet-only">
+                    <!-- Cây Đào Phấn nở rộ bên trái -->
+                    <g transform="translate(64, 72)">
+                        <path d="M0 68 C-2 46, -4 28, -14 14 M-2 42 C8 32, 18 24, 26 18 M-4 32 C-16 26, -24 22, -30 16" stroke="#8f635d" stroke-width="3.2" stroke-linecap="round"/>
+                        <!-- Đèn lồng mini treo chắc trên cành đào, đung đưa nhẹ qua lại -->
+                        <g transform="translate(22, 20)">
+                            <g class="lantern-sway">
+                                <line x1="0" y1="0" x2="0" y2="5" stroke="#8c5e69" stroke-width="1.2"/>
+                                <ellipse cx="0" cy="12" rx="6.2" ry="7" fill="#ff8da1" stroke="#8c5e69" stroke-width="1.3"/>
+                                <path d="M-2.3 5.5 Q-3.8 12 -2.3 18.5 M2.3 5.5 Q3.8 12 2.3 18.5" stroke="#ffc2cf" stroke-width="0.9"/>
+                                <rect x="-3.2" y="4.5" width="6.4" height="2" rx="1" fill="#ffe082" stroke="#8c5e69" stroke-width="1"/>
+                                <rect x="-3.2" y="18.2" width="6.4" height="2" rx="1" fill="#ffe082" stroke="#8c5e69" stroke-width="1"/>
+                                <path d="M-1.5 20.5 L-2 25 M0 20.5 L0 26 M1.5 20.5 L2 25" stroke="#f7be4b" stroke-width="1.2" stroke-linecap="round"/>
+                            </g>
+                        </g>
+                        <!-- Các bông hoa đào -->
+                        <g transform="translate(-14, 14) scale(0.85)"><circle cx="0" cy="-5.5" r="4" fill="#ffb7c5" stroke="#8c5e69" stroke-width="1.3"/><circle cx="5.2" cy="-1.7" r="4" fill="#ffb7c5" stroke="#8c5e69" stroke-width="1.3"/><circle cx="3.2" cy="4.4" r="4" fill="#ffb7c5" stroke="#8c5e69" stroke-width="1.3"/><circle cx="-3.2" cy="4.4" r="4" fill="#ffb7c5" stroke="#8c5e69" stroke-width="1.3"/><circle cx="-5.2" cy="-1.7" r="4" fill="#ffb7c5" stroke="#8c5e69" stroke-width="1.3"/><circle cx="0" cy="0" r="2.3" fill="#ffe082"/></g>
+                        <g transform="translate(8, 28) scale(0.75)"><circle cx="0" cy="-5.5" r="4" fill="#ffc9d6" stroke="#8c5e69" stroke-width="1.4"/><circle cx="5.2" cy="-1.7" r="4" fill="#ffc9d6" stroke="#8c5e69" stroke-width="1.4"/><circle cx="3.2" cy="4.4" r="4" fill="#ffc9d6" stroke="#8c5e69" stroke-width="1.4"/><circle cx="-3.2" cy="4.4" r="4" fill="#ffc9d6" stroke="#8c5e69" stroke-width="1.4"/><circle cx="-5.2" cy="-1.7" r="4" fill="#ffc9d6" stroke="#8c5e69" stroke-width="1.4"/><circle cx="0" cy="0" r="2.3" fill="#ffe082"/></g>
+                        <g transform="translate(-26, 20) scale(0.7)"><circle cx="0" cy="-5.5" r="4" fill="#ffb7c5" stroke="#8c5e69" stroke-width="1.4"/><circle cx="5.2" cy="-1.7" r="4" fill="#ffb7c5" stroke="#8c5e69" stroke-width="1.4"/><circle cx="3.2" cy="4.4" r="4" fill="#ffb7c5" stroke="#8c5e69" stroke-width="1.4"/><circle cx="-3.2" cy="4.4" r="4" fill="#ffb7c5" stroke="#8c5e69" stroke-width="1.4"/><circle cx="-5.2" cy="-1.7" r="4" fill="#ffb7c5" stroke="#8c5e69" stroke-width="1.4"/><circle cx="0" cy="0" r="2.3" fill="#ffe082"/></g>
+                    </g>
+
+                    <!-- Hoa đào/mai nhỏ dọc đồi xuân -->
+                    <g transform="translate(152, 134) scale(0.7)" class="sway-slow"><circle cx="0" cy="-5" r="3.8" fill="#ffe082" stroke="#8c5e69" stroke-width="1.4"/><circle cx="4.8" cy="-1.5" r="3.8" fill="#ffe082" stroke="#8c5e69" stroke-width="1.4"/><circle cx="3" cy="4" r="3.8" fill="#ffe082" stroke="#8c5e69" stroke-width="1.4"/><circle cx="-3" cy="4" r="3.8" fill="#ffe082" stroke="#8c5e69" stroke-width="1.4"/><circle cx="-4.8" cy="-1.5" r="3.8" fill="#ffe082" stroke="#8c5e69" stroke-width="1.4"/><circle cx="0" cy="0" r="2.2" fill="#f08c4b"/></g>
+                    <g transform="translate(322, 135) scale(0.72)" class="sway-fast"><circle cx="0" cy="-5" r="3.8" fill="#ffb7c5" stroke="#8c5e69" stroke-width="1.4"/><circle cx="4.8" cy="-1.5" r="3.8" fill="#ffb7c5" stroke="#8c5e69" stroke-width="1.4"/><circle cx="3" cy="4" r="3.8" fill="#ffb7c5" stroke="#8c5e69" stroke-width="1.4"/><circle cx="-3" cy="4" r="3.8" fill="#ffb7c5" stroke="#8c5e69" stroke-width="1.4"/><circle cx="-4.8" cy="-1.5" r="3.8" fill="#ffb7c5" stroke="#8c5e69" stroke-width="1.4"/><circle cx="0" cy="0" r="2.2" fill="#ffe082"/></g>
+                    <g transform="translate(705, 135) scale(0.7)" class="sway-slow"><circle cx="0" cy="-5" r="3.8" fill="#ffe082" stroke="#8c5e69" stroke-width="1.4"/><circle cx="4.8" cy="-1.5" r="3.8" fill="#ffe082" stroke="#8c5e69" stroke-width="1.4"/><circle cx="3" cy="4" r="3.8" fill="#ffe082" stroke="#8c5e69" stroke-width="1.4"/><circle cx="-3" cy="4" r="3.8" fill="#ffe082" stroke="#8c5e69" stroke-width="1.4"/><circle cx="-4.8" cy="-1.5" r="3.8" fill="#ffe082" stroke="#8c5e69" stroke-width="1.4"/><circle cx="0" cy="0" r="2.2" fill="#f08c4b"/></g>
+
+                    <!-- Cây Mai Vàng bên phải kèm Bao Lì Xì treo cành -->
+                    <g transform="translate(932, 74)">
+                        <path d="M0 66 C2 44, 6 28, 16 14 M2 40 C-10 30, -20 24, -28 18 M5 30 C16 24, 24 20, 30 14" stroke="#8f635d" stroke-width="3.2" stroke-linecap="round"/>
+                        <!-- Bao lì xì treo chắc trên cành mai, đung đưa nhẹ qua lại -->
+                        <g transform="translate(-22, 22)">
+                            <g class="lantern-sway" style="animation-delay:0.9s">
+                                <line x1="0" y1="0" x2="0" y2="5" stroke="#8c5e69" stroke-width="1.2"/>
+                                <rect x="-5" y="5" width="10" height="13.5" rx="2" fill="#ef6b7e" stroke="#8c5e69" stroke-width="1.3"/>
+                                <path d="M-5 8.5 Q0 11.5 5 8.5" stroke="#ffe082" stroke-width="1.2"/>
+                                <rect x="-1.6" y="10.8" width="3.2" height="3.2" transform="rotate(45 0 12.4)" fill="#ffe082"/>
+                            </g>
+                        </g>
+                        <!-- Các bông hoa mai vàng kem -->
+                        <g transform="translate(15, 14) scale(0.85)"><circle cx="0" cy="-5.5" r="4" fill="#ffe082" stroke="#8c5e69" stroke-width="1.3"/><circle cx="5.2" cy="-1.7" r="4" fill="#ffe082" stroke="#8c5e69" stroke-width="1.3"/><circle cx="3.2" cy="4.4" r="4" fill="#ffe082" stroke="#8c5e69" stroke-width="1.3"/><circle cx="-3.2" cy="4.4" r="4" fill="#ffe082" stroke="#8c5e69" stroke-width="1.3"/><circle cx="-5.2" cy="-1.7" r="4" fill="#ffe082" stroke="#8c5e69" stroke-width="1.3"/><circle cx="0" cy="0" r="2.3" fill="#f08c4b"/></g>
+                        <g transform="translate(-8, 28) scale(0.76)"><circle cx="0" cy="-5.5" r="4" fill="#ffeb99" stroke="#8c5e69" stroke-width="1.4"/><circle cx="5.2" cy="-1.7" r="4" fill="#ffeb99" stroke="#8c5e69" stroke-width="1.4"/><circle cx="3.2" cy="4.4" r="4" fill="#ffeb99" stroke="#8c5e69" stroke-width="1.4"/><circle cx="-3.2" cy="4.4" r="4" fill="#ffeb99" stroke="#8c5e69" stroke-width="1.4"/><circle cx="-5.2" cy="-1.7" r="4" fill="#ffeb99" stroke="#8c5e69" stroke-width="1.4"/><circle cx="0" cy="0" r="2.3" fill="#f08c4b"/></g>
+                        <g transform="translate(26, 20) scale(0.7)"><circle cx="0" cy="-5.5" r="4" fill="#ffe082" stroke="#8c5e69" stroke-width="1.4"/><circle cx="5.2" cy="-1.7" r="4" fill="#ffe082" stroke="#8c5e69" stroke-width="1.4"/><circle cx="3.2" cy="4.4" r="4" fill="#ffe082" stroke="#8c5e69" stroke-width="1.4"/><circle cx="-3.2" cy="4.4" r="4" fill="#ffe082" stroke="#8c5e69" stroke-width="1.4"/><circle cx="-5.2" cy="-1.7" r="4" fill="#ffe082" stroke="#8c5e69" stroke-width="1.4"/><circle cx="0" cy="0" r="2.3" fill="#f08c4b"/></g>
+                    </g>
+                </g>
+
+                <!-- 🌸 HÀNG HOA 5 SẮC DƯỚI CHÂN VƯỜN (GIỮ 100% NGUYÊN BẢN THEME GỐC) 🌸 -->
+                <g class="default-only" transform="translate(0, 65)">
                     <g class="sway-slow">
                         <path d="M52 84 C51 66, 49 52, 48 38" stroke="#8c5e69" stroke-width="1.8" stroke-linecap="round"/>
                         <path d="M51 76 C41 68, 38 56, 41 50 C47 56, 50 66, 51 76 Z" fill="#b7de7b" stroke="#8c5e69" stroke-width="1.4"/>
@@ -1689,7 +2364,11 @@
                 <!-- 1. Bé Bò 1 (Nhân chứng trái - x=212, quay mặt sang phải) -->
                 <g transform="translate(212, 125)">
                     <g transform="scale(-0.84, 0.84)">
-                        <g class="cow-munch-a"><use href="#pastel-cow-art"/></g>
+                        <g class="cow-munch-a">
+                            <use href="#pastel-cow-art"/>
+                            <use href="#cow-santa-hat" class="xmas-only"/>
+                            <use href="#cow-tet-blossom" class="tet-only"/>
+                        </g>
                     </g>
                     <!-- Bong bóng ??? lúc UFO 1 bắt Bò 2 -->
                     <g transform="translate(10, -25)">
@@ -1710,7 +2389,11 @@
                 <!-- 2. Bé Bò 2 (NẠN NHÂN 1 - đi vào x=390 -> bị UFO Tím hút bay lên!) -->
                 <g class="cow2-track">
                     <g transform="scale(-0.92, 0.92)">
-                        <g class="cow-munch-v1"><use href="#pastel-cow-art"/></g>
+                        <g class="cow-munch-v1">
+                            <use href="#pastel-cow-art"/>
+                            <use href="#cow-winter-scarf-mint" class="xmas-only"/>
+                            <use href="#cow-tet-blossom" class="tet-only"/>
+                        </g>
                     </g>
                     <g transform="translate(18, -24)">
                         <g class="victim-alert-1">
@@ -1723,7 +2406,12 @@
                 <!-- 3. Bé Bò 3 (Nhân chứng giữa sân - x=512, luôn thấy rõ cả trên điện thoại) -->
                 <g transform="translate(512, 126)">
                     <g transform="scale(0.88, 0.88)">
-                        <g class="cow-munch-b"><use href="#pastel-cow-art"/></g>
+                        <g class="cow-munch-b">
+                            <use href="#pastel-cow-art"/>
+                            <use href="#cow-santa-hat" class="xmas-only"/>
+                            <use href="#cow-winter-scarf-pink" class="xmas-only"/>
+                            <use href="#cow-tet-blossom" class="tet-only"/>
+                        </g>
                     </g>
                     <!-- Bong bóng ?! lúc thấy Bò 2 bay lên -->
                     <g transform="translate(-8, -26)">
@@ -1744,7 +2432,11 @@
                 <!-- 4. Bé Bò 4 (NẠN NHÂN 2 - đi vào x=630 -> hóng chuyện xong bị UFO Xanh hốt luôn!) -->
                 <g class="cow4-track">
                     <g transform="scale(0.9, 0.9)">
-                        <g class="cow-munch-v2"><use href="#pastel-cow-art"/></g>
+                        <g class="cow-munch-v2">
+                            <use href="#pastel-cow-art"/>
+                            <use href="#cow-winter-scarf-pink" class="xmas-only"/>
+                            <use href="#cow-tet-blossom" class="tet-only"/>
+                        </g>
                     </g>
                     <!-- Lúc Bò 2 bị bắt thì Bò 4 còn đứng hỏi ??? -->
                     <g transform="translate(-10, -25)">
@@ -1765,7 +2457,11 @@
                 <!-- 5. Bé Bò 5 (Nhân chứng phải - x=792, quay mặt sang trái) -->
                 <g transform="translate(792, 124)">
                     <g transform="scale(0.84, 0.84)">
-                        <g class="cow-munch-a"><use href="#pastel-cow-art"/></g>
+                        <g class="cow-munch-a">
+                            <use href="#pastel-cow-art"/>
+                            <use href="#cow-santa-hat" class="xmas-only"/>
+                            <use href="#cow-tet-blossom" class="tet-only"/>
+                        </g>
                     </g>
                     <g transform="translate(-10, -25)">
                         <g class="react-p1">
@@ -2156,8 +2852,8 @@
             <div class="drip-text absolute top-1 left-0 z-0">꒷꒦︶꒷꒦︶ ๋ ࣭ ⭑꒷꒦ ꒷꒦︶꒷꒦︶</div>
             <button onclick="closeModal('fortune-cookie-modal')" class="absolute top-4 right-4 text-pink-400 hover:text-pink-600 text-xl z-10"><i class="fas fa-times"></i></button>
             
-            <div class="text-6xl mt-4 mb-2 animate-bounce">🥠</div>
-            <h2 class="font-title text-3xl text-yellow-600 mb-1 relative z-10">Bánh Quy May Mắn</h2>
+            <div id="fortune-modal-icon" class="text-6xl mt-4 mb-2 animate-bounce flex items-center justify-center">🥠</div>
+            <h2 id="fortune-modal-title" class="font-title text-3xl text-yellow-600 mb-1 relative z-10">Bánh Quy May Mắn</h2>
             <div class="kawaii-text text-pink-300 text-xs mb-4 relative z-10">──── ୨୧ ────</div>
             
             <h3 id="cookie-text" class="text-lg leading-relaxed text-[#704F55] font-semibold my-4 z-10 px-6 py-4 bg-yellow-50 rounded-2xl border-2 border-dashed border-yellow-200 w-full shadow-inner">
@@ -2234,7 +2930,7 @@
         <div onclick="closeModal('tos-modal')" class="modal-overlay absolute w-full h-full bg-gray-900/50 backdrop-blur-sm"></div>
         <div class="modal-container bg-white w-11/12 md:max-w-xl mx-auto rounded-3xl border-4 border-dashed border-pink-300 z-50 overflow-y-auto max-h-[90vh] shadow-2xl p-6 md:p-7 relative custom-scrollbar">
             <div class="drip-text absolute top-1 left-0 z-0">꒷꒦︶꒷꒦︶ ๋ ࣭ ⭑꒷꒦ ꒷꒦︶꒷꒦︶</div>
-            <button onclick="closeModal('tos-modal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-pink-50 text-pink-400 hover:bg-pink-500 hover:text-white hover:rotate-90 transition-all duration-300 flex items-center justify-center z-10"><i class="fas fa-times"></i></button>
+            <button onclick="closeModal('tos-modal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-pink-50 text-pink-400 hover:bg-pink-500 hover:text-white hover:rotate-90 transition-all duration-300 flex items-center justify-center z-30"><i class="fas fa-times"></i></button>
             
             <div class="text-center mt-2 mb-5 relative z-10">
                 <div class="kawaii-text text-pink-300 text-xs mb-1">⋆ ˚｡⋆୨♡୧⋆ ˚｡⋆</div>
@@ -2436,6 +3132,24 @@
         }
         const db = firebase.database();
 
+        // Cập nhật số tim & icon tim trực tiếp trên thẻ (không phá DOM -> 0 lag, 0 giật)
+        function updateVotesInPlace() {
+            const cards = document.querySelectorAll('#character-list [data-char-id]');
+            cards.forEach(card => {
+                const cid = Number(card.getAttribute('data-char-id'));
+                if (isNaN(cid)) return;
+                const countEl = document.getElementById(`vote-count-${cid}`);
+                const heartEl = document.getElementById(`vote-heart-${cid}`);
+                if (countEl) countEl.textContent = `${votes[cid] || 0} tim`;
+                if (heartEl) {
+                    const liked = !!userLikes[cid];
+                    heartEl.classList.toggle('text-pink-600', liked);
+                    heartEl.classList.toggle('scale-110', liked);
+                    heartEl.classList.toggle('text-pink-200', !liked);
+                }
+            });
+        }
+
         // 🌟 LẮNG NGHE LƯỢT LIKE REAL-TIME TỪ TẤT CẢ MỌI NGƯỜI
         db.ref('harem_votes').on('value', (snapshot) => {
             if (snapshot.exists()) {
@@ -2443,8 +3157,12 @@
             } else {
                 votes = {};
             }
-            // Tự động load lại giao diện khi có người khác bấm like
-            filterCharacters();
+            // Nếu danh sách đã hiển thị rồi thì chỉ cập nhật số tim tại chỗ để siêu mượt
+            if (document.querySelector('#character-list [data-char-id]')) {
+                updateVotesInPlace();
+            } else {
+                filterCharacters();
+            }
             renderLeaderboard();
         });
 
@@ -3209,6 +3927,395 @@
         let lastRenderSignature = '';
         const PAGE_SIZE = 20;
 
+
+        // ❄️🎄 BỘ 8 TRANG TRÍ GIÁNG SINH XEN KẼ LỚN - NHỎ THOÁNG MẮT (TUẦN LỘC / THÔNG MINI / SANTA / DÂY ĐÈN / 3 TẤT / HOA GIỌT TUYẾT / NGƯỜI TUYẾT / DÂY ĐÈN NGẮN) 🎄❄️
+        function getChristmasCardDoodle(index, isHorror = false) {
+            const presets = [
+                // 0 (LỚN — TR, hoặc TL nếu Horror): Xe trượt tuyết pastel & Bé Tuần Lộc mũi đỏ đeo chuông vàng
+                `<svg overflow="visible" class="seasonal-card-svg xmas-only absolute -top-9 ${isHorror ? 'left-3' : 'right-4'} w-36 h-14 pointer-events-none z-20" viewBox="0 0 144 56" fill="none">
+                    ${isHorror ? `<g transform="translate(144,0) scale(-1,1)">` : `<g>`}
+                        <path d="M8 46 C28 42, 58 43, 86 44 C106 41, 126 43, 136 46 C120 49, 92 49, 64 49 C38 49, 18 49, 8 46 Z" fill="#ffffff" stroke="#8c6973" stroke-width="1.2" stroke-linejoin="round"/>
+                        <path d="M46 30 Q62 36 80 31" stroke="#f0be6a" stroke-width="1.4" stroke-linecap="round"/>
+                        <!-- Bé Tuần Lộc pastel -->
+                        <g transform="translate(34, 30)">
+                            <path d="M-8 6 L-12 13 M-3 7 L-5 14 M5 7 L8 14 M10 5 L14 12" stroke="#b58367" stroke-width="2.1" stroke-linecap="round"/>
+                            <circle cx="13" cy="-1" r="2.6" fill="#fff5e6" stroke="#8c5e69" stroke-width="1.15"/>
+                            <rect x="-11" y="-5" width="23" height="13.5" rx="6.7" fill="#d9aa89" stroke="#8c5e69" stroke-width="1.35"/>
+                            <ellipse cx="0" cy="4.5" rx="7" ry="3.5" fill="#f3dfc8"/>
+                            <path d="M-9 -3 Q-6 2 -3 -2" stroke="#e56b82" stroke-width="2.6" stroke-linecap="round"/>
+                            <circle cx="-6.5" cy="2.6" r="2.7" fill="#ffe082" stroke="#8c5e69" stroke-width="1.1"/>
+                            <circle cx="-6.5" cy="3.2" r="0.7" fill="#8c5e69"/>
+                            <path d="M-12 -14 L-14 -21 M-13.2 -17.5 L-17 -19.2 M-13 -16.5 L-10.2 -19" stroke="#9c6b4e" stroke-width="1.4" stroke-linecap="round"/>
+                            <path d="M-6 -14 L-5 -20.5 M-5.5 -17.2 L-2.2 -18.5" stroke="#9c6b4e" stroke-width="1.4" stroke-linecap="round"/>
+                            <ellipse cx="-14.5" cy="-11" rx="3" ry="1.7" transform="rotate(-25 -14.5 -11)" fill="#d9aa89" stroke="#8c5e69" stroke-width="1.15"/>
+                            <ellipse cx="-4.5" cy="-11.5" rx="3" ry="1.7" transform="rotate(20 -4.5 -11.5)" fill="#d9aa89" stroke="#8c5e69" stroke-width="1.15"/>
+                            <circle cx="-9.5" cy="-8" r="6.4" fill="#d9aa89" stroke="#8c5e69" stroke-width="1.35"/>
+                            <ellipse cx="-12.5" cy="-6" rx="3.4" ry="2.6" fill="#f3dfc8"/>
+                            <circle cx="-15.5" cy="-6.8" r="2.1" fill="#ef5b74" stroke="#8c5e69" stroke-width="0.95"/>
+                            <circle cx="-16" cy="-7.3" r="0.55" fill="#ffffff"/>
+                            <circle cx="-10.8" cy="-9.2" r="1.25" fill="#5c3d46"/>
+                            <ellipse cx="-8.5" cy="-6.2" rx="1.6" ry="0.9" fill="#ffb7c5"/>
+                        </g>
+                        <!-- Xe trượt tuyết đỏ pastel chở hộp quà & chuông vàng -->
+                        <g transform="translate(82, 22)">
+                            <rect x="8" y="-2" width="12" height="12" rx="2" fill="#b7e0c8" stroke="#8c5e69" stroke-width="1.25"/>
+                            <path d="M14 -2 V10 M8 4 H20" stroke="#ffffff" stroke-width="1.6"/>
+                            <rect x="21" y="1" width="11" height="10" rx="2" fill="#ffe699" stroke="#8c5e69" stroke-width="1.25"/>
+                            <path d="M26.5 1 V11 M21 6 H32" stroke="#e56b82" stroke-width="1.5"/>
+                            <path d="M-4 21 C-8 21, -9 16, -5 15 M-4 21 H40 C44 21, 45 17, 42 16" stroke="#f0be6a" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M7 17 V21 M31 17 V21" stroke="#d9a14e" stroke-width="1.7" stroke-linecap="round"/>
+                            <path d="M0 9 C2 16, 8 18, 16 18 H34 C40 18, 43 13, 42 6 C41 2, 36 1, 34 5 C31 9, 24 10, 14 10 C8 10, 4 6, 0 9 Z" fill="#f07c92" stroke="#8c5e69" stroke-width="1.4" stroke-linejoin="round"/>
+                            <path d="M5 13.5 H36" stroke="#ffe082" stroke-width="1.5" stroke-linecap="round"/>
+                            <circle cx="3" cy="12" r="2.4" fill="#ffe082" stroke="#8c5e69" stroke-width="1"/>
+                            <text x="-30" y="-1" font-size="8" fill="#ffe082">✦</text>
+                            <text x="38" y="-3" font-size="7.5" fill="#ffb7c5">✦</text>
+                        </g>
+                    </g>
+                </svg>`,
+
+                // 1 (NHỎ — BR, góc dưới phải): Ụ tuyết gọn + Cây thông Noel pastel mini & hộp quà bé xinh (giữ mép trên thật thoáng!)
+                `<svg overflow="visible" class="seasonal-card-svg xmas-only absolute -bottom-2.5 -right-1.5 w-24 h-12 pointer-events-none z-20" viewBox="0 0 96 48" fill="none">
+                    <path d="M16 36 C32 30, 52 29, 68 32 C79 27, 90 29, 94 37 C85 42, 68 40, 50 41 C34 42, 23 41, 16 36 Z" fill="#ffffff" stroke="#8c6973" stroke-width="1.25" stroke-linejoin="round"/>
+                    <path d="M28 36 Q56 34 84 36" stroke="#dff1fb" stroke-width="1.8" stroke-linecap="round"/>
+                    <g transform="translate(68, 7)">
+                        <rect x="-2.2" y="23" width="4.4" height="5" rx="1" fill="#c69c84" stroke="#8c6973" stroke-width="1.1"/>
+                        <path d="M0 3 L-9.5 14 H-5 L-11.5 24 H11.5 L5 14 H9.5 Z" fill="#a8d8b9" stroke="#8c6973" stroke-width="1.25" stroke-linejoin="round"/>
+                        <path d="M-4.5 10 Q0 12.5 4.5 10 M-7 18 Q0 20.5 7 18" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round"/>
+                        <polygon points="0,-2.5 1.3,0.6 4.5,0.8 2,2.8 2.8,5.8 0,4.1 -2.8,5.8 -2,2.8 -4.5,0.8 -1.3,0.6" fill="#ffe082" stroke="#8c6973" stroke-width="0.9" stroke-linejoin="round"/>
+                        <circle cx="-3" cy="13.5" r="1.4" fill="#ff85a2"/>
+                        <circle cx="3.5" cy="19.5" r="1.4" fill="#ffe082"/>
+                    </g>
+                    <g transform="translate(42, 22)">
+                        <rect x="0" y="3" width="10.5" height="9" rx="1.8" fill="#ffb7c5" stroke="#8c6973" stroke-width="1.15"/>
+                        <path d="M5.25 3 V12 M0 7.5 H10.5" stroke="#ffe082" stroke-width="1.4"/>
+                    </g>
+                </svg>`,
+
+                // 2 (LỚN — TL): Ông già Noel vác túi quà trên lưng, tay chống miệng ống khói, giơ 1 chân bước vào ống khói gạch pastel
+                `<svg overflow="visible" class="seasonal-card-svg xmas-only absolute -top-11 left-4 w-32 h-[68px] pointer-events-none z-20" viewBox="0 0 128 68" fill="none">
+                    <!-- Túi quà lớn vác sau lưng -->
+                    <path d="M18 35 C12 28, 15 16, 26 14 C35 12, 43 16, 46 21 C45 30, 38 38, 28 39 C23 39.5, 20 37.5, 18 35 Z" fill="#c68f73" stroke="#8c5e69" stroke-width="1.35" stroke-linejoin="round"/>
+                    <path d="M23 23 Q30 19 37 22" stroke="#b0795d" stroke-width="1.1" stroke-linecap="round"/>
+                    <!-- Chân trái đứng trên tuyết -->
+                    <path d="M35 42 C37 47, 41 51, 42 56 L49 56 C50 51, 48 45, 45 41 Z" fill="#e56b82" stroke="#8c5e69" stroke-width="1.3" stroke-linejoin="round"/>
+                    <path d="M41.5 54 H49.5 L49 59.5 C46 60, 42.5 59.8, 41.5 58.5 Z" fill="#5c3d46" stroke="#5c3d46" stroke-width="1.1" stroke-linejoin="round"/>
+                    <!-- Chân phải bước lên miệng ống khói -->
+                    <path d="M44 41 C52 38, 60 36, 65 39 C68 41, 69 44, 67 47 L59 47 C58 44, 54 44, 48 45 Z" fill="#e56b82" stroke="#8c5e69" stroke-width="1.3" stroke-linejoin="round"/>
+                    <!-- Tay phải chống miệng ống khói -->
+                    <path d="M55 26 L65 36 L61 39 L51 30 Z" fill="#e56b82" stroke="#8c5e69" stroke-width="1.25" stroke-linejoin="round"/>
+                    <rect x="61.5" y="34.5" width="5.5" height="3.2" rx="1.6" transform="rotate(32 64 36)" fill="#ffffff" stroke="#8c5e69" stroke-width="1"/>
+                    <circle cx="66.5" cy="38.5" r="2.5" fill="#ffe6db" stroke="#8c5e69" stroke-width="1.15"/>
+                    <!-- Thân áo khoác đỏ -->
+                    <path d="M35 23 C38 19, 53 19, 57 25 C59 31, 56 39, 52 43 L34 42 C32 36, 32 28, 35 23 Z" fill="#e56b82" stroke="#8c5e69" stroke-width="1.35" stroke-linejoin="round"/>
+                    <path d="M33.5 34.5 L55.5 37.5" stroke="#5c3d46" stroke-width="3.2" stroke-linecap="round"/>
+                    <rect x="44.5" y="34.2" width="4.5" height="4.2" rx="0.9" transform="rotate(8 46.7 36.3)" fill="#ffe082" stroke="#5c3d46" stroke-width="0.9"/>
+                    <path d="M33 41.2 Q43 43.2 53.5 42.5" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>
+                    <!-- Tay trái giữ cổ túi quà -->
+                    <path d="M40 25 L49 28 L52 22 L45 19 Z" fill="#e56b82" stroke="#8c5e69" stroke-width="1.25" stroke-linejoin="round"/>
+                    <circle cx="49.5" cy="21" r="2.3" fill="#ffe6db" stroke="#8c5e69" stroke-width="1.1"/>
+                    <!-- Đầu, mặt & râu trắng bông -->
+                    <circle cx="53.5" cy="14.5" r="6.5" fill="#ffe6db" stroke="#8c5e69" stroke-width="1.25"/>
+                    <path d="M47.8 15.2 C47.8 20.5, 51.5 23.8, 55.2 23.4 C58.8 23, 60.5 19.6, 59.8 15.2 C57.8 16.5, 55.5 16.2, 53.8 15.6 C51.8 16.2, 49.5 16.2, 47.8 15.2 Z" fill="#ffffff" stroke="#8c5e69" stroke-width="1.15" stroke-linejoin="round"/>
+                    <circle cx="53.5" cy="13.8" r="1.05" fill="#5c3d46"/>
+                    <circle cx="57.2" cy="14.1" r="1.05" fill="#5c3d46"/>
+                    <ellipse cx="51.6" cy="15.3" rx="1.2" ry="0.75" fill="#ffb7c5"/>
+                    <circle cx="55.6" cy="15.3" r="1.2" fill="#f07c92"/>
+                    <path d="M46.5 11.2 C47.5 4.2, 57.5 3.8, 60.5 10.6 C56 10.2, 50.5 10.4, 46.5 11.2 Z" fill="#e56b82" stroke="#8c5e69" stroke-width="1.25" stroke-linejoin="round"/>
+                    <path d="M47 10.4 C43 9.5, 41 11.5, 40.5 13.5" stroke="#e56b82" stroke-width="3.2" stroke-linecap="round"/>
+                    <rect x="46.2" y="9.2" width="14.8" height="3.2" rx="1.6" transform="rotate(6 53.6 10.8)" fill="#ffffff" stroke="#8c5e69" stroke-width="1.1"/>
+                    <circle cx="40.2" cy="13.8" r="2.2" fill="#ffffff" stroke="#8c5e69" stroke-width="1.1"/>
+                    <!-- Ống khói gạch pastel -->
+                    <rect x="61" y="42" width="33" height="17" rx="1.8" fill="#f4b4be" stroke="#8c5e69" stroke-width="1.35"/>
+                    <path d="M61 48 H94 M61 53.5 H94 M72 42 V48 M84 42 V48 M67 48 V53.5 M79 48 V53.5 M73 53.5 V59 M85 53.5 V59" stroke="#d48c99" stroke-width="1"/>
+                    <rect x="57.5" y="38.2" width="40" height="5.5" rx="2.4" fill="#e89eab" stroke="#8c5e69" stroke-width="1.35"/>
+                    <path d="M74 39.2 C80 37.2, 89 37.6, 97.5 39.2 C98 41.2, 94.5 42.6, 91 41.6 C86 40.6, 80 42.6, 74 39.2 Z" fill="#ffffff" stroke="#8c5e69" stroke-width="1.05" stroke-linejoin="round"/>
+                    <path d="M12 59 C28 54, 48 55, 66 56.5 C82 54.5, 98 55, 112 59 C102 63, 82 62, 62 62 C40 63, 22 62.5, 12 59 Z" fill="#ffffff" stroke="#8c5e69" stroke-width="1.25" stroke-linejoin="round"/>
+                </svg>`,
+
+                // 3 (NHỎ — TR, hoặc TL nếu Horror): Dây đèn Giáng Sinh pastel mảnh mai (5 bóng sáng dịu nhẹ, không rối mắt)
+                `<svg overflow="visible" class="seasonal-card-svg xmas-only absolute -top-2 ${isHorror ? 'left-5' : 'right-6'} w-36 h-10 pointer-events-none z-20" viewBox="0 0 144 40" fill="none">
+                    <path d="M6 8 Q72 24 138 8" stroke="#8ca698" stroke-width="1.35" stroke-linecap="round"/>
+                    <!-- 5 bóng đèn tròn pastel phát sáng dịu -->
+                    <g transform="translate(26, 12.8)">
+                        <rect x="-1.6" y="-1" width="3.2" height="2.4" rx="0.8" fill="#8c6973"/>
+                        <circle class="fairy-bulb-a" cx="0" cy="4.4" r="3.4" fill="#ffe699" stroke="#8c6973" stroke-width="1"/>
+                    </g>
+                    <g transform="translate(49, 15.6)">
+                        <rect x="-1.6" y="-1" width="3.2" height="2.4" rx="0.8" fill="#8c6973"/>
+                        <circle class="fairy-bulb-b" cx="0" cy="4.4" r="3.4" fill="#ffb7c5" stroke="#8c6973" stroke-width="1"/>
+                    </g>
+                    <g transform="translate(72, 16.5)">
+                        <rect x="-1.6" y="-1" width="3.2" height="2.4" rx="0.8" fill="#8c6973"/>
+                        <circle class="fairy-bulb-a" cx="0" cy="4.4" r="3.6" fill="#bce2ff" stroke="#8c6973" stroke-width="1"/>
+                    </g>
+                    <g transform="translate(95, 15.6)">
+                        <rect x="-1.6" y="-1" width="3.2" height="2.4" rx="0.8" fill="#8c6973"/>
+                        <circle class="fairy-bulb-b" cx="0" cy="4.4" r="3.4" fill="#ffe699" stroke="#8c6973" stroke-width="1"/>
+                    </g>
+                    <g transform="translate(118, 12.8)">
+                        <rect x="-1.6" y="-1" width="3.2" height="2.4" rx="0.8" fill="#8c6973"/>
+                        <circle class="fairy-bulb-a" cx="0" cy="4.4" r="3.4" fill="#b4e0c8" stroke="#8c6973" stroke-width="1"/>
+                    </g>
+                </svg>`,
+
+                // 4 (LỚN — TR, hoặc TL nếu Horror): Giàn dây cong treo 3 chiếc tất Giáng Sinh pastel
+                `<svg overflow="visible" class="seasonal-card-svg xmas-only absolute -top-2 ${isHorror ? 'left-4' : 'right-6'} w-36 h-16 pointer-events-none z-20" viewBox="0 0 144 64" fill="none">
+                    <path d="M8 8 Q72 28 136 8" stroke="#7fa864" stroke-width="1.8" stroke-linecap="round"/>
+                    <circle cx="24" cy="12.5" r="1.9" fill="#ffe082" stroke="#8c6973" stroke-width="0.8"/>
+                    <circle cx="56" cy="17.5" r="1.9" fill="#ffb7c5" stroke="#8c6973" stroke-width="0.8"/>
+                    <circle cx="88" cy="17.5" r="1.9" fill="#a8d8ff" stroke="#8c6973" stroke-width="0.8"/>
+                    <circle cx="120" cy="12.5" r="1.9" fill="#ffe082" stroke="#8c6973" stroke-width="0.8"/>
+                    <g transform="translate(8, 8)">
+                        <ellipse cx="-3.5" cy="-1.5" rx="3.2" ry="2" transform="rotate(-20 -3.5 -1.5)" fill="#f07c92" stroke="#8c6973" stroke-width="1"/>
+                        <ellipse cx="3.5" cy="-1.5" rx="3.2" ry="2" transform="rotate(20 3.5 -1.5)" fill="#f07c92" stroke="#8c6973" stroke-width="1"/>
+                        <circle cx="0" cy="-1" r="1.6" fill="#ff9eb5" stroke="#8c6973" stroke-width="0.9"/>
+                    </g>
+                    <g transform="translate(136, 8)">
+                        <ellipse cx="-3.5" cy="-1.5" rx="3.2" ry="2" transform="rotate(-20 -3.5 -1.5)" fill="#f07c92" stroke="#8c6973" stroke-width="1"/>
+                        <ellipse cx="3.5" cy="-1.5" rx="3.2" ry="2" transform="rotate(20 3.5 -1.5)" fill="#f07c92" stroke="#8c6973" stroke-width="1"/>
+                        <circle cx="0" cy="-1" r="1.6" fill="#ff9eb5" stroke="#8c6973" stroke-width="0.9"/>
+                    </g>
+                    <g transform="translate(40, 16) rotate(9)">
+                        <line x1="0" y1="-2" x2="0" y2="2" stroke="#8c6973" stroke-width="1.2"/>
+                        <path d="M-4.5 2 H4.5 V12 C4.5 16, 1 19, -4 19 C-7.5 19, -9 16.5, -8 14 C-7 11.5, -4.5 11.5, -4.5 9 Z" fill="#f07c92" stroke="#8c6973" stroke-width="1.25" stroke-linejoin="round"/>
+                        <rect x="-5.5" y="0.5" width="11" height="3.8" rx="1.9" fill="#ffffff" stroke="#8c6973" stroke-width="1.15"/>
+                        <path d="M-4 8.5 H4" stroke="#ffe082" stroke-width="1.3" stroke-dasharray="2 1.8"/>
+                    </g>
+                    <g transform="translate(72, 20) rotate(-3)">
+                        <line x1="0" y1="-2" x2="0" y2="2" stroke="#8c6973" stroke-width="1.2"/>
+                        <path d="M-4.5 2 H4.5 V12 C4.5 16, 1 19, -4 19 C-7.5 19, -9 16.5, -8 14 C-7 11.5, -4.5 11.5, -4.5 9 Z" fill="#b4e0c8" stroke="#8c6973" stroke-width="1.25" stroke-linejoin="round"/>
+                        <rect x="-5.5" y="0.5" width="11" height="3.8" rx="1.9" fill="#ffffff" stroke="#8c6973" stroke-width="1.15"/>
+                        <circle cx="-5.2" cy="15.5" r="2.2" fill="#ffb7c5"/>
+                    </g>
+                    <g transform="translate(104, 16) rotate(-10)">
+                        <line x1="0" y1="-2" x2="0" y2="2" stroke="#8c6973" stroke-width="1.2"/>
+                        <path d="M-4.5 2 H4.5 V12 C4.5 16, 1 19, -4 19 C-7.5 19, -9 16.5, -8 14 C-7 11.5, -4.5 11.5, -4.5 9 Z" fill="#ffd4de" stroke="#8c6973" stroke-width="1.25" stroke-linejoin="round"/>
+                        <rect x="-5.5" y="0.5" width="11" height="3.8" rx="1.9" fill="#ffffff" stroke="#8c6973" stroke-width="1.15"/>
+                        <path d="M-4 8.5 H4" stroke="#e56b82" stroke-width="1.4"/>
+                    </g>
+                </svg>`,
+
+                // 5 (NHỎ — BL, góc dưới trái): Ụ tuyết mỏng + Hoa Giọt Tuyết rũ & nhánh thông quả đỏ thanh mảnh
+                `<svg overflow="visible" class="seasonal-card-svg xmas-only absolute -bottom-2.5 -left-1.5 w-24 h-12 pointer-events-none z-20" viewBox="0 0 96 48" fill="none">
+                    <path d="M6 37 C18 31, 36 31, 52 34 C66 30, 80 32, 86 38 C76 42, 58 41, 42 41 C26 42, 14 41, 6 37 Z" fill="#ffffff" stroke="#8c6973" stroke-width="1.25" stroke-linejoin="round"/>
+                    <path d="M26 35 Q18 27 12 20" stroke="#7fa864" stroke-width="1.4" stroke-linecap="round"/>
+                    <path d="M21 30 C25 27, 25 22, 21 22 C19 25, 19 28, 21 30 Z" fill="#a8d8b9" stroke="#8c6973" stroke-width="0.95"/>
+                    <circle cx="24" cy="33" r="2.2" fill="#e56b82" stroke="#8c6973" stroke-width="0.95"/>
+                    <circle cx="19.5" cy="35" r="2" fill="#f07c92" stroke="#8c6973" stroke-width="0.95"/>
+                    <path d="M50 35 C54 25, 62 22, 68 28" stroke="#7fa864" stroke-width="1.35" stroke-linecap="round"/>
+                    <g transform="translate(68, 28) rotate(-14) scale(0.8)">
+                        <ellipse cx="0" cy="0" rx="2" ry="1.4" fill="#7fa864" stroke="#8c6973" stroke-width="0.9"/>
+                        <path d="M-1 1 C-6 4, -7 10, -3 13 C-1 10, -1 5, -1 1 Z" fill="#ffffff" stroke="#8c6973" stroke-width="1.2" stroke-linejoin="round"/>
+                        <path d="M1 1 C6 4, 7 10, 3 13 C1 10, 1 5, 1 1 Z" fill="#ffffff" stroke="#8c6973" stroke-width="1.2" stroke-linejoin="round"/>
+                        <path d="M0 1 C-2.2 5, -2 10, 0 12 C2 10, 2.2 5, 0 1 Z" fill="#e6f7ef" stroke="#8c6973" stroke-width="1"/>
+                        <circle cx="0" cy="11" r="1.2" fill="#8fd1ae"/>
+                    </g>
+                </svg>`,
+
+                // 6 (VỪA — TL): Ụ tuyết mềm bên TRÁI + Bé Người Tuyết mini quàng khăn len hồng
+                `<svg overflow="visible" class="seasonal-card-svg xmas-only absolute -top-6 -left-1.5 w-28 h-16 pointer-events-none z-20" viewBox="0 0 112 64" fill="none">
+                    <path d="M6 34 C12 24, 28 21, 44 26 C58 22, 76 23, 92 29 C84 34, 68 32, 52 34 C34 36, 16 39, 6 34 Z" fill="#ffffff" stroke="#8c6973" stroke-width="1.35" stroke-linejoin="round"/>
+                    <path d="M18 32 Q42 28 74 30" stroke="#dff1fb" stroke-width="2" stroke-linecap="round"/>
+                    <g transform="translate(36, 20)">
+                        <ellipse cx="0" cy="6.5" rx="9.5" ry="7.8" fill="#ffffff" stroke="#8c6973" stroke-width="1.35"/>
+                        <circle cx="0" cy="-4.5" r="7" fill="#ffffff" stroke="#8c6973" stroke-width="1.35"/>
+                        <path d="M-8.5 4 L-14.5 0 M8.5 4 L14.5 -0.5" stroke="#9c6b4e" stroke-width="1.3" stroke-linecap="round"/>
+                        <rect x="-6" y="0.5" width="12" height="3.2" rx="1.6" fill="#ffb3c6" stroke="#8c6973" stroke-width="1.1"/>
+                        <path d="M2 3.2 L4.5 9 L1.5 9.4 L-0.5 3.6 Z" fill="#ffb3c6" stroke="#8c6973" stroke-width="1.05" stroke-linejoin="round"/>
+                        <path d="M-6 -9 C-5 -15, 5 -15, 6 -9 Z" fill="#a8dcc0" stroke="#8c6973" stroke-width="1.2"/>
+                        <rect x="-7" y="-9.8" width="14" height="2.8" rx="1.4" fill="#ffffff" stroke="#8c6973" stroke-width="1.05"/>
+                        <circle cx="0" cy="-15.4" r="1.9" fill="#ffffff" stroke="#8c6973" stroke-width="1.05"/>
+                        <circle cx="-2.4" cy="-5.2" r="1.1" fill="#5c3d46"/>
+                        <circle cx="2.4" cy="-5.2" r="1.1" fill="#5c3d46"/>
+                        <ellipse cx="-4.2" cy="-3.5" rx="1.3" ry="0.8" fill="#ffb7c5"/>
+                        <ellipse cx="4.2" cy="-3.5" rx="1.3" ry="0.8" fill="#ffb7c5"/>
+                        <path d="M0 -4 L4 -3 L0 -2.2 Z" fill="#ff9e6d" stroke="#8c6973" stroke-width="0.8" stroke-linejoin="round"/>
+                    </g>
+                    <path d="M62 27 L66 19 L70 27 Z" fill="#a8d8b9" stroke="#8c6973" stroke-width="1.1" stroke-linejoin="round"/>
+                </svg>`,
+
+                // 7 (NHỎ — TL, treo gọn viền trên trái): Dây đèn Giáng Sinh pastel ngắn (4 bóng đèn dịu nhẹ)
+                `<svg overflow="visible" class="seasonal-card-svg xmas-only absolute -top-2 left-6 w-28 h-9 pointer-events-none z-20" viewBox="0 0 112 36" fill="none">
+                    <path d="M6 8 Q56 21 106 8" stroke="#8ca698" stroke-width="1.35" stroke-linecap="round"/>
+                    <g transform="translate(24, 12.2)">
+                        <rect x="-1.4" y="-1" width="2.8" height="2.2" rx="0.7" fill="#8c6973"/>
+                        <circle class="fairy-bulb-b" cx="0" cy="4" r="3.1" fill="#ffb7c5" stroke="#8c6973" stroke-width="0.95"/>
+                    </g>
+                    <g transform="translate(46, 14.3)">
+                        <rect x="-1.4" y="-1" width="2.8" height="2.2" rx="0.7" fill="#8c6973"/>
+                        <circle class="fairy-bulb-a" cx="0" cy="4" r="3.2" fill="#ffe699" stroke="#8c6973" stroke-width="0.95"/>
+                    </g>
+                    <g transform="translate(68, 14.3)">
+                        <rect x="-1.4" y="-1" width="2.8" height="2.2" rx="0.7" fill="#8c6973"/>
+                        <circle class="fairy-bulb-b" cx="0" cy="4" r="3.2" fill="#b4e0c8" stroke="#8c6973" stroke-width="0.95"/>
+                    </g>
+                    <g transform="translate(89, 12)">
+                        <rect x="-1.4" y="-1" width="2.8" height="2.2" rx="0.7" fill="#8c6973"/>
+                        <circle class="fairy-bulb-a" cx="0" cy="4" r="3.1" fill="#bce2ff" stroke="#8c6973" stroke-width="0.95"/>
+                    </g>
+                </svg>`
+            ];
+            return presets[index % presets.length];
+        }
+
+        // 🌸🏮 BỘ 6 TRANG TRÍ TẾT VẼ TAY CHO KHUNG CHAR (HOA ĐÀO, ĐÈN LỒNG, HOA MAI, DÂY BAO LÌ XÌ, QUẠT GIẤY, MÂY CÁT TƯỜNG) 🏮🌸
+        function getTetCardDoodle(index, isHorror = false) {
+            const presets = [
+                // 0: TR (hoặc TL nếu Horror) — Cành Hoa Đào Phấn rũ mềm
+                `<svg overflow="visible" class="seasonal-card-svg tet-only absolute -top-2.5 ${isHorror ? '-left-2' : '-right-2'} w-28 h-24 pointer-events-none z-20" viewBox="0 0 112 96" fill="none">
+                    ${isHorror ? `<g transform="translate(112,0) scale(-1,1)">` : `<g>`}
+                        <path d="M22 6 Q58 4 84 14 Q98 22 102 46 Q104 66 99 82" stroke="#8f635d" stroke-width="1.7" stroke-linecap="round"/>
+                        <path d="M74 10 Q86 24 85 44" stroke="#9e716a" stroke-width="1.2" stroke-linecap="round"/>
+                        <!-- Bông đào 1 -->
+                        <g transform="translate(88, 16) scale(0.84)">
+                            <circle cx="0" cy="-6" r="4.4" fill="#ffb7c5" stroke="#8c5e69" stroke-width="1.3"/>
+                            <circle cx="5.7" cy="-1.8" r="4.4" fill="#ffb7c5" stroke="#8c5e69" stroke-width="1.3"/>
+                            <circle cx="3.5" cy="4.8" r="4.4" fill="#ffb7c5" stroke="#8c5e69" stroke-width="1.3"/>
+                            <circle cx="-3.5" cy="4.8" r="4.4" fill="#ffb7c5" stroke="#8c5e69" stroke-width="1.3"/>
+                            <circle cx="-5.7" cy="-1.8" r="4.4" fill="#ffb7c5" stroke="#8c5e69" stroke-width="1.3"/>
+                            <circle cx="0" cy="0" r="2.5" fill="#ffe082" stroke="#8c5e69" stroke-width="1"/>
+                        </g>
+                        <!-- Bông đào 2 -->
+                        <g transform="translate(101, 48) scale(0.68)">
+                            <circle cx="0" cy="-6" r="4.4" fill="#ffc9d6" stroke="#8c5e69" stroke-width="1.4"/>
+                            <circle cx="5.7" cy="-1.8" r="4.4" fill="#ffc9d6" stroke="#8c5e69" stroke-width="1.4"/>
+                            <circle cx="3.5" cy="4.8" r="4.4" fill="#ffc9d6" stroke="#8c5e69" stroke-width="1.4"/>
+                            <circle cx="-3.5" cy="4.8" r="4.4" fill="#ffc9d6" stroke="#8c5e69" stroke-width="1.4"/>
+                            <circle cx="-5.7" cy="-1.8" r="4.4" fill="#ffc9d6" stroke="#8c5e69" stroke-width="1.4"/>
+                            <circle cx="0" cy="0" r="2.5" fill="#ffe082"/>
+                        </g>
+                        <!-- Nụ đào & cánh rơi -->
+                        <circle cx="54" cy="7" r="3.4" fill="#ffc4d4" stroke="#8c5e69" stroke-width="1.15"/>
+                        <circle cx="85" cy="42" r="3" fill="#ffb7c5" stroke="#8c5e69" stroke-width="1.1"/>
+                        <ellipse cx="92" cy="74" rx="2.6" ry="1.5" transform="rotate(-24 92 74)" fill="#ffc9d6" stroke="#8c5e69" stroke-width="0.8"/>
+                    </g>
+                </svg>`,
+
+                // 1: TL — Giàn dây cong treo 2 Đèn Lồng Pastel & Tua Vàng (đung đưa đúng vị trí dây treo)
+                `<svg overflow="visible" class="seasonal-card-svg tet-only absolute -top-2 left-4 w-32 h-16 pointer-events-none z-20" viewBox="0 0 128 64" fill="none">
+                    <path d="M8 8 Q64 24 120 8" stroke="#e5a95e" stroke-width="1.7" stroke-linecap="round"/>
+                    <circle cx="8" cy="8" r="2.4" fill="#ef6b7e" stroke="#8c5e69" stroke-width="1"/>
+                    <circle cx="120" cy="8" r="2.4" fill="#ef6b7e" stroke="#8c5e69" stroke-width="1"/>
+                    <!-- Đèn lồng 1 (hồng san hô) treo đúng điểm (42, 14.8) trên dây -->
+                    <g transform="translate(42, 14.8)">
+                        <g class="lantern-sway">
+                            <line x1="0" y1="0" x2="0" y2="4.5" stroke="#8c5e69" stroke-width="1.2"/>
+                            <ellipse cx="0" cy="12.5" rx="7.6" ry="8.2" fill="#ff8da1" stroke="#8c5e69" stroke-width="1.35"/>
+                            <path d="M-2.8 5 Q-4.6 12.5 -2.8 20 M2.8 5 Q4.6 12.5 2.8 20" stroke="#ffc4d0" stroke-width="1"/>
+                            <rect x="-3.8" y="3.8" width="7.6" height="2.3" rx="1.1" fill="#ffe082" stroke="#8c5e69" stroke-width="1.05"/>
+                            <rect x="-3.8" y="19.3" width="7.6" height="2.3" rx="1.1" fill="#ffe082" stroke="#8c5e69" stroke-width="1.05"/>
+                            <path d="M-1.5 22 L-2 27 M0 22 L0 28 M1.5 22 L2 27" stroke="#f7be4b" stroke-width="1.25" stroke-linecap="round"/>
+                        </g>
+                    </g>
+                    <!-- Đèn lồng 2 (vàng đào nhỏ hơn) treo đúng điểm (86, 14.8) trên dây -->
+                    <g transform="translate(86, 14.8) scale(0.88)">
+                        <g class="lantern-sway" style="animation-delay:0.85s">
+                            <line x1="0" y1="0" x2="0" y2="4.5" stroke="#8c5e69" stroke-width="1.25"/>
+                            <ellipse cx="0" cy="12.5" rx="7.6" ry="8.2" fill="#ffd494" stroke="#8c5e69" stroke-width="1.4"/>
+                            <path d="M-2.8 5 Q-4.6 12.5 -2.8 20 M2.8 5 Q4.6 12.5 2.8 20" stroke="#ffe7bd" stroke-width="1"/>
+                            <rect x="-3.8" y="3.8" width="7.6" height="2.3" rx="1.1" fill="#ef6b7e" stroke="#8c5e69" stroke-width="1.1"/>
+                            <rect x="-3.8" y="19.3" width="7.6" height="2.3" rx="1.1" fill="#ef6b7e" stroke="#8c5e69" stroke-width="1.1"/>
+                            <path d="M-1.5 22 L-2 27 M0 22 L0 28 M1.5 22 L2 27" stroke="#ef6b7e" stroke-width="1.25" stroke-linecap="round"/>
+                        </g>
+                    </g>
+                </svg>`,
+
+                // 2: TR (hoặc BR nếu Horror) — Cành Hoa Mai Vàng Kem
+                `<svg overflow="visible" class="seasonal-card-svg tet-only absolute ${isHorror ? '-bottom-2 -right-2' : '-top-2 -right-2'} w-28 h-20 pointer-events-none z-20" viewBox="0 0 112 80" fill="none">
+                    ${isHorror ? `<g transform="translate(0,80) scale(1,-1)">` : `<g>`}
+                        <path d="M24 8 Q62 5 90 16 Q102 24 103 48" stroke="#8f635d" stroke-width="1.65" stroke-linecap="round"/>
+                        <path d="M46 7 C42 2, 37 2, 36 5 C39 8, 43 8, 46 7 Z" fill="#cde69b" stroke="#8c5e69" stroke-width="1"/>
+                        <path d="M101 36 C107 34, 109 38, 106 42 C103 41, 101 39, 101 36 Z" fill="#daf0b0" stroke="#8c5e69" stroke-width="1"/>
+                        <g transform="translate(88, 16) scale(0.84)">
+                            <circle cx="0" cy="-6" r="4.4" fill="#ffe082" stroke="#8c5e69" stroke-width="1.3"/>
+                            <circle cx="5.7" cy="-1.8" r="4.4" fill="#ffe082" stroke="#8c5e69" stroke-width="1.3"/>
+                            <circle cx="3.5" cy="4.8" r="4.4" fill="#ffe082" stroke="#8c5e69" stroke-width="1.3"/>
+                            <circle cx="-3.5" cy="4.8" r="4.4" fill="#ffe082" stroke="#8c5e69" stroke-width="1.3"/>
+                            <circle cx="-5.7" cy="-1.8" r="4.4" fill="#ffe082" stroke="#8c5e69" stroke-width="1.3"/>
+                            <circle cx="0" cy="0" r="2.4" fill="#f08c4b"/>
+                        </g>
+                        <g transform="translate(62, 9) scale(0.66)">
+                            <circle cx="0" cy="-6" r="4.4" fill="#ffeb9e" stroke="#8c5e69" stroke-width="1.45"/>
+                            <circle cx="5.7" cy="-1.8" r="4.4" fill="#ffeb9e" stroke="#8c5e69" stroke-width="1.45"/>
+                            <circle cx="3.5" cy="4.8" r="4.4" fill="#ffeb9e" stroke="#8c5e69" stroke-width="1.45"/>
+                            <circle cx="-3.5" cy="4.8" r="4.4" fill="#ffeb9e" stroke="#8c5e69" stroke-width="1.45"/>
+                            <circle cx="-5.7" cy="-1.8" r="4.4" fill="#ffeb9e" stroke="#8c5e69" stroke-width="1.45"/>
+                            <circle cx="0" cy="0" r="2.4" fill="#f08c4b"/>
+                        </g>
+                        <circle cx="102" cy="46" r="3.4" fill="#ffe082" stroke="#8c5e69" stroke-width="1.15"/>
+                    </g>
+                </svg>`,
+
+                // 3: TL — Giàn dây cong treo 3 Bao Lì Xì Pastel nhỏ xinh
+                `<svg overflow="visible" class="seasonal-card-svg tet-only absolute -top-2 left-5 w-36 h-16 pointer-events-none z-20" viewBox="0 0 144 64" fill="none">
+                    <path d="M8 8 Q72 26 136 8" stroke="#f09c7e" stroke-width="1.75" stroke-linecap="round"/>
+                    <circle cx="8" cy="8" r="2.4" fill="#ffe082" stroke="#8c5e69" stroke-width="1"/>
+                    <circle cx="136" cy="8" r="2.4" fill="#ffe082" stroke="#8c5e69" stroke-width="1"/>
+                    <!-- Bao lì xì 1 -->
+                    <g transform="translate(40, 14.8)">
+                        <g class="lantern-sway">
+                            <line x1="0" y1="0" x2="0" y2="3.5" stroke="#8c5e69" stroke-width="1.15"/>
+                            <rect x="-5.5" y="3.5" width="11" height="15" rx="2.2" fill="#ef6b7e" stroke="#8c5e69" stroke-width="1.2"/>
+                            <path d="M-5.5 7.5 Q0 10.5 5.5 7.5" stroke="#ffe082" stroke-width="1.2"/>
+                            <rect x="-1.8" y="10.1" width="3.6" height="3.6" transform="rotate(45 0 11.9)" fill="#ffe082"/>
+                        </g>
+                    </g>
+                    <!-- Bao lì xì 2 -->
+                    <g transform="translate(72, 17)">
+                        <g class="lantern-sway" style="animation-delay:0.6s">
+                            <line x1="0" y1="0" x2="0" y2="3.5" stroke="#8c5e69" stroke-width="1.15"/>
+                            <rect x="-5.5" y="3.5" width="11" height="15" rx="2.2" fill="#ff94a8" stroke="#8c5e69" stroke-width="1.2"/>
+                            <path d="M-5.5 7.5 Q0 10.5 5.5 7.5" stroke="#ffe082" stroke-width="1.2"/>
+                            <circle cx="0" cy="11.9" r="2.2" fill="#ffe082"/>
+                        </g>
+                    </g>
+                    <!-- Bao lì xì 3 -->
+                    <g transform="translate(104, 14.8)">
+                        <g class="lantern-sway" style="animation-delay:1.2s">
+                            <line x1="0" y1="0" x2="0" y2="3.5" stroke="#8c5e69" stroke-width="1.15"/>
+                            <rect x="-5.5" y="3.5" width="11" height="15" rx="2.2" fill="#ef6b7e" stroke="#8c5e69" stroke-width="1.2"/>
+                            <path d="M-5.5 7.5 Q0 10.5 5.5 7.5" stroke="#ffe082" stroke-width="1.2"/>
+                            <rect x="-1.8" y="10.1" width="3.6" height="3.6" transform="rotate(45 0 11.9)" fill="#ffe082"/>
+                        </g>
+                    </g>
+                </svg>`,
+
+                // 4: BR — Quạt Giấy Pastel & Hoa Đào nhỏ ôm góc dưới phải
+                `<svg overflow="visible" class="seasonal-card-svg tet-only absolute -bottom-2.5 -right-2 w-24 h-14 pointer-events-none z-20" viewBox="0 0 96 56" fill="none">
+                    <g transform="translate(68, 42) rotate(-14)">
+                        <path d="M0 0 L-22 -14 A26 26 0 0 1 22 -14 Z" fill="#fff2e6" stroke="#8c5e69" stroke-width="1.35" stroke-linejoin="round"/>
+                        <path d="M0 0 L-12 -20 M0 0 L0 -23 M0 0 L12 -20" stroke="#f6c49e" stroke-width="1.1"/>
+                        <path d="M-16 -10 A18 18 0 0 1 16 -10" stroke="#ffb7c5" stroke-width="2" stroke-linecap="round"/>
+                        <circle cx="0" cy="0" r="2.2" fill="#ffe082" stroke="#8c5e69" stroke-width="1"/>
+                    </g>
+                    <g transform="translate(46, 45) scale(0.62)">
+                        <circle cx="0" cy="-6" r="4.4" fill="#ffb7c5" stroke="#8c5e69" stroke-width="1.45"/>
+                        <circle cx="5.7" cy="-1.8" r="4.4" fill="#ffb7c5" stroke="#8c5e69" stroke-width="1.45"/>
+                        <circle cx="3.5" cy="4.8" r="4.4" fill="#ffb7c5" stroke="#8c5e69" stroke-width="1.45"/>
+                        <circle cx="-3.5" cy="4.8" r="4.4" fill="#ffb7c5" stroke="#8c5e69" stroke-width="1.45"/>
+                        <circle cx="-5.7" cy="-1.8" r="4.4" fill="#ffb7c5" stroke="#8c5e69" stroke-width="1.45"/>
+                        <circle cx="0" cy="0" r="2.4" fill="#ffe082"/>
+                    </g>
+                </svg>`,
+
+                // 5: BL — Mây Cát Tường Pastel & Hoa Xuân góc dưới trái
+                `<svg overflow="visible" class="seasonal-card-svg tet-only absolute -bottom-2.5 -left-2 w-28 h-14 pointer-events-none z-20" viewBox="0 0 112 56" fill="none">
+                    <path d="M12 42 C10 34, 18 29, 26 32 C30 24, 44 23, 50 31 C58 29, 68 33, 68 41 C68 46, 62 48, 54 47 H20 C14 47, 12 45, 12 42 Z" fill="#fff4db" stroke="#d9a16c" stroke-width="1.35" stroke-linejoin="round"/>
+                    <path d="M22 41 C24 37, 30 37, 32 41 M40 40 C43 36, 50 36, 54 40" stroke="#f0be82" stroke-width="1.2" stroke-linecap="round"/>
+                    <g transform="translate(76, 44) scale(0.66)">
+                        <circle cx="0" cy="-6" r="4.4" fill="#ffe082" stroke="#8c5e69" stroke-width="1.45"/>
+                        <circle cx="5.7" cy="-1.8" r="4.4" fill="#ffe082" stroke="#8c5e69" stroke-width="1.45"/>
+                        <circle cx="3.5" cy="4.8" r="4.4" fill="#ffe082" stroke="#8c5e69" stroke-width="1.45"/>
+                        <circle cx="-3.5" cy="4.8" r="4.4" fill="#ffe082" stroke="#8c5e69" stroke-width="1.45"/>
+                        <circle cx="-5.7" cy="-1.8" r="4.4" fill="#ffe082" stroke="#8c5e69" stroke-width="1.45"/>
+                        <circle cx="0" cy="0" r="2.4" fill="#f08c4b"/>
+                    </g>
+                    <circle cx="92" cy="44" r="2.8" fill="#ffb7c5" stroke="#8c5e69" stroke-width="1"/>
+                </svg>`
+            ];
+            return presets[index % presets.length];
+        }
+
         function buildCharacterCardHTML(char, index, top3Ids) {
             const voteCount = votes[char.id] || 0;
             const tagsHTML = char.tags.map(t => `<button onclick="filterByTag('${t}')" class="tag-pill active:scale-95 shadow-sm">#${t}</button>`).join('');
@@ -3244,7 +4351,12 @@
                 const lower = t.toLowerCase();
                 return lower.includes('horror') || lower.includes('linh dị');
             });
-            const doodleHTML = getCardDoodleDecoration(index, isHorror);
+            const activeThemeNow = (typeof activeSeasonalTheme !== 'undefined') ? activeSeasonalTheme : 'default';
+            const cardDecoHTML = activeThemeNow === 'christmas'
+                ? getChristmasCardDoodle(index, isHorror)
+                : (activeThemeNow === 'tet'
+                    ? getTetCardDoodle(index, isHorror)
+                    : getCardDoodleDecoration(index, isHorror));
             const horrorFxHTML = isHorror ? `
                 <svg overflow="visible" class="horror-spooky-fx absolute -top-7 right-3 w-24 h-14 z-30" viewBox="0 0 100 58" fill="none">
                     <ellipse class="spooky-wisp" cx="62" cy="48" rx="22" ry="5" fill="#b695e6" fill-opacity="0.45"/>
@@ -3271,8 +4383,8 @@
                 </svg>` : '';
 
             return `
-                <div class="aesthetic-card char-card-enter group/card p-5 flex flex-col gap-3 overflow-visible relative ${isHorror ? 'is-horror-card' : ''}" style="animation-delay: ${staggerDelay}s;">
-                    ${doodleHTML}
+                <div data-char-id="${char.id}" data-card-idx="${index}" data-is-horror="${isHorror ? '1' : '0'}" class="aesthetic-card char-card-enter group/card p-5 flex flex-col gap-3 overflow-visible relative ${isHorror ? 'is-horror-card' : ''}" style="animation-delay: ${staggerDelay}s;">
+                    <div class="card-theme-deco contents">${cardDecoHTML}</div>
                     ${horrorFxHTML}
                     <div class="flex flex-col md:flex-row justify-between items-center gap-4 w-full">
                         <div class="flex-grow text-center md:text-left space-y-3 w-full">
@@ -3290,8 +4402,8 @@
                             </div>
                             <div class="flex gap-2 w-full">
                                 <button onclick="vote(${char.id})" class="btn-cream flex-1 py-2 flex items-center justify-center gap-1 group/like border-pink-200">
-                                    <i class="fas fa-heart ${hasLiked ? 'text-pink-600 scale-110' : 'text-pink-200'} group-hover/like:text-pink-500 group-hover/like:scale-125 transition-all duration-300"></i>
-                                    <span class="text-[11px] font-bold text-pink-500">${voteCount} tim</span>
+                                    <i id="vote-heart-${char.id}" class="fas fa-heart ${hasLiked ? 'text-pink-600 scale-110' : 'text-pink-200'} group-hover/like:text-pink-500 group-hover/like:scale-125 transition-all duration-300"></i>
+                                    <span id="vote-count-${char.id}" class="text-[11px] font-bold text-pink-500">${voteCount} tim</span>
                                 </button>
                                 <button onclick="toggleComments(${char.id})" class="btn-cream flex-1 py-2 flex items-center justify-center gap-1 group/cmt border-pink-200">
                                     <i class="fas fa-comment-dots text-pink-400 group-hover/cmt:scale-110 transition-transform"></i>
@@ -3503,23 +4615,22 @@ function vote(id) {
             if (userLikes[id]) {
                 // Người dùng Hủy Like (Rút lại tình cảm)
                 userLikes[id] = false;
-                localStorage.setItem('harem_user_likes', JSON.stringify(userLikes)); // Vẫn lưu cờ "chưa like" ở máy khách
-                
-                // Gửi lệnh trừ 1 lên máy chủ
+                localStorage.setItem('harem_user_likes', JSON.stringify(userLikes));
+                votes[id] = Math.max(0, (votes[id] || 0) - 1);
+                updateVotesInPlace();
                 voteRef.transaction((currentVotes) => {
                     return (currentVotes || 0) > 0 ? currentVotes - 1 : 0;
                 });
             } else {
                 // Người dùng Thả Tim
                 userLikes[id] = true;
-                localStorage.setItem('harem_user_likes', JSON.stringify(userLikes)); // Lưu cờ "đã like" ở máy khách
-                
-                // Gửi lệnh cộng 1 lên máy chủ
+                localStorage.setItem('harem_user_likes', JSON.stringify(userLikes));
+                votes[id] = (votes[id] || 0) + 1;
+                updateVotesInPlace();
                 voteRef.transaction((currentVotes) => {
                     return (currentVotes || 0) + 1;
                 });
             }
-            // Không cần gõ hàm load lại giao diện ở đây nữa, Database sẽ lo việc đó.
         }
 
         // 💐 BỘ SƯU TẬP 6 LOẠI HOA VẼ TAY CHO CHARACTER OF THE DAY 💐
@@ -3784,10 +4895,65 @@ function vote(id) {
             }).join('');
         }
 
-        // 🌟 TÍNH NĂNG BÁNH QUY MAY MẮN (FORTUNE COOKIE) 🌟
+        // 🌸 QUẺ ĐẦU NĂM RIÊNG CHO THEME TẾT 🌸
+        const tetFortuneQuotes = [
+            "Quẻ Đại Cát: Đầu xuân năm mới, công chúa lật thẻ bài ai thì người ấy sẽ sủng ái và quấn quýt người suốt cả năm!",
+            "Quẻ Đào Hoa Vượng: Năm nay vận đào hoa nở rộ như hoa đào trước sân, các phu quân tranh nhau lấy lòng công chúa đó nha!",
+            "Quẻ Thượng Cát: Một phong bao lì xì chứa đầy ngọt ngào và bất ngờ đang đợi công chúa ở chương truyện tiếp theo!",
+            "Quẻ An Khang: Năm mới bình an, vui vẻ, thức khuya ít lại chút xíu kẻo các tú nữ xót công chúa lắm đó!",
+            "Quẻ Như Ý: Mọi plot công chúa mong muốn năm nay đều chạy mượt mà, không ngược quá tay, chỉ toàn đường ngọt lịm!",
+            "Quẻ Tài Lộc: Năm nay công chúa rủng rỉnh ví tiền, muốn rước thêm bao nhiêu slot commission cũng thuận lợi!",
+            "Quẻ Tâm Ý Tương Thông: Đêm giao thừa có người đang lén ước điều ước năm mới có tên công chúa trong đó rồi nè!",
+            "Quẻ Cát Tường: Gió xuân thổi qua hậu cung, báo hiệu một năm tràn ngập tiếng cười và những cái ôm ấm áp!",
+            "Quẻ Hỷ Sự: Hôm nay rất hợp để mở một cuộc trò chuyện mới — nhân vật đầu tiên công chúa chọn sẽ cực kỳ dịu dàng!",
+            "Quẻ Vạn Sự Hanh Thông: Mọi chuyện không vui của năm cũ đều theo gió bay đi, năm mới chỉ giữ lại niềm vui và may mắn!",
+            "Quẻ Trung Cát: Một vị phu quân đang chuẩn bị trà nóng và bánh mứt Tết chờ công chúa ghé thăm tẩm điện đấy!",
+            "Quẻ Phúc Lộc Thọ: Chúc công chúa năm mới luôn rạng rỡ, tự do làm điều mình thích và lúc nào cũng có hậu cung che chở!"
+        ];
+
+        const TET_FORTUNE_SVG = `<svg class="w-16 h-16 drop-shadow-sm" viewBox="0 0 64 64" fill="none">
+            <line x1="23" y1="10" x2="27" y2="29" stroke="#d99b66" stroke-width="4" stroke-linecap="round"/>
+            <line x1="32" y1="6" x2="32" y2="29" stroke="#f0b65b" stroke-width="4.2" stroke-linecap="round"/>
+            <line x1="41" y1="11" x2="37" y2="29" stroke="#d99b66" stroke-width="4" stroke-linecap="round"/>
+            <path d="M32 6 L32 13" stroke="#ef6b7e" stroke-width="4.2" stroke-linecap="round"/>
+            <path d="M18 26 H46 L43 54 C42.6 56.5, 40.5 58, 38 58 H26 C23.5 58, 21.4 56.5, 21 54 Z" fill="#ef6b7e" stroke="#7a4f5a" stroke-width="2.4" stroke-linejoin="round"/>
+            <rect x="19.5" y="32" width="25" height="5" rx="1.5" fill="#ffe082" stroke="#7a4f5a" stroke-width="1.6"/>
+            <rect x="27" y="41" width="10" height="10" rx="1.5" transform="rotate(45 32 46)" fill="#ffe082" stroke="#7a4f5a" stroke-width="1.6"/>
+            <circle cx="51" cy="18" r="3" fill="#ffb7c5" stroke="#7a4f5a" stroke-width="1.3"/>
+            <circle cx="13" cy="21" r="2.4" fill="#ffe082" stroke="#7a4f5a" stroke-width="1.2"/>
+        </svg>`;
+
+        // 🌟 TÍNH NĂNG BÁNH QUY MAY MẮN / RÚT QUẺ ĐẦU NĂM 🌟
         function openFortuneCookie() {
-            const quote = fortuneQuotes[Math.floor(Math.random() * fortuneQuotes.length)];
-            document.getElementById('cookie-text').innerText = quote;
+            const isTet = (typeof activeSeasonalTheme !== 'undefined' && activeSeasonalTheme === 'tet')
+                || document.body.classList.contains('theme-tet');
+            const iconEl = document.getElementById('fortune-modal-icon');
+            const titleEl = document.getElementById('fortune-modal-title');
+            const textEl = document.getElementById('cookie-text');
+
+            if (isTet) {
+                const quote = tetFortuneQuotes[Math.floor(Math.random() * tetFortuneQuotes.length)];
+                if (iconEl) iconEl.innerHTML = TET_FORTUNE_SVG;
+                if (titleEl) {
+                    titleEl.textContent = 'Rút Quẻ Đầu Năm';
+                    titleEl.className = 'font-title text-3xl text-[#d64e64] mb-1 relative z-10';
+                }
+                if (textEl) {
+                    textEl.innerText = quote;
+                    textEl.className = 'text-base sm:text-lg leading-relaxed text-[#704F55] font-semibold my-4 z-10 px-6 py-4 bg-[#fff5ee] rounded-2xl border-2 border-dashed border-[#f6c49e] w-full shadow-inner';
+                }
+            } else {
+                const quote = fortuneQuotes[Math.floor(Math.random() * fortuneQuotes.length)];
+                if (iconEl) iconEl.innerHTML = '🥠';
+                if (titleEl) {
+                    titleEl.textContent = 'Bánh Quy May Mắn';
+                    titleEl.className = 'font-title text-3xl text-yellow-600 mb-1 relative z-10';
+                }
+                if (textEl) {
+                    textEl.innerText = quote;
+                    textEl.className = 'text-lg leading-relaxed text-[#704F55] font-semibold my-4 z-10 px-6 py-4 bg-yellow-50 rounded-2xl border-2 border-dashed border-yellow-200 w-full shadow-inner';
+                }
+            }
             openModal('fortune-cookie-modal');
         }
 
@@ -4066,6 +5232,1449 @@ function vote(id) {
         })();
     </script>
 
+
+
+    <!-- ❄️🌸 CANVAS HIỆU ỨNG THEO MÙA (TUYẾT RƠI / HOA ĐÀO + PHÁO HOA PASTEL) 🌸❄️ -->
+    <canvas id="seasonal-ambient-canvas" aria-hidden="true"></canvas>
+
+
+    <!-- ⛄ POPUP THÔNG BÁO NHỎ (BẬT NÉM TUYẾT / NHẮC TẮT KHI BẤM LINK 2 LẦN / MỞ KHÓA THÀNH TỰU) -->
+    <div id="snowball-info-popup" role="status" aria-live="polite" data-no-snowball="true">
+        <div class="flex items-start gap-2.5">
+            <div id="snowball-popup-icon" class="w-8 h-8 rounded-full bg-[#eef9ff] border border-dashed border-[#8cc9fa] flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-4 h-4" viewBox="0 0 18 18" fill="none">
+                    <circle cx="9" cy="9" r="6.2" fill="#ffffff" stroke="#67b4f5" stroke-width="1.5"/>
+                    <circle cx="7" cy="7" r="1.5" fill="#d9f0ff"/>
+                </svg>
+            </div>
+            <div class="flex-1 min-w-0 text-left">
+                <div id="snowball-popup-title" class="text-xs font-bold text-[#3e7aa8]">Chế độ Ném tuyết đang BẬT!</div>
+                <p id="snowball-popup-desc" class="text-[11px] font-semibold text-[#704F55] leading-snug mt-0.5">
+                    Ném cầu tuyết vào thẻ tú nữ để <strong class="text-[#e56b82]">thả / hủy tim</strong> &amp; tích điểm toàn server nha ~
+                </p>
+                <div id="snowball-popup-actions" class="mt-2 hidden flex-wrap items-center gap-1.5"></div>
+            </div>
+            <button type="button" onclick="hideSnowballInfoPopup()" aria-label="Đóng thông báo" class="w-6 h-6 rounded-full bg-white border border-[#cce7d8] text-[#8c5e69] hover:bg-pink-50 flex items-center justify-center text-[10px] shrink-0">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- 🏆 MODAL THÀNH TỰU & BẢNG XẾP HẠNG NÉM TUYẾT LIÊN SERVER -->
+    <div id="snowball-achievement-modal" class="modal opacity-0 pointer-events-none fixed w-full h-full top-0 left-0 flex items-center justify-center z-[75]" data-no-snowball="true">
+        <div onclick="closeModal('snowball-achievement-modal')" class="modal-overlay absolute w-full h-full bg-gray-900/50 backdrop-blur-sm"></div>
+        <div class="modal-container bg-white w-11/12 md:max-w-lg mx-auto rounded-3xl z-50 overflow-y-auto max-h-[88vh] shadow-2xl p-5 sm:p-6 relative custom-scrollbar">
+            <div class="sticky top-0 z-30 flex justify-end pointer-events-none -mb-9">
+                <button type="button" onclick="closeModal('snowball-achievement-modal')" aria-label="Đóng bảng thành tựu" class="pointer-events-auto w-9 h-9 rounded-full bg-white/95 border-2 border-[#bfe2cf] text-[#c94e67] hover:bg-[#e56b82] hover:text-white hover:scale-105 transition flex items-center justify-center text-base shadow-md">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <!-- Tiêu đề -->
+            <div class="text-center mb-4 relative z-10">
+                <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-[#eef9ff] border-2 border-dashed border-[#8cc9fa] mb-1.5 shadow-sm">
+                    <svg class="w-7 h-7" viewBox="0 0 28 28" fill="none">
+                        <path d="M8 5.5 H20 V12.5 C20 16.2, 17.3 19, 14 19 C10.7 19, 8 16.2, 8 12.5 Z" fill="#ffe082" stroke="#8c5e69" stroke-width="1.6" stroke-linejoin="round"/>
+                        <path d="M8 8 H5 C4.3 11.8, 6 13.8, 8.6 13.8 M20 8 H23 C23.7 11.8, 22 13.8, 19.4 13.8" stroke="#8c5e69" stroke-width="1.5" stroke-linecap="round"/>
+                        <path d="M14 19 V22.5 M10 23 H18" stroke="#8c5e69" stroke-width="1.8" stroke-linecap="round"/>
+                        <circle cx="14" cy="11.5" r="2.2" fill="#ffffff" stroke="#67b4f5" stroke-width="1.1"/>
+                    </svg>
+                </div>
+                <h2 id="snowball-modal-title" class="font-title text-2xl sm:text-3xl text-[#c94e67] leading-tight">Thành Tựu Ném Tuyết</h2>
+                <p id="snowball-modal-subtitle" class="text-[11px] font-bold text-[#6b8f7d] uppercase tracking-wider mt-0.5">Toàn server • 24/12 – 26/12</p>
+            </div>
+
+            <div id="snowball-summary-banner" class="hidden mb-3.5 bg-[#fffdf2] border-2 border-dashed border-[#f2be66] rounded-2xl p-3 text-center relative z-10 shadow-sm">
+                <div class="font-title text-base font-bold text-[#b87324]">🎉 Tổng Kết Cuối Cùng Mùa Giáng Sinh <span id="snowball-summary-year"></span></div>
+                <p class="text-[11px] font-semibold text-[#704F55] leading-snug mt-0.5">
+                    Bảng xếp hạng đã chốt sổ sau ngày 26/12! Kết quả chỉ hiển thị hết hôm nay (<strong>27/12</strong>), sau đó sẽ ẩn đi và tự động reset vào Giáng Sinh năm sau nhé ~
+                </p>
+            </div>
+
+            <div class="space-y-4 relative z-10 text-left">
+                <!-- 1. Mốc Thành Tựu Liên Server -->
+                <div class="bg-white/95 border-2 border-dashed border-[#b7dcc8] rounded-2xl p-3.5 shadow-sm">
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                        <span class="text-xs font-bold text-[#3e7aa8]">🌍 Tổng toàn server</span>
+                        <span id="server-total-snowballs" class="font-title text-lg font-bold text-[#e56b82]">0 quả</span>
+                    </div>
+                    <div class="w-full h-3 bg-[#eef7f2] rounded-full overflow-hidden border border-[#cce7d8]">
+                        <div id="server-snowball-progress" class="h-full bg-gradient-to-r from-[#8cc9fa] via-[#a8dcc0] to-[#f4a3b4] rounded-full transition-all duration-300" style="width: 0%;"></div>
+                    </div>
+                    <div id="server-next-milestone" class="text-[11px] font-semibold text-[#704F55] mt-1.5"></div>
+                    <div id="server-milestones-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 mt-2.5"></div>
+                </div>
+
+                <!-- 2. Hồ sơ & Tên hiển thị của bạn -->
+                <div class="bg-[#fff9fb] border-2 border-dashed border-[#f4b4c2] rounded-2xl p-3.5 shadow-sm space-y-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <div class="text-[11px] font-bold text-[#8c5e69]">Hồ sơ của bạn</div>
+                            <div class="flex items-center gap-1.5 mt-0.5">
+                                <span id="my-snowball-display-name" class="font-title text-lg text-[#c94e67] font-bold">anon--</span>
+                                <span id="my-snowball-title-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#eef9ff] text-[#3e7aa8] border border-[#b5ddff]">Chưa ném quả nào</span>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-[10px] font-bold text-[#8c5e69] uppercase">Lượt ném của bạn</div>
+                            <div id="my-snowball-throws-count" class="font-title text-xl text-[#e56b82] font-bold leading-tight">0</div>
+                        </div>
+                    </div>
+
+                    <div id="snowball-nickname-editor" class="space-y-1.5 pt-1">
+                        <div class="flex gap-1.5">
+                            <input type="text" id="snowball-nickname-input" maxlength="20" placeholder="Đặt tên mới hoặc nhập lại tên cũ..." class="flex-1 bg-white border-2 border-[#f4c6d0] rounded-xl px-3 py-1.5 text-xs font-semibold text-[#704F55] focus:outline-none focus:border-[#e56b82] placeholder-[#bfa0a8]">
+                            <button type="button" onclick="saveSnowballNickname()" class="btn-melody px-3.5 py-1.5 text-xs font-bold shrink-0">Lưu tên</button>
+                            <button type="button" onclick="resetSnowballToAnon()" title="Dùng lại mã anon" class="bg-white border-2 border-[#cce7d8] text-[#5e8571] hover:bg-[#eef9f3] px-2.5 py-1.5 rounded-xl text-[11px] font-bold shrink-0">Anon</button>
+                        </div>
+                        <p class="text-[10.5px] font-semibold text-[#8c5e69] leading-snug bg-white/80 border border-dashed border-[#f4c6d0] rounded-xl px-2.5 py-1.5">
+                            🌷 <strong>Nhắc nhỏ:</strong> Các công chúa cần mở web trên <strong>cùng một trình duyệt</strong> để lưu tiến độ nha! Nếu đổi máy/trình duyệt, chỉ cần nhập lại đúng tên cũ (hoặc mã <code class="text-[#c94e67]">anonXX</code>) rồi bấm <strong>Lưu tên</strong> để nối tiếp tiến độ nhé ~
+                        </p>
+                    </div>
+                    <div id="snowball-restore-prompt" class="hidden bg-[#fffdf2] border-2 border-dashed border-[#f2be66] rounded-xl p-2.5 space-y-2 text-xs">
+                        <div id="snowball-restore-text" class="font-semibold text-[#704F55] leading-snug"></div>
+                        <div class="flex flex-wrap gap-1.5">
+                            <button type="button" onclick="confirmRestoreSnowballProfile()" class="bg-[#e56b82] hover:bg-[#d4526b] text-white text-[11px] font-bold px-3 py-1 rounded-full shadow-sm transition">
+                                Đúng là mình, nối tiếp tiến độ!
+                            </button>
+                            <button type="button" onclick="cancelRestoreSnowballProfile()" class="bg-white border border-[#cce7d8] text-[#704F55] hover:bg-pink-50 text-[11px] font-bold px-2.5 py-1 rounded-full transition">
+                                Đặt tên khác
+                            </button>
+                        </div>
+                    </div>
+                    <div id="snowball-name-feedback" class="text-[11px] font-bold text-emerald-600 hidden"></div>
+
+                    <!-- Thành tựu cá nhân -->
+                    <div class="pt-1">
+                        <div class="text-[11px] font-bold text-[#8c5e69] mb-1.5">🎖️ Danh hiệu cá nhân</div>
+                        <div id="personal-achievements-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5"></div>
+                    </div>
+
+                    <!-- Thành tựu ẩn -->
+                    <div class="pt-1.5 border-t border-dashed border-[#f4d4dc]">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="text-[11px] font-bold text-[#7b5aa6]">🔮 Thành tựu ẩn</span>
+                            <span id="hidden-achievements-counter" class="text-[10px] font-bold text-[#9c86bd]">0/6 đã khám phá</span>
+                        </div>
+                        <div id="hidden-achievements-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5"></div>
+                    </div>
+                </div>
+
+                <!-- 3. Bảng Xếp Hạng Liên Server -->
+                <div class="bg-white/95 border-2 border-dashed border-[#b7dcc8] rounded-2xl p-3.5 shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold text-[#c94e67]">🏆 Top Thiện Xạ Toàn Server</span>
+                        <span id="snowball-player-total-label" class="text-[10px] font-bold text-[#6b8f7d]">0 người tham gia</span>
+                    </div>
+                    <div id="snowball-leaderboard-list" class="space-y-1.5 max-h-52 overflow-y-auto pr-1 custom-scrollbar">
+                        <div class="text-xs text-center text-[#8ea59a] italic py-3">Đang tải bảng vàng mùa đông...</div>
+                    </div>
+                    <div id="snowball-my-rank-footer" class="hidden mt-2 pt-2 border-t border-dashed border-[#cde8d9]"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ⬆️ NÚT TOP NHỎ GỌN CHO CẢ ĐIỆN THOẠI & PC ⬆️ -->
+    <button type="button" id="back-to-top-btn" onclick="scrollToTopSmooth()" aria-label="Về đầu trang" title="Về đầu trang" data-no-snowball="true">
+        <i class="fas fa-arrow-up text-sm"></i>
+        <!-- Accent SVG đổi theo mùa (không dùng emoji hệ thống) -->
+        <svg class="default-only absolute -top-2 -right-1.5 w-4 h-4 pointer-events-none" viewBox="0 0 18 18" fill="none">
+            <circle cx="9" cy="5.5" r="2.6" fill="#ffb7c5" stroke="#8c5e69" stroke-width="1"/>
+            <circle cx="12.3" cy="8.2" r="2.6" fill="#ffb7c5" stroke="#8c5e69" stroke-width="1"/>
+            <circle cx="11" cy="12" r="2.6" fill="#ffb7c5" stroke="#8c5e69" stroke-width="1"/>
+            <circle cx="7" cy="12" r="2.6" fill="#ffb7c5" stroke="#8c5e69" stroke-width="1"/>
+            <circle cx="5.7" cy="8.2" r="2.6" fill="#ffb7c5" stroke="#8c5e69" stroke-width="1"/>
+            <circle cx="9" cy="9" r="1.6" fill="#ffe699"/>
+        </svg>
+        <svg class="xmas-only absolute -top-2 -right-1.5 w-4 h-4 pointer-events-none" viewBox="0 0 18 18" fill="none">
+            <circle cx="9" cy="9" r="6" fill="#eef9ff" stroke="#7cc2fc" stroke-width="1.2"/>
+            <path d="M9 4.5 V13.5 M4.5 9 H13.5 M6 6 L12 12 M12 6 L6 12" stroke="#7cc2fc" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+        <svg class="tet-only absolute -top-2 -right-1.5 w-4 h-4 pointer-events-none" viewBox="0 0 18 18" fill="none">
+            <rect x="4.5" y="2.5" width="9" height="13" rx="2" fill="#ef6b7e" stroke="#8c5e69" stroke-width="1.1"/>
+            <path d="M4.5 6 Q9 8.8 13.5 6" stroke="#ffe082" stroke-width="1.1"/>
+            <rect x="7.8" y="8" width="2.4" height="2.4" transform="rotate(45 9 9.2)" fill="#ffe082"/>
+        </svg>
+    </button>
+
+    <script>
+        // =========================================================
+        // 📢 1. KHUNG NOTICE CAROUSEL (MŨI TÊN + VUỐT TAY MOBILE)
+        // =========================================================
+        const noticeSlides = [
+            {
+                badge: "Notice",
+                html: `<strong class="text-[#e85d7c]">Notice:</strong> Dành cho công chúa mới biết đến mình, chatbot mình thường gồm các phần: <strong class="text-[#e85d7c]">[Khung livestream / Khung RNG cho world đa thế giới] → Văn bản → HUD → Autolog</strong> <span class="opacity-85">(Bộ ghi nhớ ngắn gọn để AI đỡ nhầm sự kiện).</span>`
+            },
+            {
+                badge: "Lịch & Turn",
+                html: `Một mùa của mình sẽ gồm <strong class="text-[#e85d7c]">28 ngày</strong>, và ở hầu hết chatbot cổ đại <span class="opacity-85">(vài chatbot hiện đại)</span> mình chạy buổi theo turn <strong class="text-[#e85d7c]">(7 turn / buổi)</strong> nha!`
+            },
+            {
+                badge: "Lời chúc",
+                html: `Chúc mọi người có một trải nghiệm thật vui tại đây <svg class="inline-block w-3.5 h-3.5 -mt-0.5" viewBox="0 0 18 18" fill="none"><path d="M9 15.2 C4.2 11.8 2 9 2 6.2 C2 4 3.7 2.5 5.6 2.5 C7 2.5 8.2 3.3 9 4.5 C9.8 3.3 11 2.5 12.4 2.5 C14.3 2.5 16 4 16 6.2 C16 9 13.8 11.8 9 15.2 Z" fill="#ff85a2" stroke="#8c5e69" stroke-width="1.2"/></svg>`
+            }
+        ];
+        let currentNoticeIdx = 0;
+
+        function renderNoticeSlide() {
+            const textEl = document.getElementById('notice-slide-text');
+            const badgeEl = document.getElementById('notice-badge');
+            const counterEl = document.getElementById('notice-counter');
+            const dots = document.querySelectorAll('#notice-dots .notice-dot');
+            if (!textEl) return;
+
+            const slide = noticeSlides[currentNoticeIdx];
+            textEl.innerHTML = slide.html;
+            if (badgeEl) badgeEl.textContent = slide.badge;
+            if (counterEl) counterEl.textContent = `${currentNoticeIdx + 1}/${noticeSlides.length}`;
+            dots.forEach((d, idx) => d.classList.toggle('active', idx === currentNoticeIdx));
+        }
+
+        function stepNotice(dir) {
+            currentNoticeIdx = (currentNoticeIdx + dir + noticeSlides.length) % noticeSlides.length;
+            renderNoticeSlide();
+        }
+
+        function goNotice(idx) {
+            currentNoticeIdx = idx;
+            renderNoticeSlide();
+        }
+
+        // Hỗ trợ vuốt trái/phải trên điện thoại cho khung Notice
+        (function initNoticeSwipe() {
+            const box = document.getElementById('notice-carousel');
+            if (!box) return;
+            let startX = 0;
+            box.addEventListener('touchstart', (e) => {
+                startX = e.changedTouches[0].clientX;
+            }, { passive: true });
+            box.addEventListener('touchend', (e) => {
+                const dx = e.changedTouches[0].clientX - startX;
+                if (Math.abs(dx) > 36) stepNotice(dx < 0 ? 1 : -1);
+            }, { passive: true });
+        })();
+
+        // =========================================================
+        // ⬆️ 2. NÚT TOP VỀ ĐẦU TRANG (GỌN CHO ĐT & PC)
+        // =========================================================
+        function scrollToTopSmooth() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        window.addEventListener('scroll', () => {
+            const btn = document.getElementById('back-to-top-btn');
+            if (!btn) return;
+            if (window.scrollY > 300) btn.classList.add('visible');
+            else btn.classList.remove('visible');
+        }, { passive: true });
+
+        // =========================================================
+        // 🎄🌸 3. HỆ THỐNG ĐỔI THEME TỰ ĐỘNG THEO LỊCH + TỰ DO CHỌN
+        // =========================================================
+        const SEASONAL_STORAGE_KEY = 'harem_seasonal_theme_pref';
+        let seasonalPref = localStorage.getItem(SEASONAL_STORAGE_KEY) || 'auto';
+        let activeSeasonalTheme = 'default';
+
+        // Tự động phát hiện ngày lễ:
+        // - 24/12 đến hết 26/12 -> Giáng Sinh (qua 27/12 tự về Vườn Hoa)
+        // - 01/01 đến hết 03/01 -> Tết (qua 04/01 tự về Vườn Hoa)
+        function detectAutoSeasonalTheme() {
+            const params = new URLSearchParams(window.location.search);
+            const testEv = params.get('snowEvent');
+            if (testEv === 'active') return 'christmas';
+            if (testEv === 'summary') return 'default';
+
+            const now = new Date();
+            const m = now.getMonth() + 1;
+            const d = now.getDate();
+            if (m === 12 && d >= 24 && d <= 26) return 'christmas';
+            if (m === 1 && d >= 1 && d <= 3) return 'tet';
+            return 'default';
+        }
+
+        const MARQUEE_TEMPLATES = {
+            default: `⋆ ˚｡⋆୨♡୧⋆ ˚｡⋆ Chào mừng công chúa giá lâm! Hôm nay người muốn lật thẻ bài của ai? 🍓 Đừng quên thả tim cho chatbot công chúa yêu thích nhé! ⋆ ˚｡⋆୨♡୧⋆ ˚｡⋆`,
+            christmas: `<svg class="inline-block w-4 h-4 -mt-0.5 mr-1" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="6" fill="#eef9ff" stroke="#7cc2fc" stroke-width="1.2"/><path d="M9 4.5 V13.5 M4.5 9 H13.5 M6 6 L12 12 M12 6 L6 12" stroke="#7cc2fc" stroke-width="1.2" stroke-linecap="round"/></svg> Chúc công chúa một mùa Giáng Sinh thật ấm áp bên các tú nữ nhé! Bật nút Ném Tuyết để nghịch tuyết vui nha ~ <svg class="inline-block w-4 h-4 -mt-0.5 ml-1" viewBox="0 0 18 18" fill="none"><path d="M9 2.5 L14 9 H11.5 L15 14 H3 L6.5 9 H4 Z" fill="#a8d8b9" stroke="#5c4249" stroke-width="1.1" stroke-linejoin="round"/><rect x="7.8" y="14" width="2.4" height="2.2" fill="#b3846a"/></svg>`,
+            tet: `<svg class="inline-block w-4 h-4 -mt-0.5 mr-1" viewBox="0 0 18 18" fill="none"><rect x="4" y="2.5" width="10" height="13" rx="2" fill="#ef6b7e" stroke="#8c5e69" stroke-width="1.1"/><path d="M4 6 Q9 8.8 14 6" stroke="#ffe082" stroke-width="1.1"/><rect x="7.8" y="8" width="2.4" height="2.4" transform="rotate(45 9 9.2)" fill="#ffe082"/></svg> Chúc Mừng Năm Mới Công Chúa! Chúc người một năm rực rỡ, vạn sự như ý và ngập tràn yêu thương bên hậu cung nhé ~ <svg class="inline-block w-4 h-4 -mt-0.5 ml-1" viewBox="0 0 18 18" fill="none"><ellipse cx="9" cy="9" rx="5.5" ry="6" fill="#ff8da1" stroke="#8c5e69" stroke-width="1.1"/><rect x="6.5" y="2.2" width="5" height="1.8" rx="0.9" fill="#ffe082"/><rect x="6.5" y="14" width="5" height="1.8" rx="0.9" fill="#ffe082"/></svg>`
+        };
+
+        function applySeasonalTheme() {
+            const resolved = seasonalPref === 'auto' ? detectAutoSeasonalTheme() : seasonalPref;
+            activeSeasonalTheme = resolved;
+
+            document.body.classList.remove('theme-christmas', 'theme-tet');
+            if (resolved === 'christmas') document.body.classList.add('theme-christmas');
+            else if (resolved === 'tet') document.body.classList.add('theme-tet');
+
+            // Tắt chế độ ném tuyết nếu rời khỏi theme Giáng Sinh
+            if (resolved !== 'christmas' && snowballMode) {
+                snowballMode = false;
+                document.body.classList.remove('snowball-mode');
+                updateSnowballButtonUI();
+                hideSnowballInfoPopup();
+            }
+
+            // Cập nhật chữ chạy Marquee
+            const marqueeEl = document.getElementById('garden-marquee-text');
+            if (marqueeEl) marqueeEl.innerHTML = MARQUEE_TEMPLATES[resolved] || MARQUEE_TEMPLATES.default;
+
+            // Highlight nút đang chọn trên thanh đổi giao diện
+            document.querySelectorAll('[data-theme-opt]').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-theme-opt') === seasonalPref);
+            });
+
+            // Đổi trang trí trên các thẻ char hiện có tại chỗ (giữ nguyên vị trí cuộn & khung bình luận)
+            refreshCardDecorationsForTheme(resolved);
+
+            // Đồng bộ hiệu ứng Canvas (tuyết rơi / hoa đào & pháo hoa pastel)
+            syncSeasonalCanvas(resolved);
+        }
+
+        function refreshCardDecorationsForTheme(theme) {
+            const cards = document.querySelectorAll('#character-list [data-char-id]');
+            cards.forEach(card => {
+                const slot = card.querySelector('.card-theme-deco');
+                if (!slot) return;
+                const idx = Number(card.getAttribute('data-card-idx') || '0');
+                const isHorror = card.getAttribute('data-is-horror') === '1';
+                slot.innerHTML = theme === 'christmas'
+                    ? getChristmasCardDoodle(idx, isHorror)
+                    : (theme === 'tet'
+                        ? getTetCardDoodle(idx, isHorror)
+                        : getCardDoodleDecoration(idx, isHorror));
+            });
+        }
+
+        function setSeasonalPreference(pref) {
+            seasonalPref = pref;
+            localStorage.setItem(SEASONAL_STORAGE_KEY, pref);
+            applySeasonalTheme();
+        }
+
+        // =========================================================
+        // ⛄ 4. CHẾ ĐỘ NÉM TUYẾT + THÀNH TỰU ẨN + LỊCH BXH 24–26/12 & TỔNG KẾT 27/12 (RESET HÀNG NĂM)
+        // =========================================================
+        // Quy tắc lịch mở BXH Toàn Server:
+        // - 24/12 đến hết 26/12: Đang diễn ra ('active') -> ghi nhận điểm, mở thành tựu, đặt tên/anon01...
+        // - 27/12: Tổng kết cuối cùng ('summary') -> khóa sổ, chỉ xem kết quả cuối trong ngày 27/12
+        // - Từ 28/12 đến 23/12 năm sau: Ẩn hoàn toàn ('off') -> sang 24/12 năm sau tự reset về 0 theo season_<year>
+        // (Hỗ trợ test nhanh bất kỳ ngày nào bằng link ?snowEvent=active hoặc ?snowEvent=summary)
+        function getSnowballEventState() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const params = new URLSearchParams(window.location.search);
+            const testParam = params.get('snowEvent');
+            if (testParam === 'active') return { status: 'active', year, seasonKey: `season_${year}` };
+            if (testParam === 'summary') return { status: 'summary', year, seasonKey: `season_${year}` };
+            if (testParam === 'off') return { status: 'off', year, seasonKey: `season_${year}` };
+
+            const m = now.getMonth() + 1;
+            const d = now.getDate();
+            if (m === 12 && d >= 24 && d <= 26) return { status: 'active', year, seasonKey: `season_${year}` };
+            if (m === 12 && d === 27) return { status: 'summary', year, seasonKey: `season_${year}` };
+            return { status: 'off', year, seasonKey: `season_${year}` };
+        }
+
+        const SNOW_EVENT = getSnowballEventState();
+        const SNOW_LS_PREFIX = `harem_snowball_${SNOW_EVENT.seasonKey}_`;
+
+        let snowballMode = false;
+        let mySnowballPlayerId = localStorage.getItem(SNOW_LS_PREFIX + 'player_id') || myAnonymousUid;
+        let pendingRestoreCandidate = null;
+        let snowballHits = SNOW_EVENT.status !== 'off'
+            ? (parseInt(localStorage.getItem(SNOW_LS_PREFIX + 'hits') || '0', 10) || 0)
+            : 0;
+        let mySnowballAnonCode = localStorage.getItem(SNOW_LS_PREFIX + 'anon_code') || '';
+        let mySnowballCustomName = localStorage.getItem(SNOW_LS_PREFIX + 'custom_name') || '';
+
+        // Dữ liệu tiến độ thành tựu ẩn của riêng mùa năm hiện tại (tự reset khi sang mùa năm sau)
+        let mySnowballHiddenProgress = (() => {
+            try {
+                const raw = JSON.parse(localStorage.getItem(SNOW_LS_PREFIX + 'hidden_prog') || '{}');
+                return {
+                    targets: (raw && raw.targets && typeof raw.targets === 'object') ? raw.targets : {},
+                    unlocked: Array.isArray(raw && raw.unlocked) ? raw.unlocked : []
+                };
+            } catch (e) {
+                return { targets: {}, unlocked: [] };
+            }
+        })();
+
+        let globalSnowballTotal = 0;
+        let globalSnowballPlayers = {};
+        let pendingSnowballDelta = 0;
+        let snowballFlushTimer = null;
+        let snowballIdentityPromise = null;
+
+        // Theo dõi bấm nút/link liên tục 2 lần khi đang bật Ném tuyết
+        let blockedInteractiveStreak = 0;
+        let lastBlockedInteractiveTime = 0;
+
+        const SNOWBALL_QUOTES = [
+            "Bụp! Trúng tuyết rồi~",
+            "Lạnh quá công chúa ơi!",
+            "Đỡ lấy quả cầu tuyết này!",
+            "Ouch!",
+            "Mấy bé bò cũng giật mình kìa~"
+        ];
+
+        const PERSONAL_SNOW_ACHIEVEMENTS = [
+            { target: 5,   title: "Tân Binh Tuyết",     desc: "Ném 5 quả" },
+            { target: 30,  title: "Tay Ném Mát Tay",    desc: "Ném 30 quả" },
+            { target: 50,  title: "Thiện Xạ Tuyết",     desc: "Ném 50 quả" },
+            { target: 150, title: "Cao Thủ Ném Tuyết",  desc: "Ném 150 quả" },
+            { target: 500, title: "Nữ Hoàng Băng Giá",  desc: "Ném 500 quả" }
+        ];
+
+        // 🔮 BỘ 6 THÀNH TỰU ẨN (HIỂN THỊ "???" CHO ĐẾN KHI TỰ KHÁM PHÁ)
+        const HIDDEN_SNOW_ACHIEVEMENTS = [
+            {
+                id: "chu_bach_nhien",
+                title: "Tù binh thủy lao",
+                desc: "Ném vào Chu Bách Nhiên 50 lần",
+                target: 50,
+                match: (ctx) => ctx.charNameNorm.includes("chu bách nhiên")
+            },
+            {
+                id: "chau_man_tu",
+                title: "Người yêu nghịch ngợm",
+                desc: "Ném vào Châu Mạn Từ 50 lần",
+                target: 50,
+                match: (ctx) => ctx.charNameNorm.includes("châu mạn từ")
+            },
+            {
+                id: "hamish_bird",
+                title: "Cãi nhau với chim",
+                desc: "Ném vào Hamish Briggs 30 lần",
+                target: 30,
+                match: (ctx) => ctx.charNameNorm.includes("hamish briggs")
+            },
+            {
+                id: "horror_hunter",
+                title: "Thợ săn bóng đêm",
+                desc: "Ném trúng card Horror / Linh dị 25 lần",
+                target: 25,
+                match: (ctx) => ctx.isHorrorCard
+            },
+            {
+                id: "cow_bully",
+                title: "Kẻ bắt nạt đàn bò",
+                desc: "Ném tuyết lên đồng cỏ đàn bò 15 lần",
+                target: 15,
+                match: (ctx) => ctx.hitCowMeadow
+            },
+            {
+                id: "air_thrower",
+                title: "Ném gió bắt mây",
+                desc: "Ném vào khoảng trống 30 lần",
+                target: 30,
+                match: (ctx) => ctx.hitEmptySpace
+            }
+        ];
+
+        const SERVER_SNOW_MILESTONES = [
+            { target: 300,  title: "Tuyết Đầu Mùa" },
+            { target: 500,  title: "Đại Chiến Tuyết" },
+            { target: 1500, title: "Xứ Sở Băng Giá" },
+            { target: 5000, title: "Kỷ Lục Mùa Đông" }
+        ];
+
+        function getPersonalSnowTitle(count) {
+            let best = null;
+            for (const a of PERSONAL_SNOW_ACHIEVEMENTS) {
+                if (count >= a.target) best = a;
+            }
+            return best;
+        }
+
+        function getMyEffectiveSnowName() {
+            if (mySnowballCustomName && mySnowballCustomName.trim()) return mySnowballCustomName.trim();
+            if (mySnowballAnonCode) return mySnowballAnonCode;
+            return SNOW_EVENT.status === 'summary' ? 'Khách ghé xem' : 'Chưa cấp mã anon';
+        }
+
+        function saveHiddenProgressLocal() {
+            if (SNOW_EVENT.status !== 'active') return;
+            localStorage.setItem(SNOW_LS_PREFIX + 'hidden_prog', JSON.stringify(mySnowballHiddenProgress));
+        }
+
+        function updateSnowballButtonUI() {
+            const btn = document.getElementById('snowball-mode-btn');
+            const label = document.getElementById('snowball-mode-label');
+            if (btn && label) {
+                btn.classList.toggle('active', snowballMode);
+                label.textContent = snowballMode
+                    ? `Ném tuyết: BẬT (${snowballHits})`
+                    : `Ném tuyết: TẮT`;
+            }
+
+            const achBtn = document.getElementById('snowball-ach-btn');
+            const achLabel = document.getElementById('snowball-ach-btn-label');
+            const miniCount = document.getElementById('global-snowball-mini-count');
+
+            if (achBtn) {
+                if (SNOW_EVENT.status === 'active') {
+                    achBtn.classList.add('event-visible');
+                    achBtn.classList.remove('summary-mode');
+                    if (achLabel) achLabel.textContent = 'Thành tựu tuyết';
+                } else if (SNOW_EVENT.status === 'summary') {
+                    achBtn.classList.add('event-visible', 'summary-mode');
+                    if (achLabel) achLabel.textContent = `Tổng kết Tuyết ${SNOW_EVENT.year}`;
+                } else {
+                    achBtn.classList.remove('event-visible', 'summary-mode');
+                }
+            }
+
+            if (miniCount) {
+                const displayGlobal = SNOW_EVENT.status === 'active'
+                    ? Math.max(globalSnowballTotal, globalSnowballTotal + pendingSnowballDelta, snowballHits)
+                    : globalSnowballTotal;
+                miniCount.textContent = displayGlobal.toLocaleString('vi-VN');
+            }
+        }
+
+        let snowballInfoTimer = null;
+        function showSnowballInfoPopup(mode = 'on', extraData = null) {
+            const el = document.getElementById('snowball-info-popup');
+            const titleEl = document.getElementById('snowball-popup-title');
+            const descEl = document.getElementById('snowball-popup-desc');
+            const actionsEl = document.getElementById('snowball-popup-actions');
+            if (!el || !titleEl || !descEl || !actionsEl) return;
+
+            let duration = 5000;
+            if (mode === 'stuck') {
+                titleEl.textContent = "Bạn đang muốn bấm link / nút hả?";
+                descEl.innerHTML = `Chế độ <strong class="text-[#3e7aa8]">Ném tuyết</strong> đang bật nên link &amp; nút tạm khóa. Tắt đi để bấm bình thường nha ~`;
+                actionsEl.innerHTML = `
+                    <button type="button" onclick="disableSnowballModeQuick()" class="bg-[#67b4f5] hover:bg-[#4ea3ee] text-white text-[11px] font-bold px-3 py-1 rounded-full shadow-sm transition">
+                        Tắt Ném tuyết ngay
+                    </button>
+                    <button type="button" onclick="hideSnowballInfoPopup()" class="bg-white border border-[#cce7d8] text-[#704F55] hover:bg-pink-50 text-[11px] font-bold px-2.5 py-1 rounded-full transition">
+                        Chơi tiếp
+                    </button>
+                `;
+                actionsEl.classList.remove('hidden');
+                actionsEl.classList.add('flex');
+                duration = 7000;
+            } else if (mode === 'hidden-achievement' && extraData) {
+                titleEl.textContent = `🔮 Mở khóa thành tựu ẩn: ${extraData.title}!`;
+                descEl.innerHTML = `Bí mật đã được bật mí: <strong class="text-[#e56b82]">${extraData.desc}</strong>! Mở bảng thành tựu để xem ngay nhé ~`;
+                actionsEl.innerHTML = `
+                    <button type="button" onclick="hideSnowballInfoPopup(); openSnowballAchievementModal();" class="bg-[#b98cf7] hover:bg-[#9c6de0] text-white text-[11px] font-bold px-3 py-1 rounded-full shadow-sm transition">
+                        Xem Thành tựu ẩn
+                    </button>
+                `;
+                actionsEl.classList.remove('hidden');
+                actionsEl.classList.add('flex');
+                duration = 6500;
+            } else if (mode === 'achievement' && extraData) {
+                titleEl.textContent = `Mở khóa danh hiệu: ${extraData.title}!`;
+                descEl.innerHTML = `Công chúa đã đạt mốc <strong class="text-[#e56b82]">${extraData.target} quả cầu tuyết</strong>! Mở bảng thành tựu để đặt tên lưu danh nhé ~`;
+                actionsEl.innerHTML = `
+                    <button type="button" onclick="hideSnowballInfoPopup(); openSnowballAchievementModal();" class="bg-[#e56b82] hover:bg-[#d4526b] text-white text-[11px] font-bold px-3 py-1 rounded-full shadow-sm transition">
+                        Xem Thành tựu
+                    </button>
+                `;
+                actionsEl.classList.remove('hidden');
+                actionsEl.classList.add('flex');
+                duration = 5500;
+            } else {
+                titleEl.textContent = "Chế độ Ném tuyết đang BẬT!";
+                if (SNOW_EVENT.status === 'active') {
+                    descEl.innerHTML = `Ném cầu tuyết vào thẻ tú nữ để <strong class="text-[#e56b82]">thả / hủy tim</strong> &amp; tích điểm toàn server (24–26/12) nha ~`;
+                } else {
+                    descEl.innerHTML = `Ném cầu tuyết vào thẻ tú nữ để <strong class="text-[#e56b82]">thả / hủy tim</strong> cho vui nha ~ (Tắt nút <strong class="text-[#3e7aa8]">Ném tuyết</strong> để bấm link bình thường).`;
+                }
+                actionsEl.innerHTML = '';
+                actionsEl.classList.add('hidden');
+                actionsEl.classList.remove('flex');
+            }
+
+            el.classList.add('show');
+            clearTimeout(snowballInfoTimer);
+            snowballInfoTimer = setTimeout(hideSnowballInfoPopup, duration);
+        }
+
+        function hideSnowballInfoPopup() {
+            const el = document.getElementById('snowball-info-popup');
+            if (el) el.classList.remove('show');
+            clearTimeout(snowballInfoTimer);
+        }
+
+        function disableSnowballModeQuick() {
+            if (!snowballMode) {
+                hideSnowballInfoPopup();
+                return;
+            }
+            snowballMode = false;
+            blockedInteractiveStreak = 0;
+            document.body.classList.remove('snowball-mode');
+            updateSnowballButtonUI();
+            hideSnowballInfoPopup();
+        }
+
+        function toggleSnowballMode() {
+            if (activeSeasonalTheme !== 'christmas') return;
+            snowballMode = !snowballMode;
+            blockedInteractiveStreak = 0;
+            document.body.classList.toggle('snowball-mode', snowballMode);
+            updateSnowballButtonUI();
+            if (snowballMode) showSnowballInfoPopup('on');
+            else hideSnowballInfoPopup();
+        }
+
+        // Đường dẫn Firebase riêng cho từng mùa (mỗi năm 1 nhánh -> sang năm sau tự reset mới hoàn toàn!)
+        function getSnowballSeasonDbPath(subPath = '') {
+            const base = `snowball_stats/${SNOW_EVENT.seasonKey}`;
+            return subPath ? `${base}/${subPath}` : base;
+        }
+
+        // Cấp mã anon01, anon02... tự động toàn server theo từng mùa qua Firebase transaction
+        function ensureSnowballPlayerIdentity() {
+            if (mySnowballAnonCode) return Promise.resolve(mySnowballAnonCode);
+            if (snowballIdentityPromise) return snowballIdentityPromise;
+
+            snowballIdentityPromise = new Promise((resolve) => {
+                if (typeof db === 'undefined' || SNOW_EVENT.status !== 'active') {
+                    resolve(mySnowballAnonCode || 'anon01');
+                    return;
+                }
+                db.ref(getSnowballSeasonDbPath('players/' + mySnowballPlayerId)).once('value').then((snap) => {
+                    const existing = snap.val();
+                    if (existing && existing.anonCode) {
+                        mySnowballAnonCode = existing.anonCode;
+                        localStorage.setItem(SNOW_LS_PREFIX + 'anon_code', mySnowballAnonCode);
+                        resolve(mySnowballAnonCode);
+                        return;
+                    }
+                    db.ref(getSnowballSeasonDbPath('anon_counter')).transaction((cur) => {
+                        return (cur || 0) + 1;
+                    }, (err, committed, counterSnap) => {
+                        if (!err && committed && counterSnap) {
+                            const num = counterSnap.val() || 1;
+                            mySnowballAnonCode = 'anon' + String(num).padStart(2, '0');
+                        } else {
+                            mySnowballAnonCode = 'anon' + String(Math.floor(Math.random() * 90) + 10);
+                        }
+                        localStorage.setItem(SNOW_LS_PREFIX + 'anon_code', mySnowballAnonCode);
+                        resolve(mySnowballAnonCode);
+                    });
+                }).catch(() => {
+                    mySnowballAnonCode = 'anon01';
+                    localStorage.setItem(SNOW_LS_PREFIX + 'anon_code', mySnowballAnonCode);
+                    resolve(mySnowballAnonCode);
+                });
+            }).finally(() => {
+                snowballIdentityPromise = null;
+            });
+
+            return snowballIdentityPromise;
+        }
+
+        function flushSnowballStats() {
+            clearTimeout(snowballFlushTimer);
+            snowballFlushTimer = null;
+            if (SNOW_EVENT.status !== 'active' || pendingSnowballDelta <= 0 || typeof db === 'undefined') return;
+
+            const delta = pendingSnowballDelta;
+            pendingSnowballDelta = 0;
+
+            ensureSnowballPlayerIdentity().then((anonCode) => {
+                const effectiveName = (mySnowballCustomName && mySnowballCustomName.trim())
+                    ? mySnowballCustomName.trim()
+                    : anonCode;
+                const isCustom = !!(mySnowballCustomName && mySnowballCustomName.trim());
+                const unlockedHiddenList = [...mySnowballHiddenProgress.unlocked];
+
+                db.ref(getSnowballSeasonDbPath('total_throws')).transaction((cur) => (cur || 0) + delta);
+                db.ref(getSnowballSeasonDbPath('players/' + mySnowballPlayerId)).transaction((cur) => {
+                    const base = cur && typeof cur === 'object' ? cur : {};
+                    const nextThrows = Math.max((base.throws || 0) + delta, snowballHits);
+                    const mergedHidden = Array.from(new Set([
+                        ...(Array.isArray(base.hiddenUnlocked) ? base.hiddenUnlocked : []),
+                        ...unlockedHiddenList
+                    ]));
+                    const prevTargets = (base.hiddenTargets && typeof base.hiddenTargets === 'object') ? base.hiddenTargets : {};
+                    const mergedTargets = { ...prevTargets };
+                    for (const [k, v] of Object.entries(mySnowballHiddenProgress.targets || {})) {
+                        mergedTargets[k] = Math.max(Number(mergedTargets[k]) || 0, Number(v) || 0);
+                    }
+                    return {
+                        anonCode: base.anonCode || anonCode,
+                        name: isCustom ? effectiveName : (base.isCustomName && base.name ? base.name : (base.anonCode || anonCode)),
+                        isCustomName: isCustom || !!base.isCustomName,
+                        throws: nextThrows,
+                        hiddenUnlocked: mergedHidden,
+                        hiddenTargets: mergedTargets,
+                        updatedAt: Date.now()
+                    };
+                });
+            });
+        }
+
+        function evaluateHiddenAchievements(throwCtx) {
+            if (SNOW_EVENT.status !== 'active' || !throwCtx) return null;
+            let newlyUnlocked = null;
+            let changed = false;
+
+            for (const ach of HIDDEN_SNOW_ACHIEVEMENTS) {
+                if (ach.match(throwCtx)) {
+                    const prev = mySnowballHiddenProgress.targets[ach.id] || 0;
+                    const next = prev + 1;
+                    mySnowballHiddenProgress.targets[ach.id] = next;
+                    changed = true;
+
+                    if (next >= ach.target && !mySnowballHiddenProgress.unlocked.includes(ach.id)) {
+                        mySnowballHiddenProgress.unlocked.push(ach.id);
+                        newlyUnlocked = ach;
+                    }
+                }
+            }
+
+            if (changed) saveHiddenProgressLocal();
+            return newlyUnlocked;
+        }
+
+        function recordSnowballThrow(throwCtx) {
+            const prevHits = snowballHits;
+            snowballHits++;
+            updateSnowballButtonUI();
+
+            // Chỉ ghi nhận điểm & thành tựu toàn server trong đúng 3 ngày sự kiện 24/12 – 26/12
+            if (SNOW_EVENT.status !== 'active') return;
+
+            localStorage.setItem(SNOW_LS_PREFIX + 'hits', String(snowballHits));
+            pendingSnowballDelta++;
+            updateSnowballButtonUI();
+
+            // Ưu tiên báo thành tựu ẩn vừa mở khóa (nếu có), sau đó tới danh hiệu mốc lượt ném
+            const unlockedHidden = evaluateHiddenAchievements(throwCtx);
+            const unlockedNormal = PERSONAL_SNOW_ACHIEVEMENTS.find(a => prevHits < a.target && snowballHits >= a.target);
+            if (unlockedHidden) {
+                showSnowballInfoPopup('hidden-achievement', unlockedHidden);
+            } else if (unlockedNormal) {
+                showSnowballInfoPopup('achievement', unlockedNormal);
+            }
+
+            // Gộp nhiều phát ném nhanh rồi đồng bộ lên Firebase để web luôn mượt 0 lag
+            clearTimeout(snowballFlushTimer);
+            snowballFlushTimer = setTimeout(flushSnowballStats, 650);
+        }
+
+        // Đảm bảo đẩy nốt lượt ném còn đọng nếu người dùng rời trang
+        window.addEventListener('pagehide', flushSnowballStats);
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) flushSnowballStats();
+        });
+
+        function openSnowballAchievementModal() {
+            if (SNOW_EVENT.status === 'off') return;
+            if (SNOW_EVENT.status === 'active') flushSnowballStats();
+
+            renderSnowballAchievementModal();
+            const inputEl = document.getElementById('snowball-nickname-input');
+            if (inputEl) inputEl.value = mySnowballCustomName || '';
+            const fb = document.getElementById('snowball-name-feedback');
+            if (fb) fb.classList.add('hidden');
+            openModal('snowball-achievement-modal');
+        }
+
+        function findExistingSnowballProfileByName(rawName) {
+            const needle = rawName.trim().toLowerCase();
+            if (!needle) return null;
+            let bestMatch = null;
+            for (const [uid, info] of Object.entries(globalSnowballPlayers || {})) {
+                if (uid === mySnowballPlayerId || !info || typeof info !== 'object') continue;
+                const pName = String(info.name || '').trim().toLowerCase();
+                const pAnon = String(info.anonCode || '').trim().toLowerCase();
+                if ((pName && pName === needle) || (pAnon && pAnon === needle)) {
+                    if (!bestMatch || (Number(info.throws) || 0) > (Number(bestMatch.info.throws) || 0)) {
+                        bestMatch = { uid, info };
+                    }
+                }
+            }
+            return bestMatch;
+        }
+
+        function saveSnowballNickname(forceNew = false) {
+            if (SNOW_EVENT.status !== 'active') return;
+            const inputEl = document.getElementById('snowball-nickname-input');
+            const fb = document.getElementById('snowball-name-feedback');
+            const restoreBox = document.getElementById('snowball-restore-prompt');
+            const restoreText = document.getElementById('snowball-restore-text');
+            if (!inputEl) return;
+
+            const raw = inputEl.value.trim().slice(0, 20);
+
+            // Kiểm tra xem tên này đã tồn tại trên server (từ trình duyệt/máy khác) chưa
+            if (raw && !forceNew) {
+                const match = findExistingSnowballProfileByName(raw);
+                if (match && (Number(match.info.throws) || 0) > 0) {
+                    pendingRestoreCandidate = match;
+                    if (fb) fb.classList.add('hidden');
+                    if (restoreBox && restoreText) {
+                        const existingName = escapeHTML(match.info.name || match.info.anonCode || raw);
+                        const existingThrows = (Number(match.info.throws) || 0).toLocaleString('vi-VN');
+                        restoreText.innerHTML = `Tìm thấy hồ sơ <strong>"${existingName}"</strong> đang có <strong class="text-[#e56b82]">${existingThrows} quả</strong> trên server! Đây có phải tiến độ cũ của bạn từ trình duyệt khác không?`;
+                        restoreBox.classList.remove('hidden');
+                    }
+                    return;
+                }
+            }
+
+            pendingRestoreCandidate = null;
+            if (restoreBox) restoreBox.classList.add('hidden');
+
+            mySnowballCustomName = raw;
+            localStorage.setItem(SNOW_LS_PREFIX + 'custom_name', raw);
+
+            ensureSnowballPlayerIdentity().then((anonCode) => {
+                const finalName = raw || anonCode;
+                const isCustom = !!raw;
+                if (typeof db !== 'undefined') {
+                    db.ref(getSnowballSeasonDbPath('players/' + mySnowballPlayerId)).transaction((cur) => {
+                        const base = cur && typeof cur === 'object' ? cur : {};
+                        const mergedHidden = Array.from(new Set([
+                            ...(Array.isArray(base.hiddenUnlocked) ? base.hiddenUnlocked : []),
+                            ...mySnowballHiddenProgress.unlocked
+                        ]));
+                        const prevTargets = (base.hiddenTargets && typeof base.hiddenTargets === 'object') ? base.hiddenTargets : {};
+                        const mergedTargets = { ...prevTargets };
+                        for (const [k, v] of Object.entries(mySnowballHiddenProgress.targets || {})) {
+                            mergedTargets[k] = Math.max(Number(mergedTargets[k]) || 0, Number(v) || 0);
+                        }
+                        return {
+                            anonCode: base.anonCode || anonCode,
+                            name: finalName,
+                            isCustomName: isCustom,
+                            throws: Math.max(base.throws || 0, snowballHits),
+                            hiddenUnlocked: mergedHidden,
+                            hiddenTargets: mergedTargets,
+                            updatedAt: Date.now()
+                        };
+                    });
+                }
+                if (fb) {
+                    fb.textContent = isCustom
+                        ? `Đã lưu tên "${finalName}" lên bảng toàn server!`
+                        : `Đã chuyển về tên ẩn danh "${anonCode}"!`;
+                    fb.classList.remove('hidden');
+                }
+                renderSnowballAchievementModal();
+            });
+        }
+
+        function confirmRestoreSnowballProfile() {
+            if (!pendingRestoreCandidate || SNOW_EVENT.status !== 'active') return;
+            const { uid: targetUid, info: targetInfo } = pendingRestoreCandidate;
+            const oldUid = mySnowballPlayerId;
+            const localExtraThrows = snowballHits;
+            const localHiddenUnlocked = [...(mySnowballHiddenProgress.unlocked || [])];
+            const localHiddenTargets = { ...(mySnowballHiddenProgress.targets || {}) };
+
+            pendingRestoreCandidate = null;
+            const restoreBox = document.getElementById('snowball-restore-prompt');
+            if (restoreBox) restoreBox.classList.add('hidden');
+
+            // Chuyển ID người chơi của trình duyệt này sang hồ sơ cũ
+            mySnowballPlayerId = targetUid;
+            localStorage.setItem(SNOW_LS_PREFIX + 'player_id', targetUid);
+
+            if (targetInfo.anonCode) {
+                mySnowballAnonCode = targetInfo.anonCode;
+                localStorage.setItem(SNOW_LS_PREFIX + 'anon_code', mySnowballAnonCode);
+            }
+            if (targetInfo.isCustomName && targetInfo.name) {
+                mySnowballCustomName = targetInfo.name;
+                localStorage.setItem(SNOW_LS_PREFIX + 'custom_name', mySnowballCustomName);
+            } else {
+                mySnowballCustomName = '';
+                localStorage.setItem(SNOW_LS_PREFIX + 'custom_name', '');
+            }
+
+            const restoredThrows = (Number(targetInfo.throws) || 0) + localExtraThrows;
+            snowballHits = restoredThrows;
+            localStorage.setItem(SNOW_LS_PREFIX + 'hits', String(snowballHits));
+
+            mySnowballHiddenProgress.unlocked = Array.from(new Set([
+                ...(Array.isArray(targetInfo.hiddenUnlocked) ? targetInfo.hiddenUnlocked : []),
+                ...localHiddenUnlocked
+            ]));
+            const mergedTargets = { ...(targetInfo.hiddenTargets || {}) };
+            for (const [k, v] of Object.entries(localHiddenTargets)) {
+                mergedTargets[k] = (Number(mergedTargets[k]) || 0) + (Number(v) || 0);
+            }
+            mySnowballHiddenProgress.targets = mergedTargets;
+            saveHiddenProgressLocal();
+
+            if (typeof db !== 'undefined') {
+                // Cộng dồn số ném mới (nếu có) vào hồ sơ cũ trên server
+                db.ref(getSnowballSeasonDbPath('players/' + targetUid)).transaction((cur) => {
+                    const base = cur && typeof cur === 'object' ? cur : targetInfo;
+                    const mergedHidden = Array.from(new Set([
+                        ...(Array.isArray(base.hiddenUnlocked) ? base.hiddenUnlocked : []),
+                        ...mySnowballHiddenProgress.unlocked
+                    ]));
+                    return {
+                        anonCode: base.anonCode || mySnowballAnonCode || 'anon01',
+                        name: base.name || mySnowballCustomName || base.anonCode || 'anon01',
+                        isCustomName: !!base.isCustomName,
+                        throws: (Number(base.throws) || 0) + localExtraThrows,
+                        hiddenUnlocked: mergedHidden,
+                        hiddenTargets: mySnowballHiddenProgress.targets,
+                        updatedAt: Date.now()
+                    };
+                });
+
+                // Xóa bản ghi tạm trên trình duyệt mới để không bị trùng tên trên BXH
+                if (oldUid && oldUid !== targetUid && globalSnowballPlayers[oldUid]) {
+                    db.ref(getSnowballSeasonDbPath('players/' + oldUid)).remove();
+                }
+            }
+
+            const fb = document.getElementById('snowball-name-feedback');
+            if (fb) {
+                fb.textContent = `Đã khôi phục hồ sơ "${getMyEffectiveSnowName()}" (${snowballHits.toLocaleString('vi-VN')} quả) và liên kết trình duyệt này!`;
+                fb.classList.remove('hidden');
+            }
+            updateSnowballButtonUI();
+            renderSnowballAchievementModal();
+        }
+
+        function cancelRestoreSnowballProfile() {
+            pendingRestoreCandidate = null;
+            const restoreBox = document.getElementById('snowball-restore-prompt');
+            if (restoreBox) restoreBox.classList.add('hidden');
+            const inputEl = document.getElementById('snowball-nickname-input');
+            if (inputEl) {
+                inputEl.value = '';
+                inputEl.focus();
+            }
+        }
+
+        function resetSnowballToAnon() {
+            if (SNOW_EVENT.status !== 'active') return;
+            const inputEl = document.getElementById('snowball-nickname-input');
+            if (inputEl) inputEl.value = '';
+            saveSnowballNickname();
+        }
+
+        function renderSnowballAchievementModal() {
+            const isSummary = SNOW_EVENT.status === 'summary';
+
+            // Tiêu đề & Banner tổng kết 27/12
+            const titleEl = document.getElementById('snowball-modal-title');
+            const subEl = document.getElementById('snowball-modal-subtitle');
+            const summaryBanner = document.getElementById('snowball-summary-banner');
+            const summaryYear = document.getElementById('snowball-summary-year');
+            const nickEditor = document.getElementById('snowball-nickname-editor');
+
+            if (titleEl) {
+                titleEl.textContent = isSummary
+                    ? `Tổng Kết Ném Tuyết ${SNOW_EVENT.year}`
+                    : `Thành Tựu Ném Tuyết ${SNOW_EVENT.year}`;
+            }
+            if (subEl) {
+                subEl.textContent = isSummary
+                    ? `Chốt sổ mùa đông • Hiển thị duy nhất ngày 27/12/${SNOW_EVENT.year}`
+                    : `Toàn server • Mở từ 24/12 – 26/12 (Tổng kết ngày 27/12)`;
+            }
+            if (summaryBanner) summaryBanner.classList.toggle('hidden', !isSummary);
+            if (summaryYear) summaryYear.textContent = String(SNOW_EVENT.year);
+            if (nickEditor) nickEditor.classList.toggle('hidden', isSummary);
+
+            const serverTotal = isSummary
+                ? globalSnowballTotal
+                : Math.max(globalSnowballTotal, snowballHits);
+            const serverTotalEl = document.getElementById('server-total-snowballs');
+            if (serverTotalEl) serverTotalEl.textContent = `${serverTotal.toLocaleString('vi-VN')} quả`;
+
+            // Thanh tiến độ mốc toàn server
+            const nextM = SERVER_SNOW_MILESTONES.find(m => serverTotal < m.target);
+            const pct = nextM ? Math.min(100, Math.round((serverTotal / nextM.target) * 100)) : 100;
+            const progEl = document.getElementById('server-snowball-progress');
+            if (progEl) progEl.style.width = `${pct}%`;
+
+            const nextTextEl = document.getElementById('server-next-milestone');
+            if (nextTextEl) {
+                if (isSummary) {
+                    const reachedCount = SERVER_SNOW_MILESTONES.filter(m => serverTotal >= m.target).length;
+                    nextTextEl.innerHTML = `Kết thúc mùa ${SNOW_EVENT.year}, toàn server đã chạm <strong class="text-[#e56b82]">${reachedCount}/${SERVER_SNOW_MILESTONES.length} mốc kỷ lục</strong>! Hẹn gặp lại mùa Giáng Sinh năm sau ~`;
+                } else {
+                    nextTextEl.innerHTML = nextM
+                        ? `Còn <strong class="text-[#e56b82]">${(nextM.target - serverTotal).toLocaleString('vi-VN')}</strong> quả nữa đạt mốc <strong>${nextM.title}</strong> (${nextM.target.toLocaleString('vi-VN')})`
+                        : `Toàn server đã chinh phục mọi mốc kỷ lục mùa đông!`;
+                }
+            }
+
+            const mGrid = document.getElementById('server-milestones-grid');
+            if (mGrid) {
+                mGrid.innerHTML = SERVER_SNOW_MILESTONES.map(m => {
+                    const ok = serverTotal >= m.target;
+                    return `
+                        <div class="snow-badge-chip text-center ${ok ? 'unlocked' : ''}">
+                            <div class="text-[10px] font-bold leading-tight">${ok ? '★ ' : ''}${m.title}</div>
+                            <div class="text-[9.5px] opacity-80 mt-0.5">${m.target.toLocaleString('vi-VN')} quả</div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // Hồ sơ cá nhân
+            const myNameEl = document.getElementById('my-snowball-display-name');
+            const myThrowsEl = document.getElementById('my-snowball-throws-count');
+            const myBadgeEl = document.getElementById('my-snowball-title-badge');
+            if (myNameEl) myNameEl.textContent = getMyEffectiveSnowName();
+            if (myThrowsEl) myThrowsEl.textContent = snowballHits.toLocaleString('vi-VN');
+            const bestTitle = getPersonalSnowTitle(snowballHits);
+            if (myBadgeEl) myBadgeEl.textContent = bestTitle ? bestTitle.title : 'Chưa có danh hiệu';
+
+            const pGrid = document.getElementById('personal-achievements-grid');
+            if (pGrid) {
+                pGrid.innerHTML = PERSONAL_SNOW_ACHIEVEMENTS.map(a => {
+                    const ok = snowballHits >= a.target;
+                    return `
+                        <div class="snow-badge-chip ${ok ? 'unlocked' : ''}">
+                            <div class="text-[10.5px] font-bold leading-tight">${ok ? '✦ ' : ''}${a.title}</div>
+                            <div class="text-[9.5px] opacity-80 mt-0.5">${a.desc}</div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // 🔮 Thành tựu ẩn (ẩn hoàn toàn tên & điều kiện bằng "???" cho đến khi mở khóa)
+            const hCounter = document.getElementById('hidden-achievements-counter');
+            const hGrid = document.getElementById('hidden-achievements-grid');
+            const unlockedHiddenSet = new Set(mySnowballHiddenProgress.unlocked || []);
+            if (hCounter) {
+                hCounter.textContent = `${unlockedHiddenSet.size}/${HIDDEN_SNOW_ACHIEVEMENTS.length} đã khám phá`;
+            }
+            if (hGrid) {
+                hGrid.innerHTML = HIDDEN_SNOW_ACHIEVEMENTS.map(ach => {
+                    const ok = unlockedHiddenSet.has(ach.id);
+                    if (ok) {
+                        return `
+                            <div class="snow-badge-chip hidden-unlocked">
+                                <div class="text-[10.5px] font-bold leading-tight text-[#b86d1d]">✦ ${ach.title}</div>
+                                <div class="text-[9.5px] text-[#704F55] mt-0.5 leading-snug">${ach.desc}</div>
+                            </div>
+                        `;
+                    }
+                    return `
+                        <div class="snow-badge-chip hidden-locked">
+                            <div class="text-[10.5px] font-bold leading-tight">🔒 ???</div>
+                            <div class="text-[9.5px] opacity-80 mt-0.5">Thành tựu ẩn</div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // Bảng xếp hạng toàn server
+            const playersArr = Object.entries(globalSnowballPlayers || {})
+                .map(([uid, info]) => ({
+                    uid,
+                    name: (info && info.name) || (info && info.anonCode) || 'anon',
+                    throws: Number(info && info.throws) || 0,
+                    hiddenCount: Array.isArray(info && info.hiddenUnlocked) ? info.hiddenUnlocked.length : 0
+                }))
+                .filter(p => p.throws > 0)
+                .sort((a, b) => b.throws - a.throws);
+
+            const totalPlayersEl = document.getElementById('snowball-player-total-label');
+            if (totalPlayersEl) totalPlayersEl.textContent = `${playersArr.length} người tham gia`;
+
+            const listEl = document.getElementById('snowball-leaderboard-list');
+            const footerEl = document.getElementById('snowball-my-rank-footer');
+            if (listEl) {
+                if (playersArr.length === 0) {
+                    listEl.innerHTML = `<div class="text-xs text-center text-[#8ea59a] italic py-3">${isSummary ? 'Mùa này chưa có lượt ném nào được ghi nhận~' : 'Chưa có ai mở bát ném tuyết! Hãy là người đầu tiên nha ~'}</div>`;
+                } else {
+                    const medals = ['🥇', '🥈', '🥉'];
+                    const top10 = playersArr.slice(0, 10);
+                    listEl.innerHTML = top10.map((p, i) => {
+                        const isMe = p.uid === mySnowballPlayerId;
+                        const rankLabel = i < 3 ? medals[i] : `#${i + 1}`;
+                        const tObj = getPersonalSnowTitle(p.throws);
+                        const hiddenTag = p.hiddenCount > 0
+                            ? ` • <span class="text-[#8a63c4]">🔮 ${p.hiddenCount} ẩn</span>`
+                            : '';
+                        return `
+                            <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border ${isMe ? 'bg-[#fff5f8] border-[#f4a3b4]' : 'bg-[#f9fdfb] border-[#d8eee2]'} text-xs">
+                                <div class="flex items-center gap-2 min-w-0">
+                                    <span class="font-bold text-[#c94e67] w-6 text-center shrink-0">${rankLabel}</span>
+                                    <div class="min-w-0">
+                                        <div class="font-bold text-[#704F55] truncate">
+                                            ${escapeHTML(p.name)} ${isMe ? '<span class="text-[10px] text-[#e56b82]">(Bạn)</span>' : ''}
+                                        </div>
+                                        ${(tObj || p.hiddenCount > 0) ? `<div class="text-[9.5px] text-[#6b8f7d] font-semibold">${tObj ? tObj.title : ''}${hiddenTag}</div>` : ''}
+                                    </div>
+                                </div>
+                                <span class="font-bold text-[#3e7aa8] bg-[#eef9ff] border border-[#cce7fc] px-2 py-0.5 rounded-full text-[11px] shrink-0">${p.throws.toLocaleString('vi-VN')} quả</span>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            }
+
+            if (footerEl) {
+                const myIdx = playersArr.findIndex(p => p.uid === mySnowballPlayerId);
+                if (myIdx >= 10) {
+                    const me = playersArr[myIdx];
+                    footerEl.innerHTML = `
+                        <div class="flex items-center justify-between text-xs px-2">
+                            <span class="font-bold text-[#c94e67]">Hạng của bạn: #${myIdx + 1} • ${escapeHTML(me.name)}</span>
+                            <span class="font-bold text-[#3e7aa8]">${me.throws.toLocaleString('vi-VN')} quả</span>
+                        </div>
+                    `;
+                    footerEl.classList.remove('hidden');
+                } else {
+                    footerEl.classList.add('hidden');
+                }
+            }
+        }
+
+        // Chỉ kết nối Firebase cho BXH Ném Tuyết trong 4 ngày 24–27/12 (cả năm còn lại hoàn toàn nghỉ cho nhẹ web!)
+        if (typeof db !== 'undefined' && SNOW_EVENT.status !== 'off') {
+            db.ref(getSnowballSeasonDbPath()).on('value', (snapshot) => {
+                const val = snapshot.val() || {};
+                globalSnowballTotal = Number(val.total_throws) || 0;
+                globalSnowballPlayers = val.players || {};
+
+                // Đồng bộ lại thông tin cá nhân nếu đã có trên server mùa này
+                const me = globalSnowballPlayers[mySnowballPlayerId];
+                if (me) {
+                    if (me.anonCode && !mySnowballAnonCode) {
+                        mySnowballAnonCode = me.anonCode;
+                        localStorage.setItem(SNOW_LS_PREFIX + 'anon_code', mySnowballAnonCode);
+                    }
+                    if (me.isCustomName && me.name && !mySnowballCustomName) {
+                        mySnowballCustomName = me.name;
+                        localStorage.setItem(SNOW_LS_PREFIX + 'custom_name', mySnowballCustomName);
+                    }
+                    if ((Number(me.throws) || 0) > snowballHits) {
+                        snowballHits = Number(me.throws) || 0;
+                        localStorage.setItem(SNOW_LS_PREFIX + 'hits', String(snowballHits));
+                    }
+                    if (Array.isArray(me.hiddenUnlocked) && me.hiddenUnlocked.length > 0) {
+                        const merged = Array.from(new Set([...mySnowballHiddenProgress.unlocked, ...me.hiddenUnlocked]));
+                        if (merged.length > mySnowballHiddenProgress.unlocked.length) {
+                            mySnowballHiddenProgress.unlocked = merged;
+                            saveHiddenProgressLocal();
+                        }
+                    }
+                    if (me.hiddenTargets && typeof me.hiddenTargets === 'object') {
+                        let tChanged = false;
+                        for (const [k, v] of Object.entries(me.hiddenTargets)) {
+                            const numV = Number(v) || 0;
+                            if (numV > (Number(mySnowballHiddenProgress.targets[k]) || 0)) {
+                                mySnowballHiddenProgress.targets[k] = numV;
+                                tChanged = true;
+                            }
+                        }
+                        if (tChanged) saveHiddenProgressLocal();
+                    }
+                }
+
+                updateSnowballButtonUI();
+                const achModal = document.getElementById('snowball-achievement-modal');
+                if (achModal && achModal.classList.contains('opacity-100')) {
+                    renderSnowballAchievementModal();
+                }
+            });
+        }
+
+        function launchSnowball(targetX, targetY, customMsg, onImpact, throwCtx) {
+            recordSnowballThrow(throwCtx);
+
+            const startX = window.innerWidth * (0.25 + Math.random() * 0.5);
+            const startY = window.innerHeight + 20;
+
+            const ball = document.createElement('div');
+            ball.className = 'snowball-projectile';
+            ball.style.left = '0px';
+            ball.style.top = '0px';
+            ball.style.transform = `translate3d(${startX - 9}px, ${startY - 9}px, 0) scale(1.25)`;
+            document.body.appendChild(ball);
+
+            requestAnimationFrame(() => {
+                ball.style.transform = `translate3d(${targetX - 9}px, ${targetY - 9}px, 0) scale(0.75)`;
+            });
+
+            setTimeout(() => {
+                ball.remove();
+                if (typeof onImpact === 'function') onImpact();
+
+                // Vệt tuyết bắn ra bằng SVG vẽ tay
+                const splat = document.createElement('div');
+                splat.className = 'snowball-splat';
+                splat.style.left = targetX + 'px';
+                splat.style.top = targetY + 'px';
+                splat.innerHTML = `<svg width="46" height="46" viewBox="0 0 46 46" fill="none">
+                    <path d="M23 6 C26 12, 32 10, 35 14 C38 18, 34 22, 40 25 C34 28, 35 35, 29 35 C25 35, 24 41, 20 38 C16 35, 11 38, 10 32 C9 27, 4 25, 8 20 C11 16, 8 11, 14 11 C19 11, 20 5, 23 6 Z" fill="#ffffff" stroke="#8cc9fa" stroke-width="1.5"/>
+                    <circle cx="11" cy="7" r="2.2" fill="#ffffff" stroke="#8cc9fa" stroke-width="1"/>
+                    <circle cx="38" cy="11" r="1.8" fill="#e0f3ff" stroke="#8cc9fa" stroke-width="1"/>
+                    <circle cx="37" cy="36" r="2.1" fill="#ffffff" stroke="#8cc9fa" stroke-width="1"/>
+                </svg>`;
+                document.body.appendChild(splat);
+                setTimeout(() => splat.remove(), 980);
+
+                // Câu thoại vui nổi lên
+                const toast = document.createElement('div');
+                toast.className = 'snowball-toast';
+                toast.style.left = Math.min(Math.max(targetX, 90), window.innerWidth - 90) + 'px';
+                toast.style.top = Math.max(targetY - 12, 36) + 'px';
+                toast.textContent = customMsg || SNOWBALL_QUOTES[Math.floor(Math.random() * SNOWBALL_QUOTES.length)];
+                document.body.appendChild(toast);
+                setTimeout(() => toast.remove(), 1260);
+            }, 310);
+        }
+
+        // Bắt sự kiện click khi đang bật Ném Tuyết:
+        // - Ném trúng thẻ nhân vật -> kêu "Ouch!", tự động thả / hủy tim + tính tiến độ thành tựu ẩn
+        // - Nếu bấm vào link / nút (không phải nút tim) 2 lần liên tục -> bật nhắc nhỏ + nút Tắt nhanh
+        document.addEventListener('click', (e) => {
+            if (!snowballMode || activeSeasonalTheme !== 'christmas') return;
+            if (e.target.closest('[data-no-snowball="true"]') || e.target.closest('.modal') || e.target.closest('input') || e.target.closest('textarea')) return;
+
+            const charCard = e.target.closest('[data-char-id]');
+            const isLinkOrBtn = e.target.closest('a, button');
+            if (isLinkOrBtn) {
+                e.preventDefault();
+                e.stopPropagation();
+
+                const isVoteBtn = isLinkOrBtn.matches('button[onclick^="vote("]');
+                if (!isVoteBtn) {
+                    const now = Date.now();
+                    if (now - lastBlockedInteractiveTime < 5000) {
+                        blockedInteractiveStreak++;
+                    } else {
+                        blockedInteractiveStreak = 1;
+                    }
+                    lastBlockedInteractiveTime = now;
+
+                    if (blockedInteractiveStreak >= 2) {
+                        blockedInteractiveStreak = 0;
+                        showSnowballInfoPopup('stuck');
+                    }
+                }
+            } else {
+                blockedInteractiveStreak = 0;
+            }
+
+            // Kiểm tra vị trí cú ném để phục vụ thành tựu ẩn
+            let hitCowMeadow = false;
+            const headerCard = document.getElementById('garden-header-card');
+            if (!charCard && headerCard && e.target.closest('#garden-header-card')) {
+                const hRect = headerCard.getBoundingClientRect();
+                if (e.clientY >= hRect.bottom - 165) {
+                    hitCowMeadow = true;
+                }
+            }
+
+            if (charCard) {
+                const charId = Number(charCard.getAttribute('data-char-id'));
+                const validChar = !isNaN(charId);
+                const charObj = validChar && typeof database !== 'undefined'
+                    ? database.find(c => c.id === charId)
+                    : null;
+                const charNameNorm = ((charObj && charObj.name) || (charCard.querySelector('h3') ? charCard.querySelector('h3').textContent : '')).trim().toLowerCase();
+                const isHorrorCard = charCard.getAttribute('data-is-horror') === '1';
+
+                const willAddLike = validChar && !userLikes[charId];
+                const msg = validChar ? (willAddLike ? "Ouch! +1 tim" : "Ouch! -1 tim") : "Ouch!";
+                const throwCtx = {
+                    charId,
+                    charNameNorm,
+                    isHorrorCard,
+                    hitCowMeadow: false,
+                    hitEmptySpace: false
+                };
+
+                launchSnowball(e.clientX, e.clientY, msg, () => {
+                    charCard.classList.remove('char-card-enter', 'snow-hit-jiggle');
+                    void charCard.offsetWidth;
+                    charCard.classList.add('snow-hit-jiggle');
+                    clearTimeout(charCard._jiggleTimer);
+                    charCard._jiggleTimer = setTimeout(() => {
+                        charCard.classList.remove('snow-hit-jiggle');
+                    }, 360);
+                    if (validChar && typeof vote === 'function') {
+                        vote(charId);
+                    }
+                }, throwCtx);
+            } else {
+                const throwCtx = {
+                    charId: null,
+                    charNameNorm: '',
+                    isHorrorCard: false,
+                    hitCowMeadow,
+                    hitEmptySpace: !hitCowMeadow
+                };
+                const customMsg = hitCowMeadow ? "Ụm bòoo! Mấy bé bò giật mình kìa~" : null;
+                launchSnowball(e.clientX, e.clientY, customMsg, null, throwCtx);
+            }
+        }, true);
+
+        // =========================================================
+        // ❄️🌸🎆 5. CANVAS TUYẾT RƠI (GIÁNG SINH) & HOA ĐÀO + PHÁO HOA PASTEL (TẾT)
+        // =========================================================
+        let seasonalRafId = null;
+        let seasonalCanvasMode = 'default';
+        let ambientParticles = [];
+        let pastelFireworks = [];
+        let lastFwSpawn = 0;
+
+        function syncSeasonalCanvas(mode) {
+            seasonalCanvasMode = mode;
+            const canvas = document.getElementById('seasonal-ambient-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            if (seasonalRafId) {
+                cancelAnimationFrame(seasonalRafId);
+                seasonalRafId = null;
+            }
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (mode === 'default' || reducedMotion) return;
+
+            const resize = () => {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            };
+            resize();
+            if (!canvas.dataset.boundResize) {
+                window.addEventListener('resize', resize, { passive: true });
+                canvas.dataset.boundResize = '1';
+            }
+
+            const count = window.innerWidth < 640 ? 15 : 26;
+            ambientParticles = Array.from({ length: count }, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                r: mode === 'christmas' ? (2.2 + Math.random() * 2.8) : (3.4 + Math.random() * 2.6),
+                vx: (Math.random() - 0.5) * 0.65,
+                vy: mode === 'christmas' ? (0.75 + Math.random() * 1.15) : (0.8 + Math.random() * 1.0),
+                rot: Math.random() * Math.PI * 2,
+                vrot: (Math.random() - 0.5) * 0.035,
+                alpha: 0.5 + Math.random() * 0.4,
+                color: mode === 'tet'
+                    ? (Math.random() > 0.35 ? '#ffb7c5' : '#ffe082')
+                    : '#ffffff'
+            }));
+            pastelFireworks = [];
+            lastFwSpawn = performance.now();
+            let lastFrameTime = 0;
+
+            function spawnPastelFirework() {
+                const cx = canvas.width * (0.15 + Math.random() * 0.7);
+                const cy = canvas.height * (0.12 + Math.random() * 0.32);
+                const palette = ['#ffb7c5', '#ffe082', '#ffc9d6', '#ffd1a9', '#e5c4ff'];
+                const baseColor = palette[Math.floor(Math.random() * palette.length)];
+                const sparks = [];
+                const total = 14;
+                for (let i = 0; i < total; i++) {
+                    const a = (Math.PI * 2 * i) / total + (Math.random() - 0.5) * 0.15;
+                    const spd = 1.4 + Math.random() * 2.1;
+                    sparks.push({
+                        x: cx, y: cy,
+                        vx: Math.cos(a) * spd,
+                        vy: Math.sin(a) * spd,
+                        life: 1,
+                        decay: 0.022 + Math.random() * 0.01,
+                        color: i % 3 === 0 ? '#ffe082' : baseColor,
+                        size: 2.1 + Math.random() * 1.4
+                    });
+                }
+                pastelFireworks.push(sparks);
+            }
+
+            function tick(now) {
+                if (seasonalCanvasMode !== mode) return;
+                seasonalRafId = requestAnimationFrame(tick);
+                if (document.hidden) return;
+                // Giới hạn ~32fps để siêu mượt & nhẹ CPU/GPU
+                if (now - lastFrameTime < 30) return;
+                lastFrameTime = now;
+
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                // Vẽ tuyết rơi hoặc cánh hoa đào/mai
+                for (const p of ambientParticles) {
+                    p.x += p.vx + Math.sin(now * 0.001 + p.rot) * 0.4;
+                    p.y += p.vy;
+                    p.rot += p.vrot;
+
+                    if (p.y > canvas.height + 12) {
+                        p.y = -12;
+                        p.x = Math.random() * canvas.width;
+                    }
+                    if (p.x > canvas.width + 12) p.x = -12;
+                    if (p.x < -12) p.x = canvas.width + 12;
+
+                    ctx.globalAlpha = p.alpha;
+                    if (mode === 'christmas') {
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                        ctx.fillStyle = '#ffffff';
+                        ctx.fill();
+                        ctx.strokeStyle = 'rgba(140, 201, 250, 0.5)';
+                        ctx.lineWidth = 0.8;
+                        ctx.stroke();
+                    } else {
+                        ctx.save();
+                        ctx.translate(p.x, p.y);
+                        ctx.rotate(p.rot);
+                        ctx.beginPath();
+                        ctx.ellipse(0, 0, p.r * 1.15, p.r * 0.65, 0, 0, Math.PI * 2);
+                        ctx.fillStyle = p.color;
+                        ctx.fill();
+                        ctx.restore();
+                    }
+                }
+
+                // Pháo hoa pastel nhẹ nhàng riêng cho theme Tết
+                if (mode === 'tet') {
+                    if (now - lastFwSpawn > 3200 && pastelFireworks.length < 2) {
+                        lastFwSpawn = now;
+                        spawnPastelFirework();
+                    }
+                    for (let f = pastelFireworks.length - 1; f >= 0; f--) {
+                        const sparks = pastelFireworks[f];
+                        let alive = false;
+                        for (const s of sparks) {
+                            if (s.life <= 0) continue;
+                            alive = true;
+                            s.x += s.vx;
+                            s.y += s.vy;
+                            s.vy += 0.035;
+                            s.vx *= 0.98;
+                            s.life -= s.decay;
+
+                            ctx.globalAlpha = Math.max(0, s.life * 0.78);
+                            ctx.beginPath();
+                            ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+                            ctx.fillStyle = s.color;
+                            ctx.fill();
+                        }
+                        if (!alive) pastelFireworks.splice(f, 1);
+                    }
+                }
+                ctx.globalAlpha = 1;
+            }
+
+            seasonalRafId = requestAnimationFrame(tick);
+        }
+
+        // Khởi chạy Notice + Theme + Thành tựu tuyết ngay khi tải trang
+        window.addEventListener('DOMContentLoaded', () => {
+            renderNoticeSlide();
+            applySeasonalTheme();
+            updateSnowballButtonUI();
+        });
+    </script>
 
 </body>
 </html>
