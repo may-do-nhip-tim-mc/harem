@@ -193,17 +193,17 @@
         /* 🌸 NÂNG CẤP HIỆU ỨNG LOADING SCREEN LUNG LINH 🌸 */
         .floating-heart {
             position: absolute;
-            bottom: -40px;
-            animation: floatUpMagical var(--duration, 3s) ease-in infinite;
+            bottom: -36px;
+            animation: floatUpMagical var(--duration, 3.2s) linear infinite;
             pointer-events: none;
             z-index: 0;
-            filter: drop-shadow(0 4px 6px rgba(255, 133, 162, 0.25));
+            will-change: transform, opacity;
         }
         @keyframes floatUpMagical {
-            0% { transform: translateY(0) translateX(0) scale(0.4) rotate(0deg); opacity: 0; }
-            20% { opacity: var(--max-opacity, 0.85); }
-            80% { opacity: var(--max-opacity, 0.85); }
-            100% { transform: translateY(-110vh) translateX(var(--random-x, 50px)) scale(var(--end-scale, 1.2)) rotate(var(--random-deg, 45deg)); opacity: 0; }
+            0% { transform: translate3d(0, 0, 0) scale(0.45) rotate(0deg); opacity: 0; }
+            18% { opacity: var(--max-opacity, 0.8); }
+            82% { opacity: var(--max-opacity, 0.8); }
+            100% { transform: translate3d(var(--random-x, 45px), -108vh, 0) scale(var(--end-scale, 1.15)) rotate(var(--random-deg, 45deg)); opacity: 0; }
         }
 
         /* Vòng tròn phép thuật xoay quanh icon Loading */
@@ -214,46 +214,43 @@
             100% { transform: rotate(360deg); }
         }
 
-        /* Thanh tiến trình kẹo ngọt lấp lánh (Candy Shimmer Bar) */
+        /* Thanh tiến trình kẹo ngọt lấp lánh (100% GPU Transform — Mượt 60-120fps trên iPhone/PC) */
         .candy-progress-bar {
-            background: linear-gradient(90deg, #ffb7c5, #ff85a2, #ff6181, #ff85a2);
-            background-size: 200% 100%;
-            animation: gradientMove 2s linear infinite;
-            box-shadow: 0 0 15px rgba(255, 133, 162, 0.6);
+            background: linear-gradient(90deg, #ffb7c5 0%, #ff85a2 52%, #ff6181 100%);
+            box-shadow: 0 0 12px rgba(255, 133, 162, 0.45);
             position: relative;
+            overflow: hidden;
+            transform: translate3d(-100%, 0, 0);
+            will-change: transform;
         }
         .candy-progress-bar::after {
             content: '';
             position: absolute;
-            inset: 0;
-            background-image: linear-gradient(
+            top: 0;
+            bottom: 0;
+            left: -24px;
+            right: -24px;
+            background-image: repeating-linear-gradient(
                 -45deg,
-                rgba(255, 255, 255, 0.35) 25%,
-                transparent 25%,
-                transparent 50%,
-                rgba(255, 255, 255, 0.35) 50%,
-                rgba(255, 255, 255, 0.35) 75%,
-                transparent 75%,
-                transparent
+                rgba(255, 255, 255, 0.34) 0px,
+                rgba(255, 255, 255, 0.34) 8.5px,
+                transparent 8.5px,
+                transparent 17px
             );
-            background-size: 24px 24px;
-            animation: candyStripes 0.8s linear infinite;
-            border-radius: 9999px;
-        }
-        @keyframes gradientMove {
-            0% { background-position: 0% 50%; }
-            100% { background-position: 200% 50%; }
+            animation: candyStripes 0.75s linear infinite;
+            will-change: transform;
         }
         @keyframes candyStripes {
-            0% { background-position: 0 0; }
-            100% { background-position: 24px 0; }
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(24px, 0, 0); }
         }
 
         /* Hiệu ứng chuyển cảnh mượt khi Loading xong */
         .loading-fade-out {
             opacity: 0;
-            transform: scale(1.05);
-            transition: opacity 0.45s ease, transform 0.45s ease;
+            transform: scale(1.03);
+            transition: opacity 0.35s ease, transform 0.35s ease;
+            will-change: opacity, transform;
         }
 
         /* HIỆU ỨNG ĐỘNG TRANG TRONG */
@@ -2501,9 +2498,11 @@
                     <span id="loading-percent-text" class="font-title text-lg font-bold text-[#FF6181]">0%</span>
                 </div>
 
-                <div class="w-full h-7 doodle-progress-track rounded-full p-1 relative">
-                    <div id="loading-bar-progress" class="h-full candy-progress-bar rounded-full w-0 transition-all duration-75 ease-out"></div>
-                    <div id="loading-bar-heart" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 transition-all duration-75 z-20" style="left: 0%;">
+                <div id="loading-progress-track" class="w-full h-7 doodle-progress-track rounded-full p-1 relative">
+                    <div class="w-full h-full rounded-full overflow-hidden relative">
+                        <div id="loading-bar-progress" class="w-full h-full candy-progress-bar rounded-full"></div>
+                    </div>
+                    <div id="loading-bar-heart" class="absolute top-1/2 left-0 z-20 pointer-events-none" style="transform: translate3d(-14px, -50%, 0); will-change: transform;">
                         <div class="w-7 h-7 rounded-full bg-white border-2 border-[#ff85a2] shadow-sm flex items-center justify-center text-[#FF6181] text-xs">
                             <i class="fas fa-heart"></i>
                         </div>
@@ -4364,64 +4363,114 @@
             });
         }
 
+        let _loadingRafId = null;
+
         function createLoadingHearts() {
             const container = document.getElementById('loading-hearts-container');
+            if (!container) return;
             container.innerHTML = '';
-            const icons = ['💖', '🌸', '✨', '🎀', '🍓', '<i class="fas fa-heart text-pink-400"></i>'];
-            
-            for(let i = 0; i < 32; i++) {
+            const icons = ['💖', '🌸', '✨', '🎀', '🍓'];
+            const count = window.innerWidth < 640 ? 12 : 18;
+            const frag = document.createDocumentFragment();
+
+            for (let i = 0; i < count; i++) {
                 const particle = document.createElement('div');
                 particle.className = 'floating-heart';
-                particle.innerHTML = icons[Math.floor(Math.random() * icons.length)];
-                
-                const size = Math.random() * 1.1 + 0.7; // Kích thước ngẫu nhiên tạo chiều sâu
-                particle.style.left = Math.random() * 100 + '%';
-                particle.style.fontSize = size + 'rem';
-                particle.style.setProperty('--random-x', (Math.random() * 200 - 100) + 'px');
-                particle.style.setProperty('--random-deg', (Math.random() * 120 - 60) + 'deg');
-                particle.style.setProperty('--duration', (Math.random() * 2 + 2.2) + 's');
-                particle.style.setProperty('--end-scale', size + 0.3);
-                particle.style.setProperty('--max-opacity', Math.random() * 0.5 + 0.4);
-                particle.style.animationDelay = (Math.random() * 2) + 's';
-                
-                container.appendChild(particle);
+                particle.textContent = icons[i % icons.length];
+
+                const size = Math.random() * 0.85 + 0.75;
+                particle.style.left = (Math.random() * 94 + 3).toFixed(1) + '%';
+                particle.style.fontSize = size.toFixed(2) + 'rem';
+                particle.style.setProperty('--random-x', Math.round(Math.random() * 120 - 60) + 'px');
+                particle.style.setProperty('--random-deg', Math.round(Math.random() * 90 - 45) + 'deg');
+                particle.style.setProperty('--duration', (Math.random() * 1.6 + 2.4).toFixed(2) + 's');
+                particle.style.setProperty('--end-scale', (size + 0.2).toFixed(2));
+                particle.style.setProperty('--max-opacity', (Math.random() * 0.4 + 0.45).toFixed(2));
+                particle.style.animationDelay = (Math.random() * 1.6).toFixed(2) + 's';
+
+                frag.appendChild(particle);
             }
+            container.appendChild(frag);
         }
 
         function startLoadingHarem() {
+            if (_loadingRafId) {
+                cancelAnimationFrame(_loadingRafId);
+                _loadingRafId = null;
+            }
             document.getElementById('welcome-screen').classList.add('hidden');
             const loadingScreen = document.getElementById('loading-screen');
             loadingScreen.classList.remove('hidden', 'loading-fade-out');
             createLoadingHearts();
 
+            const track = document.getElementById('loading-progress-track');
             const progress = document.getElementById('loading-bar-progress');
             const heartIndicator = document.getElementById('loading-bar-heart');
             const percentText = document.getElementById('loading-percent-text');
             const statusText = document.getElementById('loading-status-text');
-            let width = 0;
 
-            const interval = setInterval(() => {
-                if (width >= 100) {
-                    clearInterval(interval);
+            if (statusText) statusText.textContent = "Các tú nữ đang xếp hàng chờ thỉnh an công chúa ✨";
+            if (percentText) percentText.textContent = "0%";
+            if (progress) progress.style.transform = 'translate3d(-100%, 0, 0)';
+            if (heartIndicator) heartIndicator.style.transform = 'translate3d(-14px, -50%, 0)';
+
+            const DURATION_MS = 1750;
+            let startTime = null;
+            let lastIntPct = -1;
+            let statusStage = 0;
+            let trackWidth = track ? track.clientWidth : 280;
+
+            const step = (ts) => {
+                if (startTime === null) {
+                    startTime = ts;
+                    if (track && track.clientWidth > 0) trackWidth = track.clientWidth;
+                }
+                const rawT = Math.min(1, (ts - startTime) / DURATION_MS);
+                // Đường cong mượt nhẹ tự nhiên (ease-out-cubic pha nhẹ linear)
+                const eased = 1 - Math.pow(1 - rawT, 2.15);
+                const pct = eased * 100;
+                const intPct = Math.round(pct);
+
+                if (progress) {
+                    progress.style.transform = `translate3d(${(pct - 100).toFixed(2)}%, 0, 0)`;
+                }
+                if (heartIndicator) {
+                    const heartX = Math.max(0, Math.min(trackWidth, (trackWidth * pct) / 100)) - 14;
+                    heartIndicator.style.transform = `translate3d(${heartX.toFixed(1)}px, -50%, 0)`;
+                }
+                if (percentText && intPct !== lastIntPct) {
+                    lastIntPct = intPct;
+                    percentText.textContent = intPct + '%';
+                }
+
+                if (statusText) {
+                    if (intPct >= 85 && statusStage < 3) {
+                        statusStage = 3;
+                        statusText.textContent = "Mở cửa tẩm cung! Chào mừng Công Chúa giá lâm 💖";
+                    } else if (intPct >= 55 && statusStage < 2) {
+                        statusStage = 2;
+                        statusText.textContent = "Các tú nữ đang chỉnh lại y phục chờ người... 💄";
+                    } else if (intPct >= 20 && statusStage < 1) {
+                        statusStage = 1;
+                        statusText.textContent = "Đang trải thảm hoa hồng và thắp nến thơm... 🌸";
+                    }
+                }
+
+                if (rawT < 1) {
+                    _loadingRafId = requestAnimationFrame(step);
+                } else {
+                    _loadingRafId = null;
                     loadingScreen.classList.add('loading-fade-out');
                     setTimeout(() => {
                         loadingScreen.classList.add('hidden');
+                        const hc = document.getElementById('loading-hearts-container');
+                        if (hc) hc.innerHTML = '';
                         enterHarem();
-                    }, 400);
-                } else {
-                    width += 2;
-                    progress.style.width = width + '%';
-                    heartIndicator.style.left = width + '%';
-                    if (percentText) percentText.innerText = width + '%';
-
-                    // Đổi lời nhắn đáng yêu theo tiến độ %
-                    if (statusText) {
-                        if (width === 20) statusText.innerText = "Đang trải thảm hoa hồng và thắp nến thơm... 🌸";
-                        else if (width === 55) statusText.innerText = "Các tú nữ đang chỉnh lại y phục chờ người... 💄";
-                        else if (width === 85) statusText.innerText = "Mở cửa tẩm cung! Chào mừng Công Chúa giá lâm 💖";
-                    }
+                    }, 340);
                 }
-            }, 40);
+            };
+
+            _loadingRafId = requestAnimationFrame(step);
         }
 
         function enterHarem() {
@@ -8889,10 +8938,8 @@ function vote(id) {
                 planetStyle: "cyber",
                 members: [
                     { label: "Kỳ Dã", match: ["Kỳ Dã"] },
-                    { label: "Nhóm bạn Kỳ Phàn", match: ["Nhóm bạn Kỳ Phàn", "Kỳ Phàn"], matchTokens: [["ky", "phan"]] },
-                    { label: "Thanh Thời", match: ["Thanh Thời"] },
-                    { label: "Khải Niên", match: ["Khải Niên"] },
-                    { label: "OPW Võng Du", match: ["OPW võng du", "Open World Võng Du", "Võng Du"], matchTokens: [["vong", "du"]], preferOpenWorld: true }
+                    { label: "Kỳ Phàn - Thanh Thời - Khải Niên - Giai Nghi", match: ["Kỳ Phàn - Thanh Thời - Khải Niên - Giai Nghi", "Kỳ Phàn", "Thanh Thời", "Khải Niên"], matchTokens: [["ky", "phan"]] },
+                    { label: "Open World Võng du", match: ["Open World Võng du", "OPW võng du", "Võng Du"], matchTokens: [["vong", "du"]], preferOpenWorld: true }
                 ]
             },
             {
@@ -9216,10 +9263,17 @@ function vote(id) {
 
         function getUniverseResolvedMembers(uni) {
             if (!uni || !Array.isArray(uni.members)) return [];
-            return uni.members.map(m => ({
-                ...m,
-                char: findCharForUniverseMember(m)
-            }));
+            const seenCharIds = new Set();
+            const result = [];
+            for (const m of uni.members) {
+                const char = findCharForUniverseMember(m);
+                if (char && char.id != null) {
+                    if (seenCharIds.has(char.id)) continue; // Tự động chống trùng thẻ nếu 2 mục khớp cùng 1 bot
+                    seenCharIds.add(char.id);
+                }
+                result.push({ ...m, char });
+            }
+            return result;
         }
 
         function getUniverseCharIdSet(uniId) {
@@ -9284,7 +9338,7 @@ function vote(id) {
                         <span class="orb-halo"></span>
                         <span class="orb-svg">${getPlanetSVG(styleKey, 'w-16 h-16 sm:w-[70px] sm:h-[70px]')}</span>
                         <span class="orb-label">${escapeHTML(uni.name)}</span>
-                        <span class="orb-count">${uni.members.length} nhân vật</span>
+                        <span class="orb-count">${getUniverseResolvedMembers(uni).length} nhân vật</span>
                     </button>
                 `;
             }).join('');
