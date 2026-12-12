@@ -4443,17 +4443,9 @@
                     percentText.textContent = intPct + '%';
                 }
 
-                if (statusText) {
-                    if (intPct >= 85 && statusStage < 3) {
-                        statusStage = 3;
-                        statusText.textContent = "Mở cửa tẩm cung! Chào mừng Công Chúa giá lâm 💖";
-                    } else if (intPct >= 55 && statusStage < 2) {
-                        statusStage = 2;
-                        statusText.textContent = "Các tú nữ đang chỉnh lại y phục chờ người... 💄";
-                    } else if (intPct >= 20 && statusStage < 1) {
-                        statusStage = 1;
-                        statusText.textContent = "Đang trải thảm hoa hồng và thắp nến thơm... 🌸";
-                    }
+                if (statusText && intPct >= 65 && statusStage < 1) {
+                    statusStage = 1;
+                    statusText.textContent = "Mở cửa tẩm cung! Chào mừng Công Chúa giá lâm 💖";
                 }
 
                 if (rawT < 1) {
