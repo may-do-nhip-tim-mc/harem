@@ -1446,7 +1446,7 @@ Rời chính điện men theo con đường lát đá trắng trở về, ta đi
             {
                 id: 129,
                 name: "Open World Steam Age - Thời Victoria",
-                tags: ["Cổ đại", "Phương Tây", "Mystery", "BG", "BL", "GL"],
+                tags: ["Cổ đại", "Phương Tây", "Open World", "Mystery", "BG", "BL", "GL"],
                 aiLink: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221MkmOGbpE9R-KNDWXCv_fecfPwo4NwJwT%22%5D,%22action%22:%22open%22,%22userId%22:%22102540216134697392904%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing",
                 guideLink: "https://docs.google.com/document/d/1_Bkha5CtLoBSaOucw8KWyL7TYy0_R2KtkD7oNkzv5Mg/edit?usp=sharing",
                 isNew: true,
